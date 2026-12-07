@@ -1,0 +1,9 @@
+{
+  "mode": "approval",
+  "timezone": "Europe/Rome",
+  "default_publish_time": "18:30",
+  "platforms": ["youtube", "instagram"],
+  "media_base_url": "auto",
+  "instagram_api_version": "v25.0",
+  "youtube_category_id": "27"
+}

@@ -1,0 +1,30 @@
+name: Pubblica reel
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # every 30 minutes: publishes the reels whose time has come
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepara Python
+        run: python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+      - name: Pubblica i reel in programma
+        run: .venv/bin/python -m autopilot.publish
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          STATE_KEY: ${{ secrets.STATE_KEY }}

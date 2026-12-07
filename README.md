@@ -1,1 +1,22 @@
-# reel-autopilot
+# Reel autopilot
+
+Pubblica da solo i reel di «Test d'istinto» su **YouTube Shorts** e **Instagram Reels** e ne raccoglie i numeri.
+Gira gratis su GitHub Actions; le chiavi stanno solo nei Secrets del progetto.
+
+| Cosa | Dove |
+|---|---|
+| Coda dei reel (testo, orario, approvato sì/no) | `queue/` |
+| Video in attesa di pubblicazione | ramo `media` (servito da GitHub Pages) |
+| Numeri di ogni reel | [`stats/README.md`](stats/README.md), `stats/history.csv` |
+| Impostazioni | `autopilot.json` — `"mode": "approval"` (ogni reel aspetta l'ok) oppure `"auto"` |
+
+Automatismi (scheda **Actions**):
+
+- **Pubblica reel** — ogni 30 minuti pubblica i reel in programma (in modalità `approval` solo quelli approvati).
+- **Numeri dei reel** — alle 06:20 e alle 18:20 salva i numeri di YouTube e Instagram.
+- **Rinnovo token Instagram** — ogni lunedì rinnova il token (dura 60 giorni) e lo conserva cifrato in `state/`.
+- **Controllo collegamenti** — a mano: verifica YouTube, Instagram e la chiave senza pubblicare niente.
+
+Secrets richiesti: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, `IG_TOKEN`, `STATE_KEY`.
+
+TikTok si pubblica a mano dal telefono: con un'app non approvata da TikTok l'API pubblica solo in privato.

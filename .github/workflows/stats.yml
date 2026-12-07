@@ -1,0 +1,30 @@
+name: Numeri dei reel
+
+on:
+  schedule:
+    - cron: "20 5,17 * * *"   # 06:20 and 18:20 in Rome (winter time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepara Python
+        run: python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+      - name: Scarica i numeri
+        run: .venv/bin/python -m autopilot.stats
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          STATE_KEY: ${{ secrets.STATE_KEY }}

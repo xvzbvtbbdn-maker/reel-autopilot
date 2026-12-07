@@ -1,0 +1,27 @@
+name: Rinnovo token Instagram
+
+on:
+  schedule:
+    - cron: "40 3 * * 1"   # every Monday: the token lasts 60 days, renewing weekly keeps it alive
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepara Python
+        run: python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+      - name: Rinnova il token
+        run: .venv/bin/python -m autopilot.refresh
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          STATE_KEY: ${{ secrets.STATE_KEY }}
