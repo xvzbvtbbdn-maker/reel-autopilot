@@ -8,11 +8,11 @@ Gira gratis su GitHub Actions; le chiavi stanno solo nei Secrets del progetto.
 | Coda dei reel (testo, orario, approvato sì/no) | `queue/` |
 | Video in attesa di pubblicazione | ramo `media` (servito da GitHub Pages) |
 | Numeri di ogni reel | [`stats/README.md`](stats/README.md), `stats/history.csv` |
-| Impostazioni | `autopilot.json` — `"mode": "approval"` (ogni reel aspetta l'ok) oppure `"auto"` |
+| Impostazioni | `autopilot.json` — `"mode": "auto"` (esce all'orario) oppure `"approval"` (aspetta l'ok); `"hold": true` in un reel lo ferma |
 
 Automatismi (scheda **Actions**):
 
-- **Pubblica reel** — ogni 30 minuti pubblica i reel in programma (in modalità `approval` solo quelli approvati).
+- **Pubblica reel** — ogni 30 minuti pubblica i reel arrivati al loro orario (tranne quelli fermati con `"hold": true`).
 - **Numeri dei reel** — alle 06:20 e alle 18:20 salva i numeri di YouTube e Instagram.
 - **Rinnovo token Instagram** — ogni lunedì rinnova il token (dura 60 giorni) e lo conserva cifrato in `state/`.
 - **Controllo collegamenti** — a mano: verifica YouTube, Instagram e la chiave senza pubblicare niente.

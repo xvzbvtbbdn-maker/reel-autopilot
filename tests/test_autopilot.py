@@ -108,6 +108,12 @@ class QueueTests(unittest.TestCase):
         self.write(item(approved=False))
         self.assertEqual(len(self.m.publish.due_items(self.m.common.config(), self.after)), 1)
 
+    def test_hold_stops_even_in_auto_mode(self):
+        self.repo = make_repo({"mode": "auto"})
+        self.m = fresh_env(self.repo)
+        self.write(item(hold=True))
+        self.assertEqual(self.m.publish.due_items(self.m.common.config(), self.after), [])
+
     def test_done_platform_never_again_and_three_errors_stop(self):
         errs = [{"platform": "instagram", "at": "x", "error": "e"}] * 3
         self.write(item(approved=True, status={"youtube": {"id": "y", "url": "u"}}, errors=errs))

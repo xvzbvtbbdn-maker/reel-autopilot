@@ -7,6 +7,7 @@ videos still waiting to be published (an orphan commit each time, so the reposit
          --when "2026-12-08 18:30" --title "..." --caption-file cap.txt --description-file desc.txt \
          --tags "money,business" [--approved]
   python tools/queue_reel.py approve --repo CLONE --id d11_x
+  python tools/queue_reel.py stop --repo CLONE --id d11_x      (resume = riparte)
   python tools/queue_reel.py sync-media --repo CLONE
 """
 import argparse
@@ -78,6 +79,14 @@ def approve(a):
     print(f"approvato: {a.id}")
 
 
+def hold(a, value=True):
+    path = Path(a.repo) / "queue" / f"{a.id}.json"
+    item = json.loads(path.read_text(encoding="utf-8"))
+    item["hold"] = value
+    save_item(path, item)
+    print(f"{'fermato' if value else 'ripartito'}: {a.id}")
+
+
 def sync_media(a):
     repo = Path(a.repo)
     src = sources()
@@ -119,10 +128,15 @@ def main():
     pp = sub.add_parser("approve")
     pp.add_argument("--repo", required=True)
     pp.add_argument("--id", required=True)
+    for name in ("stop", "resume"):
+        ph = sub.add_parser(name)
+        ph.add_argument("--repo", required=True)
+        ph.add_argument("--id", required=True)
     ps = sub.add_parser("sync-media")
     ps.add_argument("--repo", required=True)
     a = p.parse_args()
-    {"add": add, "approve": approve, "sync-media": sync_media}[a.cmd](a)
+    {"add": add, "approve": approve, "stop": lambda x: hold(x, True), "resume": lambda x: hold(x, False),
+     "sync-media": sync_media}[a.cmd](a)
 
 
 if __name__ == "__main__":

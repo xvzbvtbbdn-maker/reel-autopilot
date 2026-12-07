@@ -1,7 +1,7 @@
 """Publish every queued reel whose time has come.
 
 In "approval" mode (default) a reel goes out only if its queue file says "approved": true.
-In "auto" mode every reel goes out at its time. Each platform is committed as soon as it succeeds,
+In "auto" mode every reel goes out at its time, unless its file says "hold": true (Emmanuele wrote «stop»). Each platform is committed as soon as it succeeds,
 so a reel is never posted twice; a platform that fails 3 times is left alone until fixed.
 """
 import sys
@@ -19,8 +19,8 @@ AUTOMATIC = {"youtube", "instagram"}
 def due_items(cfg, now):
     out = []
     for path, item in load_items():
-        if not item.get("publish_at"):
-            continue
+        if not item.get("publish_at") or item.get("hold"):
+            continue  # "hold": true = fermato da Emmanuele («stop»)
         if cfg.get("mode", "approval") != "auto" and not item.get("approved"):
             continue
         if parse_time(item["publish_at"]) > now:
