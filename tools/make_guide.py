@@ -73,10 +73,9 @@ S += [P("Reel in automatico: guida di configurazione", title),
       P("Test d'istinto · si fa una volta sola · circa un'ora, meglio dal Mac", sub)]
 
 S.append(box([P("<b>Come funzionerà</b>", boxp)] + bullets([
-    "Ogni mattina preparo il reel e lo metto in coda con l'orario (di base le 18:30). Ti mando come sempre video, "
-    "copertina e testo.",
-    "Tu mi scrivi «ok» in chat: all'orario il reel esce da solo su <b>YouTube Shorts</b> e <b>Instagram Reels</b>. "
-    "Se un giorno preferisci che escano senza aspettare il tuo ok, scrivimi «automatico».",
+    "Ogni mattina preparo il reel e lo metto in coda per le 18:30. Ti mando come sempre video, copertina e testo.",
+    "Alle 18:30 il reel esce da solo su <b>YouTube Shorts</b> e <b>Instagram Reels</b>. Se uno non ti convince, "
+    "scrivimi «stop» prima di quell'ora e non esce.",
     "Due volte al giorno il sistema salva i numeri di ogni reel (visualizzazioni, tempo medio di visione, "
     "condivisioni, salvataggi). Io li leggo ogni mattina prima di fare il reel nuovo.",
     "<b>TikTok</b> lo carichi tu dal telefono, con il file e il testo che ti mando: TikTok permette di pubblicare "
@@ -171,7 +170,8 @@ S.append(P("Nel progetto: <b>Settings</b> › <b>Pages</b> › <b>Build and depl
            "branch</b> › Branch <b>media</b>, cartella <b>/ (root)</b> › <b>Save</b>.", body))
 S.append(P("Parte 6 · La prova", h2))
 S.append(P("Scrivimi «fatto». Lancio il <b>Controllo collegamenti</b>: legge il nome del canale e dell'account "
-           "Instagram senza pubblicare niente. Se è tutto a posto, il primo reel esce col tuo «ok».", body))
+           "Instagram senza pubblicare niente. Se è tutto a posto, il primo reel esce alle 18:30 e controlliamo "
+           "insieme che sia uscito bene.", body))
 S.append(Spacer(1, 6))
 S.append(box([P("<b>Dove vedi i numeri</b>", boxp),
               P("Nel progetto su GitHub, cartella <b>stats</b>: una tabella con tutti i reel (visualizzazioni, "
