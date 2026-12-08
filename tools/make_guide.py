@@ -144,6 +144,10 @@ S += steps([
     "Apri <b>Configurazione API con login di Instagram</b> (API setup with Instagram login) › <b>Genera token di "
     "accesso</b> › <b>Aggiungi account</b> › entra con l'Instagram della pagina › autorizza › copia il <b>token</b>.",
 ])
+S.append(P("Se al punto 4 Meta dà un errore di ruolo (per esempio <i>Insufficient developer role</i>): <b>Ruoli "
+           "dell'app</b> › <b>Ruoli</b> › <b>Aggiungi persone</b> › <b>Tester di Instagram</b> › il nome della pagina. "
+           "Poi, dal computer, su instagram.com › <b>Impostazioni</b> › <b>App e siti web</b> (Apps and websites) › "
+           "<b>Inviti come tester</b> (Tester invites) › <b>Accetta</b>, e rifai il punto 4.", small))
 
 # Parte 4
 part4 = [P("Parte 4 · Le chiavi su GitHub (5 minuti)", h2),
