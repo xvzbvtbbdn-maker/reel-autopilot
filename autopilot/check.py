@@ -5,6 +5,8 @@ The outcome is also saved in stats/controllo.md, so it can be read from the repo
 import os
 import sys
 
+import requests
+
 from . import instagram, state, youtube
 from .common import STATS, commit, config, log, now_utc
 
@@ -33,6 +35,9 @@ def run_checks(cfg, seen):
         except Exception as e:  # noqa: BLE001
             ok = False
             lines.append(f"Instagram NON OK: {e}")
+    pages_ok, line = pages(cfg)
+    ok = ok and pages_ok
+    lines.append(line)
     try:
         state._fernet()
         lines.append("STATE_KEY OK")
@@ -41,6 +46,20 @@ def run_checks(cfg, seen):
         lines.append(f"STATE_KEY NON OK: {e}")
     lines.append(f"Modalità: {cfg.get('mode', 'approval')} · piattaforme automatiche: {', '.join(platforms)}")
     return ok, lines
+
+
+def pages(cfg):
+    """GitHub Pages serves the videos as video/mp4 (guide, part 5)."""
+    repo = os.environ.get("GITHUB_REPOSITORY") or cfg.get("repository", "")
+    owner, _, name = repo.partition("/")
+    try:
+        code = requests.head(f"https://{owner.lower()}.github.io/{name}/index.html", timeout=20,
+                             allow_redirects=True).status_code
+    except requests.RequestException as e:
+        code = type(e).__name__
+    if code == 200:
+        return True, "Pages OK: la cartella dei video è online"
+    return False, f"Pages NON attivo ({code}): Settings › Pages › Deploy from a branch › media › / (root) › Save"
 
 
 def scrub(line, seen=()):

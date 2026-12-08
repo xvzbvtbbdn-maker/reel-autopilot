@@ -324,12 +324,14 @@ class JobTests(unittest.TestCase):
         with mock.patch.dict(os.environ, SECRETS), \
                 mock.patch.object(self.m.check.youtube, "channel", side_effect=RuntimeError("errore csecret rtoken")), \
                 mock.patch.object(self.m.check.instagram, "me", return_value={"username": "testdistinto", "user_id": "1"}), \
-                mock.patch.object(self.m.check.instagram, "publishing_limit", return_value=(0, 100)):
+                mock.patch.object(self.m.check.instagram, "publishing_limit", return_value=(0, 100)), \
+                mock.patch.object(self.m.check.requests, "head", return_value=FakeResponse(404)):
             self.assertEqual(self.m.check.main(), 1)
         report = (self.repo / "stats" / "controllo.md").read_text()
         self.assertIn("qualcosa non va", report)
         self.assertIn("Instagram OK: @testdistinto", report)
         self.assertIn("errore *** ***", report)
+        self.assertIn("Pages NON attivo (404)", report)
         for value in SECRETS.values():
             if len(value) >= 6:
                 self.assertNotIn(value, report)
