@@ -273,6 +273,68 @@ class ApiTests(unittest.TestCase):
                                  "https://testlab.github.io/reel-autopilot/a.mp4")
 
 
+class JobTests(unittest.TestCase):
+    """The scheduled jobs stay quiet until the keys exist, and fail loudly only for real problems."""
+
+    def setUp(self):
+        self.repo = make_repo()
+        self.m = fresh_env(self.repo)
+        self.refresh = importlib.import_module("autopilot.refresh")
+        for name in SECRETS:
+            os.environ.pop(name, None)
+
+    def tearDown(self):
+        for name in SECRETS:
+            os.environ.pop(name, None)
+
+    def test_stats_without_published_reels_writes_nothing(self):
+        self.m.common.save_json(self.repo / "queue" / "d99_test.json", item())
+        self.assertEqual(self.m.stats.main(), 0)
+        self.assertFalse((self.repo / "stats" / "history.csv").exists())
+
+    def test_refresh_waits_for_keys(self):
+        self.assertEqual(self.refresh.main(), 0)
+        self.assertFalse(self.refresh.META.exists())
+
+    def test_refresh_success_then_skip_for_six_days(self):
+        with mock.patch.dict(os.environ, SECRETS), \
+                mock.patch.object(self.refresh.instagram, "refresh",
+                                  return_value=(self.repo / "state" / "ig_token.enc", 5184000)) as ref:
+            self.assertEqual(self.refresh.main(), 0)
+            self.assertEqual(json.loads(self.refresh.META.read_text())["valid_days"], 60)
+            self.assertEqual(self.refresh.main(), 0)
+        self.assertEqual(ref.call_count, 1)  # the second run (same day) does not renew again
+
+    def test_refresh_failure_tolerated_while_token_works(self):
+        with mock.patch.dict(os.environ, SECRETS), \
+                mock.patch.object(self.refresh.instagram, "refresh", side_effect=RuntimeError("token troppo nuovo")), \
+                mock.patch.object(self.refresh.instagram, "me", return_value={"username": "x"}):
+            self.assertEqual(self.refresh.main(), 0)
+            self.assertEqual(self.refresh.main(), 0)
+            self.assertEqual(self.refresh.main(), 1)  # third failure in a row is reported
+        self.assertEqual(json.loads(self.refresh.META.read_text())["fails"], 3)
+
+    def test_refresh_failure_with_broken_token_is_reported(self):
+        with mock.patch.dict(os.environ, SECRETS), \
+                mock.patch.object(self.refresh.instagram, "refresh", side_effect=RuntimeError("scaduto")), \
+                mock.patch.object(self.refresh.instagram, "me", side_effect=RuntimeError("scaduto")):
+            self.assertEqual(self.refresh.main(), 1)
+
+    def test_check_report_hides_secrets(self):
+        with mock.patch.dict(os.environ, SECRETS), \
+                mock.patch.object(self.m.check.youtube, "channel", side_effect=RuntimeError("errore csecret rtoken")), \
+                mock.patch.object(self.m.check.instagram, "me", return_value={"username": "testdistinto", "user_id": "1"}), \
+                mock.patch.object(self.m.check.instagram, "publishing_limit", return_value=(0, 100)):
+            self.assertEqual(self.m.check.main(), 1)
+        report = (self.repo / "stats" / "controllo.md").read_text()
+        self.assertIn("qualcosa non va", report)
+        self.assertIn("Instagram OK: @testdistinto", report)
+        self.assertIn("errore *** ***", report)
+        for value in SECRETS.values():
+            if len(value) >= 6:
+                self.assertNotIn(value, report)
+
+
 class ToolTests(unittest.TestCase):
     def test_add_and_approve(self):
         repo = make_repo()

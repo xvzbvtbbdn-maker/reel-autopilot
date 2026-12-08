@@ -10,8 +10,12 @@ FIELDS = ["reel", "platform", "published", "views", "reach", "avg_view_s", "avg_
 LABELS = {"youtube": "YouTube", "instagram": "Instagram"}
 
 
+def published_items():
+    return [it for _, it in load_items() if it.get("status")]
+
+
 def collect(cfg):
-    items = [it for _, it in load_items() if it.get("status")]
+    items = published_items()
     yt_list = [(it["status"]["youtube"]["id"], it["status"]["youtube"]["published_at"][:10])
                for it in items if "youtube" in it["status"]]
     yt = {}
@@ -19,12 +23,15 @@ def collect(cfg):
         try:
             yt = youtube.stats(yt_list)
         except Exception as e:  # noqa: BLE001 - keep Instagram numbers even if YouTube fails
+            yt = None
             log(f"YouTube statistiche: {e}")
     rows = []
     for it in items:
         duration = it.get("duration_s")
         for platform, st in it["status"].items():
             if platform == "youtube":
+                if yt is None:
+                    continue  # no empty rows when YouTube did not answer
                 m = dict(yt.get(st["id"], {}))
             elif platform == "instagram":
                 try:
@@ -88,8 +95,14 @@ def write(rows, stamp):
 
 def main():
     cfg = config()
+    if not published_items():
+        log("Ancora nessun reel pubblicato: niente da aggiornare.")
+        return 0
     stamp = now_utc().strftime("%Y-%m-%d %H:%M")
     rows = collect(cfg)
+    if not rows:
+        log("Nessun numero scaricato: lancia «Controllo collegamenti» per vedere quale collegamento non va.")
+        return 1
     paths = write(rows, stamp)
     commit(f"numeri dei reel {stamp}", paths)
     log(f"Salvati i numeri di {len(rows)} pubblicazioni.")

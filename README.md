@@ -14,8 +14,8 @@ Automatismi (scheda **Actions**):
 
 - **Pubblica reel** — ogni 30 minuti pubblica i reel arrivati al loro orario (tranne quelli fermati con `"hold": true`).
 - **Numeri dei reel** — alle 06:20 e alle 18:20 salva i numeri di YouTube e Instagram.
-- **Rinnovo token Instagram** — ogni lunedì rinnova il token (dura 60 giorni) e lo conserva cifrato in `state/`.
-- **Controllo collegamenti** — a mano: verifica YouTube, Instagram e la chiave senza pubblicare niente.
+- **Rinnovo token Instagram** — ogni notte controlla il token (dura 60 giorni): lo rinnova ogni 6 giorni e lo conserva cifrato in `state/`.
+- **Controllo collegamenti** — su richiesta: verifica YouTube, Instagram e la chiave senza pubblicare niente; l'esito va in [`stats/controllo.md`](stats/controllo.md).
 
 Secrets richiesti: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, `IG_TOKEN`, `STATE_KEY`.
 

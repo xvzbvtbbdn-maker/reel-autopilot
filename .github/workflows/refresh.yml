@@ -2,7 +2,7 @@ name: Rinnovo token Instagram
 
 on:
   schedule:
-    - cron: "40 3 * * 1"   # every Monday: the token lasts 60 days, renewing weekly keeps it alive
+    - cron: "40 3 * * *"   # daily check; the token (60 days) is renewed only when 6+ days have passed
   workflow_dispatch:
 
 permissions:

@@ -2,9 +2,12 @@ name: Controllo collegamenti
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["richieste/controllo.txt"]   # Claude asks for a check by updating this file
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
