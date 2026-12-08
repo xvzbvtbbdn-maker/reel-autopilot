@@ -61,7 +61,9 @@ def add(a):
             "category_id": cfg.get("youtube_category_id", "27"),
         },
         "instagram": {"caption": Path(a.caption_file).read_text(encoding="utf-8").strip()},
-        "tiktok": "a mano dal telefono",
+        "tiktok": "via Buffer (programmato da Claude)",
+        # voce sintetica realistica: etichetta IA su YouTube (Instagram la richiede per i reel con voce IA)
+        "synthetic": True,
     }
     if not item["cover"]:
         del item["cover"]
