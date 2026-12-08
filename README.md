@@ -7,6 +7,7 @@ Gira gratis su GitHub Actions; le chiavi stanno solo nei Secrets del progetto.
 |---|---|
 | Coda dei reel (testo, orario, approvato sì/no) | `queue/` |
 | Video in attesa di pubblicazione | ramo `media` (servito da GitHub Pages) |
+| Sito pubblico richiesto da Google (home, privacy, termini) | `site/`, copiato sul ramo `media` insieme ai video |
 | Numeri di ogni reel | [`stats/README.md`](stats/README.md), `stats/history.csv` |
 | Impostazioni | `autopilot.json` — `"mode": "auto"` (esce all'orario) oppure `"approval"` (aspetta l'ok); `"hold": true` in un reel lo ferma |
 

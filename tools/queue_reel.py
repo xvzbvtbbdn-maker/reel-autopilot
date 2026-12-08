@@ -1,7 +1,8 @@
 """Workspace helper used by Claude (not by GitHub Actions).
 
 Adds a reel to the queue, approves it, and rebuilds the `media` branch so that it holds only the
-videos still waiting to be published (an orphan commit each time, so the repository never grows).
+videos still waiting to be published, plus the small public site in site/ (an orphan commit each
+time, so the repository never grows).
 
   python tools/queue_reel.py add --repo CLONE --id d11_x --video v.mp4 --cover c.jpg --duration 58.2 \
          --when "2026-12-08 18:30" --title "..." --caption-file cap.txt --description-file desc.txt \
@@ -105,8 +106,13 @@ def sync_media(a):
     run(["git", "init", "-q", "-b", "media", tmp])
     for name, path in files.items():
         shutil.copy2(path, tmp / name)
+    site = repo / "site"  # home page, privacy policy and terms: Google wants them before the app can be published
+    for page in (sorted(site.iterdir()) if site.is_dir() else []):
+        if page.is_file():
+            shutil.copy2(page, tmp / page.name)
     (tmp / ".nojekyll").write_text("")
-    (tmp / "index.html").write_text("<!doctype html><meta charset=utf-8><title>media</title>ok\n")
+    if not (tmp / "index.html").exists():
+        (tmp / "index.html").write_text("<!doctype html><meta charset=utf-8><title>media</title>ok\n")
     run(["git", "-C", tmp, "add", "-A"])
     run(["git", "-C", tmp, "-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com", "commit", "-q",
          "-m", f"video in attesa di pubblicazione ({len(files)} file){TRAILER}"])
