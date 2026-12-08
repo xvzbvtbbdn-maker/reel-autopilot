@@ -8,15 +8,23 @@ import sys
 import requests
 
 from . import instagram, state, youtube
-from .common import STATS, commit, config, log, now_utc
+from .common import STATE, STATS, commit, config, log, now_utc
 
 SECRET_NAMES = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "IG_TOKEN", "STATE_KEY")
 
 
+def _has(*names):
+    return all(os.environ.get(n, "").strip() for n in names)
+
+
 def run_checks(cfg, seen):
-    lines, ok = [], True
+    """Returns (ok, pending, lines): pending = some keys are simply not added yet (not an error)."""
+    lines, ok, pending = [], True, False
     platforms = cfg.get("platforms", [])
-    if "youtube" in platforms:
+    if "youtube" in platforms and not _has("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+        pending = True
+        lines.append("YouTube: non ancora collegato (mancano YT_CLIENT_ID, YT_CLIENT_SECRET o YT_REFRESH_TOKEN)")
+    elif "youtube" in platforms:
         try:
             ch = youtube.channel()
             subs = ch.get("statistics", {}).get("subscriberCount", "?")
@@ -24,7 +32,10 @@ def run_checks(cfg, seen):
         except Exception as e:  # noqa: BLE001
             ok = False
             lines.append(f"YouTube NON OK: {e}")
-    if "instagram" in platforms:
+    if "instagram" in platforms and not (_has("IG_TOKEN") or (STATE / "ig_token.enc").exists()):
+        pending = True
+        lines.append("Instagram: non ancora collegato (manca IG_TOKEN)")
+    elif "instagram" in platforms:
         try:
             tok = instagram.token()
             seen.append(tok)
@@ -38,14 +49,18 @@ def run_checks(cfg, seen):
     pages_ok, line = pages(cfg)
     ok = ok and pages_ok
     lines.append(line)
-    try:
-        state._fernet()
-        lines.append("STATE_KEY OK")
-    except Exception as e:  # noqa: BLE001
-        ok = False
-        lines.append(f"STATE_KEY NON OK: {e}")
+    if not _has("STATE_KEY"):
+        pending = True
+        lines.append("STATE_KEY: non ancora aggiunta")
+    else:
+        try:
+            state._fernet()
+            lines.append("STATE_KEY OK")
+        except Exception as e:  # noqa: BLE001
+            ok = False
+            lines.append(f"STATE_KEY NON OK: {e}")
     lines.append(f"Modalità: {cfg.get('mode', 'approval')} · piattaforme automatiche: {', '.join(platforms)}")
-    return ok, lines
+    return ok, pending, lines
 
 
 def pages(cfg):
@@ -73,14 +88,14 @@ def scrub(line, seen=()):
 def main():
     cfg = config()
     seen = []
-    ok, lines = run_checks(cfg, seen)
+    ok, pending, lines = run_checks(cfg, seen)
     lines = [scrub(line, seen) for line in lines]
     for line in lines:
         log(line)
     stamp = now_utc().strftime("%Y-%m-%d %H:%M")
     STATS.mkdir(exist_ok=True)
     path = STATS / "controllo.md"
-    verdict = "tutto collegato" if ok else "qualcosa non va"
+    verdict = "qualcosa non va" if not ok else ("manca ancora qualcosa" if pending else "tutto collegato")
     path.write_text(f"# Controllo collegamenti\n\nUltimo controllo: {stamp} (UTC) — **{verdict}**\n\n"
                     + "".join(f"- {line}\n" for line in lines), encoding="utf-8")
     commit(f"controllo collegamenti {stamp}: {verdict}", [path])

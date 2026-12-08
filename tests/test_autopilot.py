@@ -337,6 +337,25 @@ class JobTests(unittest.TestCase):
                 self.assertNotIn(value, report)
 
 
+class CheckPendingTests(unittest.TestCase):
+    def test_missing_instagram_key_is_pending_not_error(self):
+        repo = make_repo()
+        m = fresh_env(repo)
+        env = {k: v for k, v in SECRETS.items() if k != "IG_TOKEN"}
+        for name in SECRETS:
+            os.environ.pop(name, None)
+        with mock.patch.dict(os.environ, env), \
+                mock.patch.object(m.check.youtube, "channel",
+                                  return_value={"snippet": {"title": "Test d'istinto"}, "statistics": {"subscriberCount": "12"}}), \
+                mock.patch.object(m.check.requests, "head", return_value=FakeResponse(200)):
+            self.assertEqual(m.check.main(), 0)
+        report = (repo / "stats" / "controllo.md").read_text()
+        self.assertIn("manca ancora qualcosa", report)
+        self.assertIn("YouTube OK: canale «Test d'istinto», 12 iscritti", report)
+        self.assertIn("Instagram: non ancora collegato", report)
+        self.assertIn("Pages OK", report)
+
+
 class ToolTests(unittest.TestCase):
     def test_add_and_approve(self):
         repo = make_repo()
