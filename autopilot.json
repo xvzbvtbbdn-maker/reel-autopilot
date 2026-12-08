@@ -3,10 +3,10 @@
   "timezone": "Europe/Rome",
   "default_publish_time": "18:30",
   "platforms": [
-    "youtube",
-    "instagram"
+    "youtube"
   ],
   "media_base_url": "auto",
   "instagram_api_version": "v25.0",
-  "youtube_category_id": "27"
+  "youtube_category_id": "27",
+  "note_platforms": "TikTok passa da Buffer (programmato da Claude); Instagram a mano finché Meta non sblocca l'account sviluppatore"
 }
