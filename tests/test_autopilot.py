@@ -195,6 +195,43 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(out["abc"]["avg_view_pct"], 49.2)
         self.assertEqual(out["abc"]["subs_gained"], 3)
 
+    def test_youtube_engaged_views_separate_call(self):
+        def analytics(method, url, kw):
+            if kw["params"]["metrics"] == "engagedViews":
+                return FakeResponse(200, {"columnHeaders": [{"name": "engagedViews"}], "rows": [[700]]})
+            return FakeResponse(200, {
+                "columnHeaders": [{"name": n} for n in ["views", "estimatedMinutesWatched", "averageViewDuration",
+                                                         "averageViewPercentage", "likes", "comments", "shares",
+                                                         "subscribersGained"]],
+                "rows": [[1400, 700.5, 30, 49.2, 88, 7, 12, 3]]})
+        self.route([
+            ("POST", "oauth2.googleapis.com/token", FakeResponse(200, {"access_token": "at"})),
+            ("GET", "youtube/v3/videos", FakeResponse(200, {"items": [
+                {"id": "abc", "statistics": {"viewCount": "1500", "likeCount": "90", "commentCount": "7"}}]})),
+            ("GET", "youtubeanalytics", analytics),
+        ])
+        out = self.m.youtube.stats([("abc", "2026-12-08")])
+        self.assertEqual(out["abc"]["engaged_views"], 700)
+        self.assertEqual(out["abc"]["engaged_pct"], 50.0)    # 700 of the 1,400 Analytics views
+        self.assertEqual(out["abc"]["avg_view_pct"], 49.2)
+        self.assertNotIn("_an_views", out["abc"])
+
+    def test_youtube_engaged_views_failure_keeps_other_numbers(self):
+        def analytics(method, url, kw):
+            if kw["params"]["metrics"] == "engagedViews":
+                return FakeResponse(400, {"error": {"message": "Unknown identifier (engagedViews)"}})
+            return FakeResponse(200, {"columnHeaders": [{"name": "views"}, {"name": "averageViewDuration"}],
+                                      "rows": [[100, 20]]})
+        self.route([
+            ("POST", "oauth2.googleapis.com/token", FakeResponse(200, {"access_token": "at"})),
+            ("GET", "youtube/v3/videos", FakeResponse(200, {"items": [{"id": "abc", "statistics": {"viewCount": "120"}}]})),
+            ("GET", "youtubeanalytics", analytics),
+        ])
+        out = self.m.youtube.stats([("abc", "2026-12-08")])
+        self.assertEqual(out["abc"]["views"], 120)
+        self.assertEqual(out["abc"]["avg_view_s"], 20.0)
+        self.assertNotIn("engaged_views", out["abc"])
+
     def test_instagram_publish(self):
         polls = iter([{"status_code": "IN_PROGRESS"}, {"status_code": "FINISHED"}])
         router = self.route([
@@ -260,6 +297,27 @@ class ApiTests(unittest.TestCase):
         self.assertIn("| [d99_test](https://www.youtube.com/shorts/abc) | YouTube |", table)
         self.assertIn("1.500", table)
         self.assertTrue((self.repo / "stats" / "history.csv").exists())
+
+    def test_stats_new_columns_and_old_history_rewritten(self):
+        (self.repo / "stats" / "history.csv").write_text(
+            "at,reel,platform,published,views,reach,avg_view_s,avg_view_pct,minutes_watched,likes,comments,shares,"
+            "saves,subs_gained,url\n2026-12-08 21:15,d11_x,youtube,2026-12-08 21:14,0,,,,,,,,,,u\n", encoding="utf-8")
+        it = item(approved=True, variant={"cover": "B", "format": "long", "title_scheme": "S3"}, status={
+            "youtube": {"id": "abc", "url": "https://www.youtube.com/shorts/abc", "published_at": "2026-12-12T17:31:00+00:00"}})
+        it["platforms"] = ["youtube"]
+        self.m.common.save_json(self.repo / "queue" / "d99_test.json", it)
+        with mock.patch.object(self.m.stats.youtube, "stats", return_value={
+                "abc": {"views": 1500, "engaged_views": 900, "engaged_pct": 64.3, "avg_view_s": 30.0}}):
+            rows = self.m.stats.collect(self.m.common.config())
+            self.m.stats.write(rows, "2026-12-13 05:20")
+        hist = (self.repo / "stats" / "history.csv").read_text().splitlines()
+        self.assertTrue(hist[0].startswith("at,reel,platform,published,views,engaged_views,engaged_pct,"))
+        self.assertIn("d11_x", hist[1])
+        self.assertIn("900", hist[2])
+        table = (self.repo / "stats" / "README.md").read_text()
+        self.assertIn("Coinvolte", table)
+        self.assertIn("| 900 | 64.3% |", table)
+        self.assertIn("B long S3 |", table)
 
     def test_media_url_auto(self):
         self.repo = make_repo({"media_base_url": "auto"})
@@ -365,19 +423,30 @@ class ToolTests(unittest.TestCase):
         queue_reel.SOURCES = repo / "sources.json"
         cap, desc = repo / "cap.txt", repo / "desc.txt"
         cap.write_text("caption IG")
-        desc.write_text("descrizione YT")
+        desc.write_text("Story.\n\nSources: Netflix S-1 (SEC).\nNarrated with an AI voice.\n\n#netflix #business")
         (repo / "v.mp4").write_bytes(b"x")
         (repo / "c.jpg").write_bytes(b"x")
         args = types.SimpleNamespace(repo=str(repo), id="d11_x", video=str(repo / "v.mp4"), cover=str(repo / "c.jpg"),
                                      duration=58.2, when="2026-12-08 18:30", title="Titolo", caption_file=str(cap),
-                                     description_file=str(desc), tags="money, business", approved=False)
+                                     description_file=str(desc), tags="money, business", approved=False,
+                                     cover_variant="B", format="standard", title_scheme="S6", structure="pov")
         queue_reel.add(args)
         saved = json.loads((repo / "queue" / "d11_x.json").read_text())
+        self.assertEqual(saved["variant"], {"cover": "B", "format": "standard", "title_scheme": "S6", "structure": "pov"})
         self.assertEqual(saved["publish_at"], "2026-12-08T18:30:00+01:00")
         self.assertFalse(saved["approved"])
         self.assertEqual(saved["youtube"]["tags"], ["money", "business"])
         queue_reel.approve(types.SimpleNamespace(repo=str(repo), id="d11_x"))
         self.assertTrue(json.loads((repo / "queue" / "d11_x.json").read_text())["approved"])
+
+    def test_add_refuses_rule_breaks(self):
+        sys.path.insert(0, str(HERE / "tools"))
+        import queue_reel
+        self.assertEqual(queue_reel.rule_problems("Netflix for $50 Million: Buy or Pass?",
+                                                  "x\nSources: a.\nNarrated with an AI voice.\n#a #b #c #d #e"), [])
+        problems = queue_reel.rule_problems("POV: You Run Blockbuster and Netflix Is Yours for $50 Million. Buy or Pass?",
+                                            "no sources here #a #b #c #d #e #f")
+        self.assertEqual(len(problems), 4)
 
 
 if __name__ == "__main__":

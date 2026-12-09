@@ -112,9 +112,33 @@ def stats(videos):
             continue  # Analytics usually lags 1-2 days behind
         row = dict(zip([c["name"] for c in data.get("columnHeaders", [])], rows[0]))
         o = out.setdefault(video_id, {})
+        if row.get("views") is not None:
+            o["_an_views"] = int(row["views"])
         o["avg_view_s"] = round(float(row.get("averageViewDuration", 0)), 1)
         o["avg_view_pct"] = round(float(row.get("averageViewPercentage", 0)), 1)
         o["minutes_watched"] = round(float(row.get("estimatedMinutesWatched", 0)), 1)
         o["shares"] = int(row.get("shares", 0))
         o["subs_gained"] = int(row.get("subscribersGained", 0))
+    # Engaged views (= viewers who stayed past the first seconds, no loops): what YouTube counts for the Partner
+    # Program. Separate call, so a problem here never costs the other numbers.
+    for video_id, start in videos:
+        try:
+            data = api_json(request("GET", ANALYTICS, headers=_headers(token), params={
+                "ids": "channel==MINE", "startDate": start, "endDate": today,
+                "metrics": "engagedViews", "filters": f"video=={video_id}"}), "YouTube Analytics (visualizzazioni coinvolte)")
+        except ApiError as e:
+            log(f"  YouTube Analytics {video_id} (visualizzazioni coinvolte): {e}")
+            continue
+        rows = data.get("rows") or []
+        if not rows:
+            continue
+        row = dict(zip([c["name"] for c in data.get("columnHeaders", [])], rows[0]))
+        if row.get("engagedViews") is None:
+            continue
+        o = out.setdefault(video_id, {})
+        o["engaged_views"] = int(row["engagedViews"])
+        if o.get("_an_views"):
+            o["engaged_pct"] = round(100 * o["engaged_views"] / o["_an_views"], 1)
+    for o in out.values():
+        o.pop("_an_views", None)
     return out
