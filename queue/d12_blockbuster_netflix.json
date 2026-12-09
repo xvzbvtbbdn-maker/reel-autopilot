@@ -1,0 +1,29 @@
+{
+  "id": "d12_blockbuster_netflix",
+  "video": "d12_blockbuster_netflix.mp4",
+  "cover": "d12_blockbuster_netflix.jpg",
+  "duration_s": 60.2,
+  "publish_at": "2026-12-09T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "POV: You Run Blockbuster and Netflix Is Yours for $50 Million. Buy or Pass?",
+    "description": "In 2000, Netflix's founders offered to sell the company to Blockbuster for $50 million. Blockbuster passed. Would you have bought it?\n\nThat year, Netflix lost $57 million, more than its own price tag. Blockbuster made $800 million from late fees, 16% of its revenue, and Netflix's whole idea was no late fees. Blockbuster went online in 2004, dropped late fees in 2005 and filed for bankruptcy in 2010. Netflix is now worth over $200 billion.\n\nWhat did your instinct say: buy or pass?\n\nSources: Reed Hastings, No Rules Rules (2020); Netflix Form S-1 (SEC); Washington Post via UPI (2003); Blockbuster press release (Dec 14, 2004); CNN Money (Sept 23, 2010); NFLX price via Benzinga (Dec 7, 2026).\nNarrated with an AI voice.\n\n#netflix #blockbuster #business #money #businesshistory",
+    "tags": [
+      "netflix",
+      "blockbuster",
+      "business history",
+      "late fees",
+      "business",
+      "money psychology"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "POV: it's 2000, you run Blockbuster, and Netflix is yours for $50 million. Buy or pass? 🤔\n\nThat year, Netflix lost $57 million, more than its own price tag. Blockbuster made $800 million from late fees, 16% of its revenue. Netflix's whole idea: no late fees. Blockbuster passed, went online only in 2004, and filed for bankruptcy in 2010. Netflix is now worth over $200 billion.\n\nWhat did your instinct say: buy or pass? 👇\n\nSources: Reed Hastings, No Rules Rules (2020); Netflix Form S-1 (SEC); Washington Post via UPI (2003); Blockbuster press release (Dec 14, 2004); CNN Money (Sept 23, 2010); NFLX price via Benzinga (Dec 7, 2026).\n\n#netflix #blockbuster #business #money #businesshistory"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true
+}
