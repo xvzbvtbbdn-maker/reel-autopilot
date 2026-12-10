@@ -6,7 +6,8 @@ from . import instagram, youtube
 from .common import STATS, commit, config, load_items, log, now_utc
 
 FIELDS = ["reel", "platform", "published", "views", "engaged_views", "engaged_pct", "reach", "avg_view_s", "avg_view_pct",
-          "minutes_watched", "likes", "comments", "shares", "saves", "subs_gained", "cover", "format", "title_scheme", "url"]
+          "minutes_watched", "likes", "comments", "shares", "saves", "subs_gained", "cover", "format", "title_scheme",
+          "privacy", "url"]
 LABELS = {"youtube": "YouTube", "instagram": "Instagram"}
 
 
@@ -106,6 +107,9 @@ def write(rows, stamp):
             " ".join(x for x in (r.get("cover"), r.get("format"), r.get("title_scheme")) if x) or "–"]) + " |")
     if not rows:
         lines.append("| ancora nessun reel pubblicato | | | | | | | | | | | | |")
+    hidden = [r for r in rows if r.get("privacy") and r["privacy"] != "public"]
+    if hidden:
+        lines += ["", "**Attenzione, video non pubblici:** " + ", ".join(f"{r['reel']} ({r['privacy']})" for r in hidden)]
     (STATS / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return [hist, STATS / "latest.csv", STATS / "README.md"]
 

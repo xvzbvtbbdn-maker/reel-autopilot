@@ -92,12 +92,21 @@ def stats(videos):
     ids = [v for v, _ in videos]
     for i in range(0, len(ids), 50):
         data = api_json(request("GET", f"{API}/videos", headers=_headers(token),
-                                params={"part": "statistics", "id": ",".join(ids[i:i + 50])}),
+                                params={"part": "statistics,status", "id": ",".join(ids[i:i + 50])}),
                         "YouTube: statistiche")
         for item in data.get("items", []):
             s = item.get("statistics", {})
+            st = item.get("status", {})
             out[item["id"]] = {"views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
-                               "comments": int(s.get("commentCount", 0))}
+                               "comments": int(s.get("commentCount", 0)), "privacy": st.get("privacyStatus", "")}
+            # Visibility check (10/12): a video that is not public, still processing or rejected gets no views.
+            extra = ", ".join(f"{k}={st[k]}" for k in ("rejectionReason", "failureReason") if st.get(k))
+            log(f"  {item['id']}: visibilità {st.get('privacyStatus', '?')}, caricamento {st.get('uploadStatus', '?')}, "
+                f"per bambini {st.get('madeForKids', '?')}, incorporabile {st.get('embeddable', '?')}"
+                + (f", {extra}" if extra else ""))
+        missing = set(ids[i:i + 50]) - {it["id"] for it in data.get("items", [])}
+        for vid in sorted(missing):  # deleted, or not visible to this account
+            log(f"  {vid}: NON TROVATO dall'API (cancellato o non accessibile)")
     today = dt.date.today().isoformat()
     for video_id, start in videos:
         try:
