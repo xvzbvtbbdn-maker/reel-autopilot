@@ -1,5 +1,7 @@
-at,reel,platform,published,views,engaged_views,engaged_pct,reach,avg_view_s,avg_view_pct,minutes_watched,likes,comments,shares,saves,subs_gained,cover,format,title_scheme,url
-2026-12-09 19:00,d12_blockbuster_netflix,youtube,2026-12-09 17:32,0,,,,,,,0,0,,,,A,standard,S6,https://www.youtube.com/shorts/LsBqB9FUlD4
-2026-12-10 07:42,d12_blockbuster_netflix,youtube,2026-12-09 17:32,0,,,,,,,0,0,,,,A,standard,S6,https://www.youtube.com/shorts/LsBqB9FUlD4
-2026-12-10 17:32,d13_second_chocolate,youtube,2026-12-10 17:31,0,,,,,,,0,0,,,,B,standard,S1,https://www.youtube.com/shorts/DR6PRhhidjY
-2026-12-10 17:32,d12_blockbuster_netflix,youtube,2026-12-09 17:32,1,,,,,,,0,0,,,,A,standard,S6,https://www.youtube.com/shorts/LsBqB9FUlD4
+at,reel,platform,published,views,engaged_views,engaged_pct,reach,avg_view_s,avg_view_pct,minutes_watched,likes,comments,shares,saves,subs_gained,cover,format,title_scheme,privacy,url
+2026-12-09 19:00,d12_blockbuster_netflix,youtube,2026-12-09 17:32,0,,,,,,,0,0,,,,A,standard,S6,,https://www.youtube.com/shorts/LsBqB9FUlD4
+2026-12-10 07:42,d12_blockbuster_netflix,youtube,2026-12-09 17:32,0,,,,,,,0,0,,,,A,standard,S6,,https://www.youtube.com/shorts/LsBqB9FUlD4
+2026-12-10 17:32,d13_second_chocolate,youtube,2026-12-10 17:31,0,,,,,,,0,0,,,,B,standard,S1,,https://www.youtube.com/shorts/DR6PRhhidjY
+2026-12-10 17:32,d12_blockbuster_netflix,youtube,2026-12-09 17:32,1,,,,,,,0,0,,,,A,standard,S6,,https://www.youtube.com/shorts/LsBqB9FUlD4
+2026-12-10 18:38,d13_second_chocolate,youtube,2026-12-10 17:31,0,,,,,,,0,0,,,,B,standard,S1,public,https://www.youtube.com/shorts/DR6PRhhidjY
+2026-12-10 18:38,d12_blockbuster_netflix,youtube,2026-12-09 17:32,1,,,,,,,0,0,,,,A,standard,S6,public,https://www.youtube.com/shorts/LsBqB9FUlD4
