@@ -1,0 +1,35 @@
+{
+  "id": "d13_second_chocolate",
+  "video": "d13_second_chocolate.mp4",
+  "cover": "d13_second_chocolate.jpg",
+  "duration_s": 48.55,
+  "publish_at": "2026-12-10T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "The Chocolate Trick Worth 21% More Tips",
+    "description": "Same two chocolates with the bill: tips up 14%... or up 21%. What changed? 🍫\n\nIn a restaurant study, servers gave diners candy with the check. No candy: an average tip of 18.95% of the bill. One chocolate each: tips grew about 3%. Two chocolates each: about 14%. The winner gave the same two chocolates differently: one each with the bill, then, walking away, the server turned back and offered a second one. Tips: about 21% higher. The researchers point to reciprocity.\n\nWould a second chocolate change your tip? 👇\n\nSources: Strohmetz, Rind, Fisher & Lynn, \"Sweetening the Till: The Use of Candy to Increase Restaurant Tipping,\" Journal of Applied Social Psychology 32(2), 300-309 (2002); study 2 averages via changingminds.org.\nNarrated with an AI voice.\n\n#psychology #tipping #restaurant #money #reciprocity",
+    "tags": [
+      "psychology",
+      "tipping",
+      "restaurant",
+      "reciprocity",
+      "money",
+      "business"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "Same two chocolates with the bill: tips up 14%... or up 21%. What changed? 🍫\n\nIn a restaurant study, servers gave diners candy with the check. No candy: an average tip of 18.95% of the bill. One chocolate each: tips grew about 3%. Two chocolates each: about 14%. The winner gave the same two chocolates differently: one each with the bill, then, walking away, the server turned back and offered a second one. Tips: about 21% higher. The researchers point to reciprocity.\n\nWould a second chocolate change your tip? 👇\n\nSources: Strohmetz, Rind, Fisher & Lynn, \"Sweetening the Till: The Use of Candy to Increase Restaurant Tipping,\" Journal of Applied Social Psychology 32(2), 300-309 (2002); study 2 averages via changingminds.org.\nNarrated with an AI voice.\n\n#psychology #tipping #restaurant #money #reciprocity"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "B",
+    "format": "standard",
+    "title_scheme": "S1",
+    "structure": "indovina"
+  }
+}
