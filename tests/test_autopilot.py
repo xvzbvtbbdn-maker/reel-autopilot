@@ -182,6 +182,8 @@ class ApiTests(unittest.TestCase):
     def test_youtube_stats(self):
         self.route([
             ("POST", "oauth2.googleapis.com/token", FakeResponse(200, {"access_token": "at"})),
+            ("GET", "youtube/v3/channels", FakeResponse(200, {"items": [{"id": "UC1", "status": {"privacyStatus": "public"},
+                                                             "statistics": {"videoCount": "3"}}]})),
             ("GET", "youtube/v3/videos", FakeResponse(200, {"items": [
                 {"id": "abc", "statistics": {"viewCount": "1500", "likeCount": "90", "commentCount": "7"}}]})),
             ("GET", "youtubeanalytics", FakeResponse(200, {
@@ -195,6 +197,19 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(out["abc"]["avg_view_pct"], 49.2)
         self.assertEqual(out["abc"]["subs_gained"], 3)
 
+    def test_youtube_channel_status_failure_keeps_numbers(self):
+        self.route([
+            ("POST", "oauth2.googleapis.com/token", FakeResponse(200, {"access_token": "at"})),
+            ("GET", "youtube/v3/channels", FakeResponse(403, {"error": {"message": "insufficientPermissions"}})),
+            ("GET", "youtube/v3/videos", FakeResponse(200, {"items": [
+                {"id": "abc", "statistics": {"viewCount": "15", "likeCount": "1", "commentCount": "0"},
+                 "status": {"privacyStatus": "public"}}]})),
+            ("GET", "youtubeanalytics", FakeResponse(200, {"rows": []})),
+        ])
+        out = self.m.youtube.stats([("abc", "2026-12-10")])
+        self.assertEqual(out["abc"]["views"], 15)
+        self.assertEqual(out["abc"]["privacy"], "public")
+
     def test_youtube_engaged_views_separate_call(self):
         def analytics(method, url, kw):
             if kw["params"]["metrics"] == "engagedViews":
@@ -206,6 +221,8 @@ class ApiTests(unittest.TestCase):
                 "rows": [[1400, 700.5, 30, 49.2, 88, 7, 12, 3]]})
         self.route([
             ("POST", "oauth2.googleapis.com/token", FakeResponse(200, {"access_token": "at"})),
+            ("GET", "youtube/v3/channels", FakeResponse(200, {"items": [{"id": "UC1", "status": {"privacyStatus": "public"},
+                                                             "statistics": {"videoCount": "3"}}]})),
             ("GET", "youtube/v3/videos", FakeResponse(200, {"items": [
                 {"id": "abc", "statistics": {"viewCount": "1500", "likeCount": "90", "commentCount": "7"}}]})),
             ("GET", "youtubeanalytics", analytics),
@@ -224,6 +241,7 @@ class ApiTests(unittest.TestCase):
                                       "rows": [[100, 20]]})
         self.route([
             ("POST", "oauth2.googleapis.com/token", FakeResponse(200, {"access_token": "at"})),
+            ("GET", "youtube/v3/channels", FakeResponse(200, {"items": []})),
             ("GET", "youtube/v3/videos", FakeResponse(200, {"items": [{"id": "abc", "statistics": {"viewCount": "120"}}]})),
             ("GET", "youtubeanalytics", analytics),
         ])

@@ -89,6 +89,19 @@ def stats(videos):
         return {}
     token = access_token()
     out = {}
+    # Channel check (11/12): videos are public but get almost no views; log the channel's own status too.
+    # One read-only call (youtube.readonly); a problem here never costs the video numbers.
+    try:
+        ch = api_json(request("GET", f"{API}/channels", headers=_headers(token),
+                              params={"part": "status,statistics", "mine": "true"}), "YouTube: stato del canale")
+        for c in ch.get("items", []):
+            cs, cst = c.get("status", {}), c.get("statistics", {})
+            log(f"  canale {c.get('id', '?')}: visibilità {cs.get('privacyStatus', '?')}, collegato {cs.get('isLinked', '?')}, "
+                f"video lunghi {cs.get('longUploadsStatus', '?')}, per bambini {cs.get('madeForKids', '?')} "
+                f"(dichiarato {cs.get('selfDeclaredMadeForKids', '?')}), iscritti {cst.get('subscriberCount', '?')}, "
+                f"video {cst.get('videoCount', '?')}, visualizzazioni {cst.get('viewCount', '?')}")
+    except ApiError as e:
+        log(f"  YouTube: stato del canale non letto ({e})")
     ids = [v for v, _ in videos]
     for i in range(0, len(ids), 50):
         data = api_json(request("GET", f"{API}/videos", headers=_headers(token),
