@@ -1,0 +1,35 @@
+{
+  "id": "d14_costco_hot_dog",
+  "video": "d14_costco_hot_dog.mp4",
+  "cover": "d14_costco_hot_dog.jpg",
+  "duration_s": 56.06,
+  "publish_at": "2026-12-11T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "The Secret Behind Costco's $1.50 Hot Dog",
+    "description": "Costco's hot dog combo: $1.50 since 1985. How? 🌭\n\nFormer CEO Craig Jelinek recalled telling co-founder Jim Sinegal: \"We are losing our rear ends.\" The reply ended with: \"Figure it out.\" In 2009, Costco's own hot dog arrived: a quarter pound plus, all beef, still $1.50. Costco built its own hot dog plant, then a second one in Illinois. In fiscal 2025 it sold 245.1 million combos worldwide. With inflation the combo would cost about $4.65 (Newsweek, 2026), but CEO Ron Vachris says: \"The hot dog price will not change as long as I'm around.\" Why keep it? Jelinek admitted people would still buy it at $1.75, \"but it's the mindset that when you think of Costco, you think of the $1.50 hot dog.\"\n\nWould you pay $1.75? 👇\n\nSources: Craig Jelinek, Issaquah Chamber of Commerce speech (2018), via 425 Business; The Costco Connection (March 2009); Costco 2026 Annual Shareholders Meeting (FY2025); Newsweek (2026), CPI Inflation Calculator; Ron Vachris on Costco's Instagram (March 2026), via KSHB and Fortune; WSJ via Chowhound (Illinois plant).\nNarrated with an AI voice.\n\n#costco #hotdog #business #money #pricing",
+    "tags": [
+      "costco",
+      "hotdog",
+      "pricing",
+      "business",
+      "money",
+      "inflation"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "Costco's hot dog combo: $1.50 since 1985. How? 🌭\n\nFormer CEO Craig Jelinek recalled telling co-founder Jim Sinegal: \"We are losing our rear ends.\" The reply ended with: \"Figure it out.\" In 2009, Costco's own hot dog arrived: a quarter pound plus, all beef, still $1.50. Costco built its own hot dog plant, then a second one in Illinois. In fiscal 2025 it sold 245.1 million combos worldwide. With inflation the combo would cost about $4.65 (Newsweek, 2026), but CEO Ron Vachris says: \"The hot dog price will not change as long as I'm around.\" Why keep it? Jelinek admitted people would still buy it at $1.75, \"but it's the mindset that when you think of Costco, you think of the $1.50 hot dog.\"\n\nWould you pay $1.75? 👇\n\nSources: Craig Jelinek, Issaquah Chamber of Commerce speech (2018), via 425 Business; The Costco Connection (March 2009); Costco 2026 Annual Shareholders Meeting (FY2025); Newsweek (2026), CPI Inflation Calculator; Ron Vachris on Costco's Instagram (March 2026), via KSHB and Fortune; WSJ via Chowhound (Illinois plant).\nNarrated with an AI voice.\n\n#costco #hotdog #business #money #pricing"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "standard",
+    "title_scheme": "S2",
+    "structure": "cronologia"
+  }
+}
