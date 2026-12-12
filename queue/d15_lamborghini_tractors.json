@@ -31,5 +31,12 @@
     "format": "long",
     "title_scheme": "S3",
     "structure": "racconto"
+  },
+  "status": {
+    "youtube": {
+      "id": "8Mfg44ASNgo",
+      "url": "https://www.youtube.com/shorts/8Mfg44ASNgo",
+      "published_at": "2026-12-12T17:32:07+00:00"
+    }
   }
 }
