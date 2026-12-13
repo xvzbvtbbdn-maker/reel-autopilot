@@ -1,0 +1,35 @@
+{
+  "id": "d17_penny_cost",
+  "video": "d17_penny_cost.mp4",
+  "cover": "d17_penny_cost.jpg",
+  "duration_s": 29.26,
+  "publish_at": "2026-12-14T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "The US Penny Cost 3.69 Cents to Make",
+    "description": "Each U.S. penny cost 3.69 cents to make. 🪙\n\nIn fiscal year 2024 the U.S. Mint spent 3.69 cents to produce and distribute every one-cent coin, more than double the cost of a decade earlier (1.42 cents). It made about 3.2 billion pennies that year and reported a loss of about $85 million on them. On November 12, 2025, after 232 years of penny production, the Mint struck its last circulating penny in Philadelphia. Pennies remain legal tender. And the five-cent nickel? 13.78 cents per coin in FY2024.\n\nWorth 1 cent, cost almost 4: keep it or kill it? 👇\n\nSources: U.S. Mint, Penny FAQ and press release (Nov. 12, 2025); U.S. Mint FY2024 Annual Report (via Coin World); Axios (May 22, 2025).\nNarrated with an AI voice.\n\n#penny #money #economics #usmint #didyouknow",
+    "tags": [
+      "penny",
+      "us mint",
+      "money",
+      "economics",
+      "coins",
+      "nickel"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "Each U.S. penny cost 3.69 cents to make. 🪙\n\nIn fiscal year 2024 the U.S. Mint spent 3.69 cents to produce and distribute every one-cent coin, more than double the cost of a decade earlier (1.42 cents). It made about 3.2 billion pennies that year and reported a loss of about $85 million on them. On November 12, 2025, after 232 years of penny production, the Mint struck its last circulating penny in Philadelphia. Pennies remain legal tender. And the five-cent nickel? 13.78 cents per coin in FY2024.\n\nWorth 1 cent, cost almost 4: keep it or kill it? 👇\n\nSources: U.S. Mint, Penny FAQ and press release (Nov. 12, 2025); U.S. Mint FY2024 Annual Report (via Coin World); Axios (May 22, 2025).\nNarrated with an AI voice.\n\n#penny #money #economics #usmint #didyouknow"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S1",
+    "structure": "indovina"
+  }
+}
