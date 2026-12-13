@@ -6,7 +6,7 @@ time, so the repository never grows).
 
   python tools/queue_reel.py add --repo CLONE --id d11_x --video v.mp4 --cover c.jpg --duration 58.2 \
          --when "2026-12-08 18:30" --title "..." --caption-file cap.txt --description-file desc.txt \
-         --tags "money,business" [--approved] [--cover-variant A|B --format standard|long --title-scheme S1-S6
+         --tags "money,business" [--approved] [--cover-variant A|B --format short|standard|long --title-scheme S1-S6
          --structure pov|indovina|...]
   Rules checked before queueing (9/12/2026): YouTube title ≤ 45 characters, sources and «AI voice» in the description,
   at most 5 hashtags.
@@ -165,7 +165,7 @@ def main():
     pa.add_argument("--tags", default="")
     pa.add_argument("--approved", action="store_true")
     pa.add_argument("--cover-variant", choices=["A", "B"])
-    pa.add_argument("--format", choices=["standard", "long"])
+    pa.add_argument("--format", choices=["short", "standard", "long"])   # short = 25-35 s, dal 13/12/2026
     pa.add_argument("--title-scheme", choices=["S1", "S2", "S3", "S4", "S5", "S6"])
     pa.add_argument("--structure")
     pp = sub.add_parser("approve")
