@@ -1,0 +1,35 @@
+{
+  "id": "d16_ikea_effect",
+  "video": "d16_ikea_effect.mp4",
+  "cover": "d16_ikea_effect.jpg",
+  "duration_s": 34.95,
+  "publish_at": "2026-12-13T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Would You Pay 63% More for This IKEA Box?",
+    "description": "Same IKEA box. One group paid 63% more for it. 📦\n\nIn a 2012 study by Michael Norton, Daniel Mochon and Dan Ariely, some people assembled an IKEA storage box while others got the same box already built. Builders bid an average of 78 cents for it; non-builders bid 48 cents: a 63% premium. In another experiment, people folded origami frogs and cranes. They bid 23 cents for their own creations, close to the 27 cents others bid for origami made by experts, while strangers offered 5 cents for the amateurs' work. The researchers called it the IKEA effect: labor leads to love.\n\nEver built furniture and called it a masterpiece? 👇\n\nSource: Norton, Mochon & Ariely, \"The IKEA effect: When labor leads to love\", Journal of Consumer Psychology 22(3), 453-460 (2012).\nNarrated with an AI voice.\n\n#ikea #psychology #money #business #didyouknow",
+    "tags": [
+      "ikea",
+      "ikea effect",
+      "psychology",
+      "money",
+      "business",
+      "behavioral economics"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "Same IKEA box. One group paid 63% more for it. 📦\n\nIn a 2012 study by Michael Norton, Daniel Mochon and Dan Ariely, some people assembled an IKEA storage box while others got the same box already built. Builders bid an average of 78 cents for it; non-builders bid 48 cents: a 63% premium. In another experiment, people folded origami frogs and cranes. They bid 23 cents for their own creations, close to the 27 cents others bid for origami made by experts, while strangers offered 5 cents for the amateurs' work. The researchers called it the IKEA effect: labor leads to love.\n\nEver built furniture and called it a masterpiece? 👇\n\nSource: Norton, Mochon & Ariely, \"The IKEA effect: When labor leads to love\", Journal of Consumer Psychology 22(3), 453-460 (2012).\nNarrated with an AI voice.\n\n#ikea #psychology #money #business #didyouknow"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S6",
+    "structure": "a_contro_b"
+  }
+}
