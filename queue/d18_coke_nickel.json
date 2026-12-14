@@ -1,0 +1,35 @@
+{
+  "id": "d18_coke_nickel",
+  "video": "d18_coke_nickel.mp4",
+  "cover": "d18_coke_nickel.jpg",
+  "duration_s": 30.66,
+  "publish_at": "2026-12-14T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Coke's Secret Memo: Every 9th Bottle Empty",
+    "description": "A Coke cost 5 cents for over 70 years. 🥤\n\nFrom 1886 until 1959, a 6.5-ounce Coca-Cola sold for a nickel. In 1899 two Chattanooga lawyers got the bottling rights for one dollar, with syrup fixed at 90 cents a gallon and a contract with no end date (it was renegotiated in 1921). By 1950 about 400,000 of the 460,000 vending machines in the US were Coca-Cola's, and they took a single coin: a nickel. The company asked the Treasury for a 7.5-cent coin, and its boss asked his hunting buddy, President Eisenhower, for help. No luck. Internal memos even floated making one bottle in nine come out empty, so the average price would rise to about 5.6 cents. It never happened. Inflation ended the nickel Coke anyway: the last ones sold around 1959.\n\nWould you buy a Coke if one in nine was empty? 👇\n\nSources: Daniel Levy & Andrew T. Young, \"The Real Thing: Nominal Price Rigidity of the Nickel Coke, 1886-1959\", Journal of Money, Credit and Banking (2004); NPR Planet Money, \"Why Coke Cost A Nickel For 70 Years\" (2012) and episode 416 (2015).\nNarrated with an AI voice.\n\n#cocacola #money #economics #history #didyouknow",
+    "tags": [
+      "coca-cola",
+      "coke",
+      "nickel",
+      "money",
+      "economics",
+      "history"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "A Coke cost 5 cents for over 70 years. 🥤\n\nFrom 1886 until 1959, a 6.5-ounce Coca-Cola sold for a nickel. In 1899 two Chattanooga lawyers got the bottling rights for one dollar, with syrup fixed at 90 cents a gallon and a contract with no end date (it was renegotiated in 1921). By 1950 about 400,000 of the 460,000 vending machines in the US were Coca-Cola's, and they took a single coin: a nickel. The company asked the Treasury for a 7.5-cent coin, and its boss asked his hunting buddy, President Eisenhower, for help. No luck. Internal memos even floated making one bottle in nine come out empty, so the average price would rise to about 5.6 cents. It never happened. Inflation ended the nickel Coke anyway: the last ones sold around 1959.\n\nWould you buy a Coke if one in nine was empty? 👇\n\nSources: Daniel Levy & Andrew T. Young, \"The Real Thing: Nominal Price Rigidity of the Nickel Coke, 1886-1959\", Journal of Money, Credit and Banking (2004); NPR Planet Money, \"Why Coke Cost A Nickel For 70 Years\" (2012) and episode 416 (2015).\nNarrated with an AI voice.\n\n#cocacola #money #economics #history #didyouknow"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S2",
+    "structure": "cronologia"
+  }
+}
