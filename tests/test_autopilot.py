@@ -267,6 +267,30 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(create["video_url"], "https://media.example/x/v.mp4")
         self.assertEqual(create["cover_url"], "https://media.example/x/c.jpg")
 
+    def test_instagram_publish_ai_label(self):
+        polls = iter([{"status_code": "FINISHED"}])
+        router = self.route([
+            ("GET", "/me", FakeResponse(200, {"user_id": "1789", "username": "testdistinto"})),
+            ("POST", "/1789/media_publish", FakeResponse(200, {"id": "M1"})),
+            ("POST", "/1789/media", FakeResponse(200, {"id": "C1"})),
+            ("GET", "/C1", lambda m, u, kw: FakeResponse(200, next(polls))),
+            ("GET", "/M1", FakeResponse(200, {"permalink": "https://www.instagram.com/reel/abc/", "is_ai_generated": True})),
+        ])
+        res = self.m.instagram.publish(self.m.common.config(), "https://media.example/x/v.mp4", "cap", poll_s=0,
+                                       synthetic=True)
+        create = [c for c in router.calls if c[1].endswith("/1789/media")][0][2]["data"]
+        self.assertEqual(create["is_ai_generated"], "true")
+        self.assertEqual(res["ai_label"], True)
+
+    def test_instagram_label_refused_publishes_nothing(self):
+        router = self.route([
+            ("GET", "/me", FakeResponse(200, {"user_id": "1789"})),
+            ("POST", "/1789/media", FakeResponse(400, {"error": {"message": "Unsupported parameter is_ai_generated"}})),
+        ])
+        with self.assertRaises(self.m.common.ApiError):
+            self.m.instagram.publish(self.m.common.config(), "u", "c", poll_s=0, synthetic=True)
+        self.assertFalse([c for c in router.calls if c[1].endswith("/media_publish")])
+
     def test_instagram_rejected_video(self):
         self.route([
             ("GET", "/me", FakeResponse(200, {"user_id": "1789"})),

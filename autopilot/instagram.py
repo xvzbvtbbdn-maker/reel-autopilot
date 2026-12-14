@@ -40,12 +40,18 @@ def publishing_limit(cfg, tok, ig_id):
     return rows[0].get("quota_usage"), (rows[0].get("config") or {}).get("quota_total")
 
 
-def publish(cfg, video_url, caption, cover_url=None, poll_s=20, max_polls=40):
-    """Create a REELS container from a public video URL, wait until FINISHED, publish. Returns {"id", "url"}."""
+def publish(cfg, video_url, caption, cover_url=None, poll_s=20, max_polls=40, synthetic=False):
+    """Create a REELS container from a public video URL, wait until FINISHED, publish. Returns {"id", "url"}.
+
+    synthetic=True sets is_ai_generated (Content Publishing API, changelog 22/06/2026): Instagram shows the «AI info»
+    label. If Meta refuses the parameter the container is not created, so a reel is never published without the label.
+    """
     tok = token()
     ig = account_id(me(cfg, tok))
     params = {"media_type": "REELS", "video_url": video_url, "caption": caption[:2200],
               "share_to_feed": "true", "access_token": tok}
+    if synthetic:
+        params["is_ai_generated"] = "true"
     if cover_url:
         params["cover_url"] = cover_url
     container = api_json(request("POST", f"{GRAPH}/{_v(cfg)}/{ig}/media", data=params),
@@ -64,10 +70,15 @@ def publish(cfg, video_url, caption, cover_url=None, poll_s=20, max_polls=40):
     media_id = api_json(request("POST", f"{GRAPH}/{_v(cfg)}/{ig}/media_publish",
                                 data={"creation_id": container, "access_token": tok}),
                         "Instagram: pubblicazione")["id"]
-    info = api_json(request("GET", f"{GRAPH}/{_v(cfg)}/{media_id}",
-                            params={"fields": "permalink,timestamp", "access_token": tok}),
-                    "Instagram: link del reel")
-    return {"id": media_id, "url": info.get("permalink", "")}
+    fields = "permalink,timestamp" + (",is_ai_generated" if synthetic else "")
+    r = request("GET", f"{GRAPH}/{_v(cfg)}/{media_id}", params={"fields": fields, "access_token": tok})
+    if synthetic and r.status_code != 200:          # the reel is already out: never fail on the label check alone
+        r = request("GET", f"{GRAPH}/{_v(cfg)}/{media_id}", params={"fields": "permalink,timestamp", "access_token": tok})
+    info = api_json(r, "Instagram: link del reel")
+    out = {"id": media_id, "url": info.get("permalink", "")}
+    if synthetic:
+        out["ai_label"] = info.get("is_ai_generated", "non letto")
+    return out
 
 
 def insights(cfg, media_id, tok=None):

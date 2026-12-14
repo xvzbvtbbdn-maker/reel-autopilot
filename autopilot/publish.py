@@ -48,7 +48,8 @@ def publish_one(cfg, path, item, todo):
                     local = download(video_url, Path(tempfile.gettempdir()) / Path(item["video"]).name)
                 result = youtube.upload(local, item["youtube"], synthetic=item.get("synthetic", False))
             else:
-                result = instagram.publish(cfg, video_url, item["instagram"]["caption"], cover_url=cover_url)
+                result = instagram.publish(cfg, video_url, item["instagram"]["caption"], cover_url=cover_url,
+                                           synthetic=item.get("synthetic", False))
             result["published_at"] = now_utc().isoformat(timespec="seconds")
             item.setdefault("status", {})[platform] = result
             save_json(path, item)
