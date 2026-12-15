@@ -1,0 +1,35 @@
+{
+  "id": "d21_peak_end_pain",
+  "video": "d21_peak_end_pain.mp4",
+  "cover": "d21_peak_end_pain.jpg",
+  "duration_s": 28.05,
+  "publish_at": "2026-12-16T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Less Pain Feels Better? Not in Your Memory",
+    "description": "Pain for 60 seconds, or 90? Most people picked 90. 🧊\n\nIn a 1993 study by Daniel Kahneman and colleagues, people put one hand in painfully cold water (14 °C) for 60 seconds. In a second round they put the other hand in the same water for 60 seconds, then kept it there 30 seconds longer while the water was gently warmed to 15 °C: still painful, but less so. Asked which round they would repeat, a significant majority chose the longer one. We don't judge pain by how long it lasts, but by its worst moment and by how it ends: the peak-end rule.\n\n60 or 90: which one would you repeat? 👇\n\nSource: Kahneman, Fredrickson, Schreiber & Redelmeier, \"When More Pain Is Preferred to Less: Adding a Better End\", Psychological Science 4(6), 401-405 (1993).\nNarrated with an AI voice.\n\n#psychology #kahneman #memory #brain #didyouknow",
+    "tags": [
+      "psychology",
+      "kahneman",
+      "peak-end rule",
+      "memory",
+      "pain",
+      "behavioral science"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "Pain for 60 seconds, or 90? Most people picked 90. 🧊\n\nIn a 1993 study by Daniel Kahneman and colleagues, people put one hand in painfully cold water (14 °C) for 60 seconds. In a second round they put the other hand in the same water for 60 seconds, then kept it there 30 seconds longer while the water was gently warmed to 15 °C: still painful, but less so. Asked which round they would repeat, a significant majority chose the longer one. We don't judge pain by how long it lasts, but by its worst moment and by how it ends: the peak-end rule.\n\n60 or 90: which one would you repeat? 👇\n\nSource: Kahneman, Fredrickson, Schreiber & Redelmeier, \"When More Pain Is Preferred to Less: Adding a Better End\", Psychological Science 4(6), 401-405 (1993).\nNarrated with an AI voice.\n\n#psychology #kahneman #memory #brain #didyouknow"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S5",
+    "structure": "mito_verita"
+  }
+}
