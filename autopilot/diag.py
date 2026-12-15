@@ -14,6 +14,11 @@ def _get(token, path, params, what):
 
 def main():
     token = access_token()
+    try:  # which permissions the YouTube key has (15/12/2026: can the system delete or change a scheduled video?)
+        info = request("GET", "https://oauth2.googleapis.com/tokeninfo", params={"access_token": token}).json()
+        log(f"PERMESSI DELLA CHIAVE: {info.get('scope', '?')}")
+    except Exception as e:  # noqa: BLE001
+        log(f"PERMESSI DELLA CHIAVE: non letti ({e})")
     uploads = None
     ch = _get(token, "channels", {"part": "snippet,status,statistics,contentDetails,brandingSettings",
                                   "mine": "true"}, "YouTube: canale")
