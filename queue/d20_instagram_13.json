@@ -31,5 +31,14 @@
     "format": "short",
     "title_scheme": "S3",
     "structure": "indovina"
+  },
+  "status": {
+    "youtube": {
+      "id": "m3PS_wKzMtk",
+      "url": "https://www.youtube.com/shorts/m3PS_wKzMtk",
+      "scheduled_for": "2026-12-15T22:30:00Z",
+      "uploaded_at": "2026-12-15T13:03:37+00:00",
+      "published_at": "2026-12-15T23:30:00+01:00"
+    }
   }
 }
