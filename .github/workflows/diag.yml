@@ -1,0 +1,22 @@
+name: Diagnosi YouTube
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepara Python
+        run: python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+      - name: Diagnosi (solo letture)
+        run: .venv/bin/python -m autopilot.diag
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
