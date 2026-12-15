@@ -1,0 +1,35 @@
+{
+  "id": "d19_apple_90_days",
+  "video": "d19_apple_90_days.mp4",
+  "cover": "d19_apple_90_days.jpg",
+  "duration_s": 32.08,
+  "publish_at": "2026-12-15T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Apple: 90 Days From Broke. Now $5 Trillion",
+    "description": "Apple, 1997: 90 days from going broke. 🍎\n\nIn fiscal 1997 Apple lost $1.04 billion, and Steve Jobs later said the company was about 90 days from being insolvent. So Jobs called his biggest rival, Bill Gates. On August 6, 1997, at Macworld Boston, Gates appeared on a giant screen, to boos, as the two companies announced a deal: Microsoft would invest $150 million in non-voting Apple stock and keep making Office for the Mac for five years. Jobs later called that moment \"my worst and stupidest staging mistake.\" A year later Apple made a $309 million profit. Today it's worth about $5 trillion.\n\nWould you call your biggest rival? 👇\n\nSources: Steve Jobs at D8 (2010); Walter Isaacson, \"Steve Jobs\" (2011); Microsoft press release (Aug 6, 1997); TIME (Aug 1997); TidBITS (Aug 11, 1997); Fortune (Oct 24, 2011); 24/7 Wall St. (Dec 11, 2026).\nNarrated with an AI voice.\n\n#apple #stevejobs #billgates #business #history",
+    "tags": [
+      "apple",
+      "steve jobs",
+      "bill gates",
+      "microsoft",
+      "business history",
+      "1997"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "Apple, 1997: 90 days from going broke. 🍎\n\nIn fiscal 1997 Apple lost $1.04 billion, and Steve Jobs later said the company was about 90 days from being insolvent. So Jobs called his biggest rival, Bill Gates. On August 6, 1997, at Macworld Boston, Gates appeared on a giant screen, to boos, as the two companies announced a deal: Microsoft would invest $150 million in non-voting Apple stock and keep making Office for the Mac for five years. Jobs later called that moment \"my worst and stupidest staging mistake.\" A year later Apple made a $309 million profit. Today it's worth about $5 trillion.\n\nWould you call your biggest rival? 👇\n\nSources: Steve Jobs at D8 (2010); Walter Isaacson, \"Steve Jobs\" (2011); Microsoft press release (Aug 6, 1997); TIME (Aug 1997); TidBITS (Aug 11, 1997); Fortune (Oct 24, 2011); 24/7 Wall St. (Dec 11, 2026).\nNarrated with an AI voice.\n\n#apple #stevejobs #billgates #business #history"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S4",
+    "structure": "racconto"
+  }
+}
