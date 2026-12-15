@@ -127,7 +127,10 @@ def sync_media(a):
     files = {}
     for path in sorted((repo / "queue").glob("*.json")):
         item = json.loads(path.read_text(encoding="utf-8"))
-        if set(item.get("platforms", [])) - set(item.get("status", {})):
+        also = set(filter(None, (getattr(a, "also", "") or "").split(",")))
+        # --also: files of reels already uploaded somewhere that must be online again (15/12/2026: new voice, new
+        # video for the Buffer post while YouTube keeps its status)
+        if set(item.get("platforms", [])) - set(item.get("status", {})) or item["id"] in also:
             local = src.get(item["id"])
             if not local:
                 sys.exit(f"manca il file locale di {item['id']}")
@@ -177,6 +180,7 @@ def main():
         ph.add_argument("--id", required=True)
     ps = sub.add_parser("sync-media")
     ps.add_argument("--repo", required=True)
+    ps.add_argument("--also", default="", help="id separati da virgola da mettere online anche se già caricati")
     a = p.parse_args()
     {"add": add, "approve": approve, "stop": lambda x: hold(x, True), "resume": lambda x: hold(x, False),
      "sync-media": sync_media}[a.cmd](a)
