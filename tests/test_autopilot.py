@@ -136,6 +136,42 @@ class QueueTests(unittest.TestCase):
         due = self.m.publish.due_items(self.m.common.config(), self.after)
         self.assertEqual(due[0][2], ["instagram"])  # YouTube is not uploaded a second time
 
+    def test_youtube_uploaded_ahead_only_inside_the_window(self):
+        self.repo = make_repo({"mode": "auto", "youtube_schedule_ahead_hours": 48})
+        self.m = fresh_env(self.repo)
+        now = dt.datetime(2026, 12, 15, 13, 0, tzinfo=dt.timezone.utc)
+        self.write(item("d1_soon", when="2026-12-16T18:30:00+01:00"))     # 28.5 h ahead: YouTube only, scheduled
+        self.write(item("d2_far", when="2026-12-18T18:30:00+01:00"))      # 76.5 h ahead: not yet
+        self.write(item("d3_close", when="2026-12-15T14:10:00+01:00"))    # 10 min ahead: wait for its time
+        due = {it["id"]: todo for _, it, todo in self.m.publish.due_items(self.m.common.config(), now)}
+        self.assertEqual(due, {"d1_soon": ["youtube"]})
+
+    def test_no_window_keeps_the_old_behaviour(self):
+        self.repo = make_repo({"mode": "auto"})
+        self.m = fresh_env(self.repo)
+        now = dt.datetime(2026, 12, 15, 13, 0, tzinfo=dt.timezone.utc)
+        self.write(item("d1_soon", when="2026-12-16T18:30:00+01:00"))
+        self.assertEqual(self.m.publish.due_items(self.m.common.config(), now), [])
+
+    def test_publish_one_scheduled_keeps_the_planned_time(self):
+        self.repo = make_repo({"mode": "auto", "youtube_schedule_ahead_hours": 48})
+        self.m = fresh_env(self.repo)
+        it = item("d1_soon", when="2026-12-16T18:30:00+01:00")
+        path = self.repo / "queue" / "d1_soon.json"
+        self.write(it)
+        now = dt.datetime(2026, 12, 15, 13, 0, tzinfo=dt.timezone.utc)
+        up = mock.Mock(return_value={"id": "yt9", "url": "https://yt/9", "scheduled_for": "2026-12-16T17:30:00Z"})
+        with mock.patch.object(self.m.common, "requests") as req, mock.patch.object(self.m.publish.youtube, "upload", up):
+            req.request.return_value = FakeResponse(200)
+            req.RequestException = Exception
+            fails = self.m.publish.publish_one(self.m.common.config(), path, it, ["youtube"], now)
+        self.assertEqual(fails, 0)
+        self.assertEqual(up.call_args.kwargs["publish_at"], dt.datetime.fromisoformat("2026-12-16T18:30:00+01:00"))
+        saved = json.loads(path.read_text())["status"]["youtube"]
+        self.assertEqual(saved["published_at"], "2026-12-16T18:30:00+01:00")
+        self.assertIn("uploaded_at", saved)
+        self.assertEqual(self.m.publish.due_items(self.m.common.config(), now), [])   # never uploaded twice
+
 
 class ApiTests(unittest.TestCase):
     def setUp(self):
@@ -172,6 +208,22 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(body["status"]["privacyStatus"], "public")
         self.assertFalse(body["status"]["selfDeclaredMadeForKids"])
         self.assertEqual(router.calls[2][2]["headers"]["Content-Length"], "1000")
+
+    def test_youtube_upload_scheduled(self):
+        video = self.repo / "v.mp4"
+        video.write_bytes(b"0" * 10)
+        router = self.route([
+            ("POST", "oauth2.googleapis.com/token", FakeResponse(200, {"access_token": "at"})),
+            ("POST", "upload/youtube/v3/videos", FakeResponse(200, {}, {"Location": "https://up/session"})),
+            ("PUT", "https://up/session", FakeResponse(200, {"id": "sch1"})),
+        ])
+        when = dt.datetime.fromisoformat("2026-12-16T23:30:00+01:00")
+        res = self.m.youtube.upload(video, item()["youtube"], synthetic=True, publish_at=when)
+        body = json.loads(router.calls[1][2]["data"])
+        self.assertEqual(body["status"]["privacyStatus"], "private")
+        self.assertEqual(body["status"]["publishAt"], "2026-12-16T22:30:00Z")
+        self.assertTrue(body["status"]["containsSyntheticMedia"])
+        self.assertEqual(res["scheduled_for"], "2026-12-16T22:30:00Z")
 
     def test_youtube_expired_key_message(self):
         self.route([("POST", "oauth2.googleapis.com/token", FakeResponse(400, {"error": "invalid_grant"}))])

@@ -4,6 +4,7 @@ In "approval" mode (default) a reel goes out only if its queue file says "approv
 In "auto" mode every reel goes out at its time, unless its file says "hold": true (Emmanuele wrote «stop»). Each platform is committed as soon as it succeeds,
 so a reel is never posted twice; a platform that fails 3 times is left alone until fixed.
 """
+import datetime as dt
 import sys
 import tempfile
 from pathlib import Path
@@ -14,6 +15,9 @@ from .common import (commit, config, download, load_items, log, media_url, now_u
 
 MAX_TRIES = 3
 AUTOMATIC = {"youtube", "instagram"}
+# YouTube can publish a video by itself at a set time: with "youtube_schedule_ahead_hours" in autopilot.json a reel is
+# uploaded up to that many hours early, private with publishAt = its time (GitHub's cron runs only 1-2 times a day).
+MIN_AHEAD = dt.timedelta(minutes=15)
 
 
 def due_items(cfg, now):
@@ -23,21 +27,27 @@ def due_items(cfg, now):
             continue  # "hold": true = fermato da Emmanuele («stop»)
         if cfg.get("mode", "approval") != "auto" and not item.get("approved"):
             continue
-        if parse_time(item["publish_at"]) > now:
+        when = parse_time(item["publish_at"])
+        ahead = dt.timedelta(hours=float(cfg.get("youtube_schedule_ahead_hours", 0) or 0))
+        early = when > now
+        if early and not (ahead and MIN_AHEAD <= when - now <= ahead):
             continue
         done = item.get("status", {})
         tries = {}
         for e in item.get("errors", []):
             tries[e["platform"]] = tries.get(e["platform"], 0) + 1
         todo = [p for p in item.get("platforms", cfg.get("platforms", []))
-                if p in AUTOMATIC and p not in done and tries.get(p, 0) < MAX_TRIES]
+                if p in AUTOMATIC and p not in done and tries.get(p, 0) < MAX_TRIES and (p == "youtube" or not early)]
         if todo:
             out.append((path, item, todo))
     return out
 
 
-def publish_one(cfg, path, item, todo):
+def publish_one(cfg, path, item, todo, now=None):
     failures = 0
+    now = now or now_utc()
+    when = parse_time(item["publish_at"])
+    scheduled = when - now >= MIN_AHEAD
     video_url = media_url(cfg, item["video"])
     cover_url = media_url(cfg, item["cover"]) if item.get("cover") else None
     local = None
@@ -46,15 +56,21 @@ def publish_one(cfg, path, item, todo):
             if platform == "youtube":
                 if local is None:
                     local = download(video_url, Path(tempfile.gettempdir()) / Path(item["video"]).name)
-                result = youtube.upload(local, item["youtube"], synthetic=item.get("synthetic", False))
+                result = youtube.upload(local, item["youtube"], synthetic=item.get("synthetic", False),
+                                        publish_at=when if scheduled else None)
             else:
                 result = instagram.publish(cfg, video_url, item["instagram"]["caption"], cover_url=cover_url,
                                            synthetic=item.get("synthetic", False))
-            result["published_at"] = now_utc().isoformat(timespec="seconds")
+            if result.get("scheduled_for"):
+                result["uploaded_at"] = now_utc().isoformat(timespec="seconds")
+                result["published_at"] = when.isoformat(timespec="seconds")
+            else:
+                result["published_at"] = now_utc().isoformat(timespec="seconds")
             item.setdefault("status", {})[platform] = result
             save_json(path, item)
-            commit(f"pubblicato {item['id']} su {platform}", [path])
-            log(f"  {platform}: OK {result['url']}")
+            verb = f"programmato per {result['scheduled_for']}" if result.get("scheduled_for") else "pubblicato"
+            commit(f"{verb}: {item['id']} su {platform}", [path])
+            log(f"  {platform}: OK ({verb}) {result['url']}")
         except Exception as e:  # noqa: BLE001 - every failure is recorded, then the next platform is tried
             failures += 1
             item.setdefault("errors", []).append(
@@ -72,9 +88,10 @@ def main():
         log("Niente da pubblicare adesso.")
         return 0
     failures = 0
+    now = now_utc()
     for path, item, todo in due:
         log(f"== {item['id']}: {', '.join(todo)}")
-        failures += publish_one(cfg, path, item, todo)
+        failures += publish_one(cfg, path, item, todo, now)
     return 1 if failures else 0
 
 

@@ -51,8 +51,12 @@ def channel(token=None):
     return items[0]
 
 
-def upload(path, yt, synthetic=False):
-    """Upload one vertical video (< 3 min = Short). Returns {"id", "url"}."""
+def upload(path, yt, synthetic=False, publish_at=None):
+    """Upload one vertical video (< 3 min = Short). Returns {"id", "url"}.
+
+    With publish_at (an aware datetime in the future) the video is uploaded private and YouTube itself makes it public
+    at that moment (status.publishAt): the reel comes out on time even if nobody starts the workflow then (15/12/2026).
+    """
     token = access_token()
     body = {
         "snippet": {
@@ -67,6 +71,9 @@ def upload(path, yt, synthetic=False):
             "containsSyntheticMedia": bool(synthetic),
         },
     }
+    if publish_at is not None:
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = publish_at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     size = os.path.getsize(path)
     r = request("POST", UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
                 headers=_headers(token, {"Content-Type": "application/json; charset=UTF-8",
@@ -80,7 +87,10 @@ def upload(path, yt, synthetic=False):
         r = request("PUT", r.headers["Location"], tries=1, timeout=900, data=f,
                     headers=_headers(token, {"Content-Type": "video/mp4", "Content-Length": str(size)}))
     video_id = api_json(r, "YouTube: caricamento")["id"]
-    return {"id": video_id, "url": f"https://www.youtube.com/shorts/{video_id}"}
+    out = {"id": video_id, "url": f"https://www.youtube.com/shorts/{video_id}"}
+    if publish_at is not None:
+        out["scheduled_for"] = body["status"]["publishAt"]
+    return out
 
 
 def stats(videos):

@@ -8,5 +8,7 @@
   "media_base_url": "auto",
   "instagram_api_version": "v25.0",
   "youtube_category_id": "27",
-  "note_platforms": "TikTok passa da Buffer (programmato da Claude, etichetta IA attiva); Instagram in pausa per scelta di Emmanuele (08/12) finché Meta non sblocca l'account sviluppatore"
+  "note_platforms": "TikTok passa da Buffer (programmato da Claude, etichetta IA attiva); Instagram in pausa per scelta di Emmanuele (08/12) finché Meta non sblocca l'account sviluppatore",
+  "youtube_schedule_ahead_hours": 48,
+  "note_schedule": "15/12: YouTube caricato fino a 48 ore prima, privato con publishAt = orario del reel: esce da solo all'ora giusta anche se nessuno avvia il workflow (il cron di GitHub parte solo 1-2 volte al giorno)"
 }
