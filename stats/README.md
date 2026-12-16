@@ -1,16 +1,18 @@
 # Numeri dei reel
 
-Aggiornato: 2026-12-16 01:16 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2026-12-16 16:00 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
 | Reel | Dove | Pubblicato | Visualizz. | Coinvolte | % coinvolte | Visione media | % visto | Like | Commenti | Condiv. | Salvati | Prova |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [d24_hanoi_rats](https://www.youtube.com/shorts/0InmpmS3J78) | YouTube | 2026-12-17 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S1 |
+| [d23_popcorn_cinema](https://www.youtube.com/shorts/GK8a1wmaMg8) | YouTube | 2026-12-17 18:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S2 |
 | [d22_kodak_digital](https://www.youtube.com/shorts/sB6csF1DB_Y) | YouTube | 2026-12-16 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S4 |
 | [d21_peak_end_pain](https://www.youtube.com/shorts/HWF987ATMzY) | YouTube | 2026-12-16 18:30 | 2 | – | – | – | – | 0 | 0 | – | – | A short S5 |
 | [d20_instagram_13](https://www.youtube.com/shorts/m3PS_wKzMtk) | YouTube | 2026-12-15 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S3 |
-| [d19_apple_90_days](https://www.youtube.com/shorts/QwjQFJDnFJs) | YouTube | 2026-12-15 18:30 | 2 | – | – | – | – | 0 | 0 | – | – | A short S4 |
-| [d18_coke_nickel](https://www.youtube.com/shorts/7KWs-f2zGrs) | YouTube | 2026-12-14 22:32 | 1 | – | – | – | – | 1 | 0 | – | – | A short S2 |
+| [d19_apple_90_days](https://www.youtube.com/shorts/QwjQFJDnFJs) | YouTube | 2026-12-15 18:30 | 7 | – | – | – | – | 0 | 0 | – | – | A short S4 |
+| [d18_coke_nickel](https://www.youtube.com/shorts/7KWs-f2zGrs) | YouTube | 2026-12-14 22:32 | 0 | – | – | – | – | 1 | 0 | – | – | A short S2 |
 | [d17_penny_cost](https://www.youtube.com/shorts/hPwAlE_lINM) | YouTube | 2026-12-14 17:32 | 0 | – | – | – | – | 0 | 0 | – | – | A short S1 |
 | [d16_ikea_effect](https://www.youtube.com/shorts/BHGKuaRwarY) | YouTube | 2026-12-13 17:32 | 2 | 2 | 100.0% | 25.0 s | 72.2% | 0 | 0 | 0 | – | A short S6 |
 | [d15_lamborghini_tractors](https://www.youtube.com/shorts/8Mfg44ASNgo) | YouTube | 2026-12-12 17:32 | 7 | 3 | 37.5% | 43.0 s | 35.3% | 0 | 0 | 0 | – | B long S3 |
@@ -18,4 +20,4 @@ Aggiornato: 2026-12-16 01:16 (UTC). Si aggiorna da solo due volte al giorno.
 | [d13_second_chocolate](https://www.youtube.com/shorts/DR6PRhhidjY) | YouTube | 2026-12-10 17:31 | 13 | 1 | 7.7% | 49.0 s | 101.0% | 1 | 0 | 0 | – | B standard S1 |
 | [d12_blockbuster_netflix](https://www.youtube.com/shorts/LsBqB9FUlD4) | YouTube | 2026-12-09 17:32 | 0 | 0 | – | 0.0 s | 0.0% | 0 | 0 | 0 | – | A standard S6 |
 
-**Attenzione, video non pubblici:** d22_kodak_digital (private), d21_peak_end_pain (private)
+**Attenzione, video non pubblici:** d24_hanoi_rats (private), d23_popcorn_cinema (private), d22_kodak_digital (private), d21_peak_end_pain (private)
