@@ -1,0 +1,34 @@
+{
+  "id": "d23_popcorn_cinema",
+  "video": "d23_popcorn_cinema.mp4",
+  "cover": "d23_popcorn_cinema.jpg",
+  "duration_s": 30.95,
+  "publish_at": "2026-12-17T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Perché il popcorn al cinema costa così tanto",
+    "description": "Paghi caro il popcorn al cinema? C'è un motivo. 🍿\n\nSecondo una ricerca di Wesley Hartmann (Stanford) e Ricard Gil (UC Santa Cruz), basata sui dati di una catena di cinema in Spagna, il bar vale circa il 20% degli incassi di un cinema ma circa il 40% dei profitti. Il motivo: i soldi dei biglietti il cinema li divide con chi distribuisce il film, quelli del bar restano tutti al cinema. E i prezzi alti al bar permettono di tenere più bassi i biglietti.\n\nE tu, al cinema, il popcorn lo compri lo stesso? 👇\n\nFonte: Stanford Graduate School of Business, «Why Does Movie Popcorn Cost So Much?» (1 dicembre 2009).\nVoce narrante generata con l'IA.\n\n#popcorn #cinema #economia #soldi #curiosità",
+    "tags": [
+      "popcorn",
+      "cinema",
+      "economia",
+      "soldi",
+      "curiosità"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "Paghi caro il popcorn al cinema? C'è un motivo. 🍿\n\nSecondo una ricerca di Wesley Hartmann (Stanford) e Ricard Gil (UC Santa Cruz), basata sui dati di una catena di cinema in Spagna, il bar vale circa il 20% degli incassi di un cinema ma circa il 40% dei profitti. Il motivo: i soldi dei biglietti il cinema li divide con chi distribuisce il film, quelli del bar restano tutti al cinema. E i prezzi alti al bar permettono di tenere più bassi i biglietti.\n\nE tu, al cinema, il popcorn lo compri lo stesso? 👇\n\nFonte: Stanford Graduate School of Business, «Why Does Movie Popcorn Cost So Much?» (1 dicembre 2009).\nVoce narrante generata con l'IA.\n\n#popcorn #cinema #economia #soldi #curiosità"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S2",
+    "structure": "racconto"
+  }
+}
