@@ -54,10 +54,12 @@ def rule_problems(title, description):
     out = []
     if len(title) > TITLE_MAX:
         out.append(f"titolo YouTube di {len(title)} caratteri (massimo {TITLE_MAX}): {title!r}")
-    if not _re.search(r"\bsources?\s*:", description, _re.I):
-        out.append("nella descrizione mancano le fonti («Sources: ...»)")
-    if "ai voice" not in description.lower():
-        out.append("nella descrizione manca «Narrated with an AI voice.»")
+    # 16/12/2026: reels back in Italian, so «Fonti:» / «Fonte:» and «voce ... IA» count too
+    if not _re.search(r"\b(sources?|fonti|fonte)\s*:", description, _re.I):
+        out.append("nella descrizione mancano le fonti («Sources: ...» o «Fonti: ...»)")
+    low = description.lower()
+    if "ai voice" not in low and not _re.search(r"voce[^.\n]{0,40}\bia\b", low):
+        out.append("nella descrizione manca «Narrated with an AI voice.» o «Voce narrante generata con l'IA.»")
     tags = _re.findall(r"(?<![\w#])#\w+", description)
     if len(tags) > 5:
         out.append(f"{len(tags)} hashtag nella descrizione (massimo 5)")
