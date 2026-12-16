@@ -1,12 +1,12 @@
 reel,platform,published,views,engaged_views,engaged_pct,reach,avg_view_s,avg_view_pct,minutes_watched,likes,comments,shares,saves,subs_gained,cover,format,title_scheme,privacy,url
 d22_kodak_digital,youtube,2026-12-16 23:30,0,,,,,,,0,0,,,,A,short,S4,private,https://www.youtube.com/shorts/sB6csF1DB_Y
-d21_peak_end_pain,youtube,2026-12-16 18:30,0,,,,,,,0,0,,,,A,short,S5,private,https://www.youtube.com/shorts/HWF987ATMzY
-d20_instagram_13,youtube,2026-12-15 23:30,0,,,,,,,0,0,,,,A,short,S3,private,https://www.youtube.com/shorts/m3PS_wKzMtk
-d19_apple_90_days,youtube,2026-12-15 18:30,0,,,,,,,0,0,,,,A,short,S4,public,https://www.youtube.com/shorts/QwjQFJDnFJs
-d18_coke_nickel,youtube,2026-12-14 22:32,0,,,,,,,0,0,,,,A,short,S2,public,https://www.youtube.com/shorts/7KWs-f2zGrs
+d21_peak_end_pain,youtube,2026-12-16 18:30,2,,,,,,,0,0,,,,A,short,S5,private,https://www.youtube.com/shorts/HWF987ATMzY
+d20_instagram_13,youtube,2026-12-15 23:30,0,,,,,,,0,0,,,,A,short,S3,public,https://www.youtube.com/shorts/m3PS_wKzMtk
+d19_apple_90_days,youtube,2026-12-15 18:30,2,,,,,,,0,0,,,,A,short,S4,public,https://www.youtube.com/shorts/QwjQFJDnFJs
+d18_coke_nickel,youtube,2026-12-14 22:32,1,,,,,,,1,0,,,,A,short,S2,public,https://www.youtube.com/shorts/7KWs-f2zGrs
 d17_penny_cost,youtube,2026-12-14 17:32,0,,,,,,,0,0,,,,A,short,S1,public,https://www.youtube.com/shorts/hPwAlE_lINM
-d16_ikea_effect,youtube,2026-12-13 17:32,2,,,,,,,0,0,,,,A,short,S6,public,https://www.youtube.com/shorts/BHGKuaRwarY
-d15_lamborghini_tractors,youtube,2026-12-12 17:32,7,1,25.0,,114.0,92.8,1.0,0,0,0,,0,B,long,S3,public,https://www.youtube.com/shorts/8Mfg44ASNgo
+d16_ikea_effect,youtube,2026-12-13 17:32,2,2,100.0,,25.0,72.2,0.0,0,0,0,,0,A,short,S6,public,https://www.youtube.com/shorts/BHGKuaRwarY
+d15_lamborghini_tractors,youtube,2026-12-12 17:32,7,3,37.5,,43.0,35.3,2.0,0,0,0,,0,B,long,S3,public,https://www.youtube.com/shorts/8Mfg44ASNgo
 d14_costco_hot_dog,youtube,2026-12-11 17:32,4,0,0.0,,0.0,0.0,0.0,0,0,0,,0,A,standard,S2,public,https://www.youtube.com/shorts/KT96HxdZChU
 d13_second_chocolate,youtube,2026-12-10 17:31,13,1,7.7,,49.0,101.0,1.0,1,0,0,,0,B,standard,S1,public,https://www.youtube.com/shorts/DR6PRhhidjY
 d12_blockbuster_netflix,youtube,2026-12-09 17:32,0,0,,,0.0,0.0,0.0,0,0,0,,0,A,standard,S6,public,https://www.youtube.com/shorts/LsBqB9FUlD4
