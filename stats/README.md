@@ -1,6 +1,6 @@
 # Numeri dei reel
 
-Aggiornato: 2026-12-16 23:26 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2026-12-17 07:42 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
@@ -11,7 +11,7 @@ Aggiornato: 2026-12-16 23:26 (UTC). Si aggiorna da solo due volte al giorno.
 | [d22_kodak_digital](https://www.youtube.com/shorts/sB6csF1DB_Y) | YouTube | 2026-12-16 23:30 | 1 | – | – | – | – | 0 | 0 | – | – | A short S4 |
 | [d21_peak_end_pain](https://www.youtube.com/shorts/HWF987ATMzY) | YouTube | 2026-12-16 18:30 | 1 | – | – | – | – | 0 | 0 | – | – | A short S5 |
 | [d20_instagram_13](https://www.youtube.com/shorts/m3PS_wKzMtk) | YouTube | 2026-12-15 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S3 |
-| [d19_apple_90_days](https://www.youtube.com/shorts/QwjQFJDnFJs) | YouTube | 2026-12-15 18:30 | 7 | – | – | – | – | 0 | 0 | – | – | A short S4 |
+| [d19_apple_90_days](https://www.youtube.com/shorts/QwjQFJDnFJs) | YouTube | 2026-12-15 18:30 | 9 | – | – | – | – | 0 | 0 | – | – | A short S4 |
 | [d18_coke_nickel](https://www.youtube.com/shorts/7KWs-f2zGrs) | YouTube | 2026-12-14 22:32 | 0 | 0 | – | 0.0 s | 0.0% | 1 | 0 | 0 | – | A short S2 |
 | [d17_penny_cost](https://www.youtube.com/shorts/hPwAlE_lINM) | YouTube | 2026-12-14 17:32 | 0 | 0 | – | 0.0 s | 0.0% | 0 | 0 | 0 | – | A short S1 |
 | [d16_ikea_effect](https://www.youtube.com/shorts/BHGKuaRwarY) | YouTube | 2026-12-13 17:32 | 2 | 2 | 100.0% | 25.0 s | 72.2% | 0 | 0 | 0 | – | A short S6 |
