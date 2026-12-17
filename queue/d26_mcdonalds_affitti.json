@@ -1,0 +1,34 @@
+{
+  "id": "d26_mcdonalds_affitti",
+  "video": "d26_mcdonalds_affitti.mp4",
+  "cover": "d26_mcdonalds_affitti.jpg",
+  "duration_s": 31.55,
+  "publish_at": "2026-12-18T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Il vero affare di McDonald's? Gli affitti",
+    "description": "Sai quanti McDonald's gestisce l'azienda? Quasi nessuno. Eppure incassa miliardi 🏠\n\nA fine 2025 circa il 95% dei 45.356 ristoranti McDonald's era in franchising: solo 1 su 20 è gestito direttamente. Nei mercati principali McDonald's possiede circa il 56% dei terreni e l'80% degli edifici dei ristoranti, e gli imprenditori in franchising le pagano l'affitto e una parte delle vendite. Nel 2025 i soli affitti hanno portato 10,4 miliardi di dollari, più dei 9,7 miliardi venduti dai ristoranti che gestisce direttamente.\n\nTu cosa sceglieresti: vendere panini o incassare l'affitto? 👇\n\nFonte: McDonald's Corporation, Form 10-K per l'anno 2025 (SEC).\nVoce narrante generata con l'IA.\n\n#mcdonalds #business #soldi #curiosità #franchising",
+    "tags": [
+      "mcdonalds",
+      "business",
+      "soldi",
+      "curiosità",
+      "franchising"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "Sai quanti McDonald's gestisce l'azienda? Quasi nessuno. Eppure incassa miliardi 🏠\n\nA fine 2025 circa il 95% dei 45.356 ristoranti McDonald's era in franchising: solo 1 su 20 è gestito direttamente. Nei mercati principali McDonald's possiede circa il 56% dei terreni e l'80% degli edifici dei ristoranti, e gli imprenditori in franchising le pagano l'affitto e una parte delle vendite. Nel 2025 i soli affitti hanno portato 10,4 miliardi di dollari, più dei 9,7 miliardi venduti dai ristoranti che gestisce direttamente.\n\nTu cosa sceglieresti: vendere panini o incassare l'affitto? 👇\n\nFonte: McDonald's Corporation, Form 10-K per l'anno 2025 (SEC).\nVoce narrante generata con l'IA.\n\n#mcdonalds #business #soldi #curiosità #franchising"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S2",
+    "structure": "come_funziona"
+  }
+}
