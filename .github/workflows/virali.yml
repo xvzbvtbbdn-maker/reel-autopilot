@@ -1,0 +1,40 @@
+name: Ricerca video virali
+
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: "Ricerche separate da ; (testo|IT|it oppure testo|US|en), massimo 8"
+        required: true
+      days:
+        description: "Pubblicati negli ultimi N giorni"
+        default: "60"
+      maxdur:
+        description: "Durata massima in secondi"
+        default: "90"
+
+permissions:
+  contents: read
+
+jobs:
+  virali:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepara Python
+        run: python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+      - name: Ricerca (solo letture)
+        run: .venv/bin/python -m autopilot.virali
+        env:
+          QUERIES: ${{ inputs.queries }}
+          DAYS: ${{ inputs.days }}
+          MAXDUR: ${{ inputs.maxdur }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: virali
+          path: out/virali
+          retention-days: 7
