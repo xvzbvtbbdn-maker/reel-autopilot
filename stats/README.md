@@ -1,11 +1,13 @@
 # Numeri dei reel
 
-Aggiornato: 2026-12-18 07:42 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2026-12-18 11:23 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
 | Reel | Dove | Pubblicato | Visualizz. | Coinvolte | % coinvolte | Visione media | % visto | Like | Commenti | Condiv. | Salvati | Prova |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [d28_musica_lenta](https://www.youtube.com/shorts/q3xJV_wKtco) | YouTube | 2026-12-19 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S5 |
+| [d27_caramelle_mance](https://www.youtube.com/shorts/OBaAL4Dbmmo) | YouTube | 2026-12-19 18:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S1 |
 | [d26_mcdonalds_affitti](https://www.youtube.com/shorts/IJ-xZfgSrwg) | YouTube | 2026-12-18 23:30 | 1 | – | – | – | – | 0 | 0 | – | – | A short S2 |
 | [d25_monopoly_magie](https://www.youtube.com/shorts/w-DIav_DE_c) | YouTube | 2026-12-18 18:30 | 3 | – | – | – | – | 0 | 0 | – | – | A short S6 |
 | [d24_hanoi_rats](https://www.youtube.com/shorts/0InmpmS3J78) | YouTube | 2026-12-17 23:30 | 6 | – | – | – | – | 0 | 0 | – | – | A short S1 |
@@ -22,4 +24,4 @@ Aggiornato: 2026-12-18 07:42 (UTC). Si aggiorna da solo due volte al giorno.
 | [d13_second_chocolate](https://www.youtube.com/shorts/DR6PRhhidjY) | YouTube | 2026-12-10 17:31 | 13 | 1 | 7.7% | 49.0 s | 101.0% | 1 | 0 | 0 | – | B standard S1 |
 | [d12_blockbuster_netflix](https://www.youtube.com/shorts/LsBqB9FUlD4) | YouTube | 2026-12-09 17:32 | 0 | 0 | – | 0.0 s | 0.0% | 0 | 0 | 0 | – | A standard S6 |
 
-**Attenzione, video non pubblici:** d26_mcdonalds_affitti (private), d25_monopoly_magie (private)
+**Attenzione, video non pubblici:** d28_musica_lenta (private), d27_caramelle_mance (private), d26_mcdonalds_affitti (private), d25_monopoly_magie (private)
