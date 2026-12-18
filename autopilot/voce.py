@@ -80,7 +80,8 @@ def main():
 
     blob, t0 = None, time.time()
     while time.time() - t0 < WAIT_S:
-        git("fetch", "origin", f"+refs/heads/{BR}:refs/remotes/origin/{BR}")
+        # 18/12: a network hiccup on the runner must not kill the job while it waits (run 50377382771)
+        git("fetch", "origin", f"+refs/heads/{BR}:refs/remotes/origin/{BR}", check=False)
         r = git("show", f"origin/{BR}:voce/in/{RUN}.bin", check=False)
         if r.returncode == 0 and r.stdout:
             blob = r.stdout
