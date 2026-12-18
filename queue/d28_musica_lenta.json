@@ -1,0 +1,34 @@
+{
+  "id": "d28_musica_lenta",
+  "video": "d28_musica_lenta.mp4",
+  "cover": "d28_musica_lenta.jpg",
+  "duration_s": 28.18,
+  "publish_at": "2026-12-19T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Non è sottofondo: lenta batte veloce del 38%",
+    "description": "Nei negozi la musica non ti fa compagnia: ti fa comprare 🎵\n\nIn uno studio classico un supermercato americano ha alternato per nove settimane giorni senza musica, giorni con musica lenta e giorni con musica veloce. Con la musica lenta i clienti camminavano più piano tra gli scaffali, e nei giorni di musica lenta le vendite sono state del 38,2% più alte che nei giorni di musica veloce.\n\nE tu? Lenta o veloce: dove spendi di più? 👇\n\nFonte: R. E. Milliman, «Using Background Music to Affect the Behavior of Supermarket Shoppers», Journal of Marketing, 46(3), 1982.\nVoce narrante generata con l'IA.\n\n#psicologia #marketing #supermercato #curiosità #musica",
+    "tags": [
+      "psicologia",
+      "marketing",
+      "supermercato",
+      "curiosità",
+      "musica"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "Nei negozi la musica non ti fa compagnia: ti fa comprare 🎵\n\nIn uno studio classico un supermercato americano ha alternato per nove settimane giorni senza musica, giorni con musica lenta e giorni con musica veloce. Con la musica lenta i clienti camminavano più piano tra gli scaffali, e nei giorni di musica lenta le vendite sono state del 38,2% più alte che nei giorni di musica veloce.\n\nE tu? Lenta o veloce: dove spendi di più? 👇\n\nFonte: R. E. Milliman, «Using Background Music to Affect the Behavior of Supermarket Shoppers», Journal of Marketing, 46(3), 1982.\nVoce narrante generata con l'IA.\n\n#psicologia #marketing #supermercato #curiosità #musica"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S5",
+    "structure": "a_contro_b"
+  }
+}
