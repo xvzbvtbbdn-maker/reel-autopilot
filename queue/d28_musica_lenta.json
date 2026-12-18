@@ -30,5 +30,14 @@
     "format": "short",
     "title_scheme": "S5",
     "structure": "a_contro_b"
+  },
+  "status": {
+    "youtube": {
+      "id": "q3xJV_wKtco",
+      "url": "https://www.youtube.com/shorts/q3xJV_wKtco",
+      "scheduled_for": "2026-12-19T22:30:00Z",
+      "uploaded_at": "2026-12-18T08:26:25+00:00",
+      "published_at": "2026-12-19T23:30:00+01:00"
+    }
   }
 }
