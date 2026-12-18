@@ -31,7 +31,12 @@ WAIT_S = int(os.environ.get("VOCE_WAIT", "1500"))
 
 
 def git(*a, cwd=None, check=True):
-    r = subprocess.run(["git", *a], cwd=cwd, capture_output=True)
+    # 18/12 sera: GitHub answered 503 / refused connections for a while; network commands retry 6 times
+    for attempt in range(6 if a and a[0] in ("fetch", "push", "pull") else 1):
+        r = subprocess.run(["git", *a], cwd=cwd, capture_output=True)
+        if r.returncode == 0:
+            break
+        time.sleep(10 * (attempt + 1))
     if check and r.returncode:
         raise RuntimeError(f"git {' '.join(a)}: {r.stderr.decode(errors='replace')[-400:]}")
     return r
