@@ -1,7 +1,10 @@
 name: Voce di Vito
 
-# Emmanuele's voice cloned with Chatterbox Multilingual (MIT). The reference clip arrives only ENCRYPTED for a key
-# made on this runner, and the audio leaves encrypted for the sandbox: see autopilot/voce.py.
+# Emmanuele's voice cloned on CPU. The reference clip arrives only ENCRYPTED for a key made on this runner, and the
+# audio leaves encrypted for the sandbox: see autopilot/voce.py.
+# 18/12/2026 sera (Emmanuele: «sbiascica»): Chatterbox from GitHub at a pinned commit, so the Multilingual V3 checkpoint
+# can be used (t3_model "v3", MIT; the PyPI 0.1.7 only has V2), plus llama.cpp's llama-tts for Qwen3-TTS 1.7B Base
+# (Apache 2.0, Italian), the two engines suggested by the research of 18/12.
 on:
   workflow_dispatch:
 
@@ -15,7 +18,7 @@ concurrency:
 jobs:
   voce:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
         with:
@@ -23,17 +26,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Cache del modello e dei pacchetti
+      - name: Cache dei modelli e dei pacchetti
         uses: actions/cache@v4
         with:
           path: |
             ~/.cache/huggingface
             ~/.cache/pip
-          key: voce-chatterbox-0.1.7-cpu-v1
-      - name: Installa Chatterbox (solo CPU)
+            ~/.cache/llama.cpp
+          key: voce-cbx-ab55923-qwen3tts-cpu-v1
+      - name: Installa Chatterbox V3 (commit fisso, solo CPU)
         run: |
           python -m pip install -q --upgrade pip
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts==0.1.7 "cryptography>=42"
+          pip install -q "chatterbox-tts @ git+https://github.com/resemble-ai/chatterbox@ab55923c27757c90cfcc407baa57dc25a7d25217" "cryptography>=42"
+      - name: llama.cpp (llama-tts, solo CPU)
+        continue-on-error: true
+        run: |
+          set -e
+          url=$(curl -s https://api.github.com/repos/ggml-org/llama.cpp/releases/latest | python3 -c "import sys,json; a=json.load(sys.stdin)['assets']; print([x['browser_download_url'] for x in a if 'bin-ubuntu-x64' in x['name'] and x['name'].endswith('.zip')][0])" || true)
+          if [ -n "$url" ]; then curl -sL "$url" -o /tmp/llama.zip && unzip -q -o /tmp/llama.zip -d /tmp/llama || true; fi
+          bin=$(find /tmp/llama -name llama-tts -type f 2>/dev/null | head -1)
+          if [ -z "$bin" ]; then
+            git clone -q --depth 1 https://github.com/ggml-org/llama.cpp /tmp/llama-src
+            cmake -S /tmp/llama-src -B /tmp/llama-src/build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=ON -DGGML_NATIVE=ON > /dev/null
+            cmake --build /tmp/llama-src/build --target llama-tts -j 4 > /dev/null
+            bin=$(find /tmp/llama-src/build -name llama-tts -type f | head -1)
+          fi
+          chmod +x "$bin"
+          echo "LLAMA_TTS=$bin" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$bin"):$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
+          "$bin" --version 2>&1 | head -3 || true
       - name: Voce (riferimento e audio sempre cifrati)
         run: python autopilot/voce.py

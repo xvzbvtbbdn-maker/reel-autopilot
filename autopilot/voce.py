@@ -96,9 +96,17 @@ def main():
     import torchaudio as ta
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     torch.set_num_threads(os.cpu_count() or 2)
-    t1 = time.time()
-    model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
-    print(f"modello pronto in {time.time() - t1:.0f} s", flush=True)
+    models = {}
+
+    def cbx(t3_model):
+        """Chatterbox Multilingual, loaded once per checkpoint (None = V2, "v3" = Multilingual V3 of June 2026)."""
+        if t3_model not in models:
+            t1 = time.time()
+            kw = {"t3_model": t3_model} if t3_model else {}
+            models[t3_model] = ChatterboxMultilingualTTS.from_pretrained(device="cpu", **kw)
+            print(f"modello {t3_model or 'v2'} pronto in {time.time() - t1:.0f} s", flush=True)
+        return models[t3_model]
+
     work = tempfile.mkdtemp()
     ref = os.path.join(work, "ref.wav")
     open(ref, "wb").write(base64.b64decode(job["ref_b64"]))
@@ -135,6 +143,36 @@ def main():
                     log[f"{j['name']}/{k}/vc"] = dict(dur=round(dur, 2), secs=round(time.time() - t2, 1))
                     print(f"{j['name']:4s} {k:5s} vc: {dur:5.2f} s in {time.time() - t2:5.1f} s", flush=True)
                 continue
+            if j.get("engine") == "llama":            # 18/12: llama.cpp llama-tts (Qwen3-TTS 1.7B Base, Italian)
+                exe = os.environ.get("LLAMA_TTS")
+                if not exe:
+                    print("llama-tts non disponibile: salto", j["name"], flush=True)
+                    continue
+                for k, text in j["lines"].items():
+                    for n in range(j.get("takes", 2)):
+                        t2 = time.time()
+                        dst = os.path.join(work, f"llama_{j['name']}_{k}_{n}.wav")
+                        cmd = [exe, "-hf", j.get("hf", "ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF"), "-p", text,
+                               "--tts-lang", j.get("lang", "it"), "--tts-speaker-file", jref, "--output", dst,
+                               "-t", str(os.cpu_count() or 4), "--seed", str(j.get("seed", 1000) + n)]
+                        if j.get("ref_text"):
+                            cmd += ["--tts-speaker-text", j["ref_text"]]
+                        if j.get("temp") is not None:
+                            cmd += ["--temp", str(j["temp"])]
+                        r = subprocess.run(cmd, capture_output=True, text=True)
+                        if r.returncode != 0 or not os.path.exists(dst):
+                            # the log of this public repo must never show the reference or its transcript
+                            err = "" if j.get("ref_text") else (r.stderr or "")[-1500:].replace(jref, "<ref>")
+                            print(f"llama-tts errore ({r.returncode})", err, flush=True)
+                            break
+                        wav, sr_ = ta.load(dst)
+                        add(tar, f"{j['name']}/raw_{k}" + ("" if n == 0 else f"_take{n}") + ".wav", wav, sr_)
+                        os.remove(dst)
+                        dur = wav.shape[-1] / sr_
+                        log[f"{j['name']}/{k}/{n}"] = dict(dur=round(dur, 2), secs=round(time.time() - t2, 1))
+                        print(f"{j['name']:4s} {k:5s} take {n}: {dur:5.2f} s in {time.time() - t2:5.1f} s", flush=True)
+                continue
+            model = cbx(j.get("t3_model"))
             exag, cfg, takes = j.get("exag", 0.6), j.get("cfg", 0.4), j.get("takes", 2)
             gen = dict(temperature=j.get("temperature", 0.8), repetition_penalty=j.get("repetition_penalty", 2.0),
                        min_p=j.get("min_p", 0.05), top_p=j.get("top_p", 1.0))
