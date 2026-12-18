@@ -1,0 +1,39 @@
+name: Voce di Vito
+
+# Emmanuele's voice cloned with Chatterbox Multilingual (MIT). The reference clip arrives only ENCRYPTED for a key
+# made on this runner, and the audio leaves encrypted for the sandbox: see autopilot/voce.py.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voce
+  cancel-in-progress: false
+
+jobs:
+  voce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache del modello e dei pacchetti
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/pip
+          key: voce-chatterbox-0.1.7-cpu-v1
+      - name: Installa Chatterbox (solo CPU)
+        run: |
+          python -m pip install -q --upgrade pip
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 "cryptography>=42"
+      - name: Voce (riferimento e audio sempre cifrati)
+        run: python autopilot/voce.py
