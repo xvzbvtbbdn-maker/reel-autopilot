@@ -58,7 +58,7 @@ def push(msg):
     for _ in range(5):
         if git("push", "origin", f"HEAD:{BR}", cwd=WT, check=False).returncode == 0:
             return
-        git("fetch", "origin", BR, cwd=WT)
+        git("fetch", "origin", f"+refs/heads/{BR}:refs/remotes/origin/{BR}", cwd=WT)
         git("rebase", f"origin/{BR}", cwd=WT, check=False)
         time.sleep(3)
     raise RuntimeError("push failed")
@@ -67,7 +67,7 @@ def push(msg):
 def main():
     git("config", "--global", "user.name", "reel-autopilot")
     git("config", "--global", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
-    git("fetch", "origin", BR)
+    git("fetch", "origin", f"+refs/heads/{BR}:refs/remotes/origin/{BR}")
     git("worktree", "add", "-B", BR, WT, f"origin/{BR}")
     os.makedirs(f"{WT}/voce/pub", exist_ok=True)
 
@@ -80,7 +80,7 @@ def main():
 
     blob, t0 = None, time.time()
     while time.time() - t0 < WAIT_S:
-        git("fetch", "origin", BR)
+        git("fetch", "origin", f"+refs/heads/{BR}:refs/remotes/origin/{BR}")
         r = git("show", f"origin/{BR}:voce/in/{RUN}.bin", check=False)
         if r.returncode == 0 and r.stdout:
             blob = r.stdout
@@ -126,7 +126,7 @@ def main():
         info = tarfile.TarInfo("log.json"); info.size = len(data); tar.addfile(info, io.BytesIO(data))
     os.remove(ref)
 
-    git("fetch", "origin", BR, cwd=WT)
+    git("fetch", "origin", f"+refs/heads/{BR}:refs/remotes/origin/{BR}", cwd=WT)
     git("reset", "--hard", f"origin/{BR}", cwd=WT)
     os.makedirs(f"{WT}/voce/out", exist_ok=True)
     open(f"{WT}/voce/out/{RUN}.bin", "wb").write(seal(out.getvalue(), job["reply_pub"].encode()))
