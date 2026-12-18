@@ -1,0 +1,34 @@
+{
+  "id": "d27_caramelle_mance",
+  "video": "d27_caramelle_mance.mp4",
+  "cover": "d27_caramelle_mance.jpg",
+  "duration_s": 31.58,
+  "publish_at": "2026-12-19T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Due caramelle, un trucco: mancia al 23%",
+    "description": "Una caramella col conto vale più mancia? Dipende da come la dai 🍬\n\nIn un esperimento in un ristorante i camerieri portavano il conto in quattro modi diversi. Senza caramelle la mancia media era il 18,95% del conto; con una caramella il 19,59%; con due caramelle il 21,62%. Con una caramella, e poi il cameriere che tornava indietro con la seconda, la mancia arrivava al 22,99%: stesse caramelle del due, ma il gesto sembrava pensato solo per quel tavolo.\n\nTu quale avevi scelto: 1, 2 o 3? 👇\n\nFonte: D. B. Strohmetz, B. Rind, R. Fisher, M. Lynn, «Sweetening the Till: The Use of Candy to Increase Restaurant Tipping», Journal of Applied Social Psychology, 32(2), 2002 (studio 2).\nVoce narrante generata con l'IA.\n\n#psicologia #curiosità #ristorante #mance #esperimento",
+    "tags": [
+      "psicologia",
+      "curiosità",
+      "ristorante",
+      "mance",
+      "esperimento"
+    ],
+    "category_id": "27"
+  },
+  "instagram": {
+    "caption": "Una caramella col conto vale più mancia? Dipende da come la dai 🍬\n\nIn un esperimento in un ristorante i camerieri portavano il conto in quattro modi diversi. Senza caramelle la mancia media era il 18,95% del conto; con una caramella il 19,59%; con due caramelle il 21,62%. Con una caramella, e poi il cameriere che tornava indietro con la seconda, la mancia arrivava al 22,99%: stesse caramelle del due, ma il gesto sembrava pensato solo per quel tavolo.\n\nTu quale avevi scelto: 1, 2 o 3? 👇\n\nFonte: D. B. Strohmetz, B. Rind, R. Fisher, M. Lynn, «Sweetening the Till: The Use of Candy to Increase Restaurant Tipping», Journal of Applied Social Psychology, 32(2), 2002 (studio 2).\nVoce narrante generata con l'IA.\n\n#psicologia #curiosità #ristorante #mance #esperimento"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S1",
+    "structure": "scegli"
+  }
+}
