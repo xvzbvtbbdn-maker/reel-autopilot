@@ -104,21 +104,47 @@ def main():
     open(ref, "wb").write(base64.b64decode(job["ref_b64"]))
     out = io.BytesIO()
     log = {}
+    vc = None
+
+    def add(tar, name, wav, sr):
+        buf = io.BytesIO()
+        ta.save(buf, wav, sr, format="wav")
+        data = buf.getvalue()
+        info = tarfile.TarInfo(name)
+        info.size = len(data)
+        tar.addfile(info, io.BytesIO(data))
+
     with tarfile.open(fileobj=out, mode="w") as tar:
         for j in job["jobs"]:
+            jref = ref
+            if j.get("ref_b64"):                      # optional per-job reference (e.g. a cleaned copy)
+                jref = os.path.join(work, f"ref_{j['name']}.wav")
+                open(jref, "wb").write(base64.b64decode(j["ref_b64"]))
+            if j.get("mode") == "vc":                 # 18/12: voice conversion of clear source speech to the voice
+                if vc is None:
+                    from chatterbox.vc import ChatterboxVC
+                    vc = ChatterboxVC.from_pretrained(device="cpu")
+                for k, b64 in j["sources"].items():
+                    t2 = time.time()
+                    src = os.path.join(work, f"src_{j['name']}_{k}.wav")
+                    open(src, "wb").write(base64.b64decode(b64))
+                    wav = vc.generate(audio=src, target_voice_path=jref)
+                    add(tar, f"{j['name']}/raw_{k}.wav", wav, vc.sr)
+                    os.remove(src)
+                    dur = wav.shape[-1] / vc.sr
+                    log[f"{j['name']}/{k}/vc"] = dict(dur=round(dur, 2), secs=round(time.time() - t2, 1))
+                    print(f"{j['name']:4s} {k:5s} vc: {dur:5.2f} s in {time.time() - t2:5.1f} s", flush=True)
+                continue
             exag, cfg, takes = j.get("exag", 0.6), j.get("cfg", 0.4), j.get("takes", 2)
-            model.prepare_conditionals(ref, exaggeration=exag)
+            gen = dict(temperature=j.get("temperature", 0.8), repetition_penalty=j.get("repetition_penalty", 2.0),
+                       min_p=j.get("min_p", 0.05), top_p=j.get("top_p", 1.0))
+            model.prepare_conditionals(jref, exaggeration=exag)
             for k, text in j["lines"].items():
                 for n in range(takes):
                     t2 = time.time()
-                    torch.manual_seed(1000 + n)
-                    wav = model.generate(text, language_id="it", exaggeration=exag, cfg_weight=cfg)
-                    buf = io.BytesIO()
-                    ta.save(buf, wav, model.sr, format="wav")
-                    data = buf.getvalue()
-                    info = tarfile.TarInfo(f"{j['name']}/raw_{k}" + ("" if n == 0 else f"_take{n}") + ".wav")
-                    info.size = len(data)
-                    tar.addfile(info, io.BytesIO(data))
+                    torch.manual_seed(j.get("seed", 1000) + n)
+                    wav = model.generate(text, language_id="it", exaggeration=exag, cfg_weight=cfg, **gen)
+                    add(tar, f"{j['name']}/raw_{k}" + ("" if n == 0 else f"_take{n}") + ".wav", wav, model.sr)
                     dur = wav.shape[-1] / model.sr
                     log[f"{j['name']}/{k}/{n}"] = dict(dur=round(dur, 2), secs=round(time.time() - t2, 1))
                     print(f"{j['name']:4s} {k:5s} take {n}: {dur:5.2f} s in {time.time() - t2:5.1f} s", flush=True)
