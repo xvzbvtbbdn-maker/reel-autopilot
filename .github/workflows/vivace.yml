@@ -1,0 +1,55 @@
+name: Voce vivace
+
+# 19/12/2026: reel lines with the synthetic «vivace» voice chosen by Emmanuele (Qwen3-TTS, Apache 2.0; see
+# autopilot/voce_vivace.py). No secrets and no real person's voice: the takes go to the branch named in «branch».
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: 'JSON: [{"name": "d29_hook", "text": "...", "takes": 2}]'
+        required: true
+      branch:
+        description: "Branch for the output, e.g. vivace-a"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  vivace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache dei modelli e dei pacchetti
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/pip
+          key: vivace-qwen3tts-base-cpu-v1
+      - name: Installa Qwen3-TTS (solo CPU)
+        run: |
+          python -m pip install -q --upgrade pip
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile
+      - name: Genera le battute
+        env:
+          JOBS: ${{ inputs.jobs }}
+        run: python autopilot/voce_vivace.py
+      - name: Pubblica le take
+        env:
+          BR: ${{ inputs.branch }}
+        run: |
+          git config user.name "vito-bot"
+          git config user.email "vito-bot@users.noreply.github.com"
+          git checkout --orphan out-tmp
+          git rm -rq --cached . || true
+          git add out_vivace
+          git commit -qm "voce vivace $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5 6; do git push -f origin "out-tmp:$BR" && break; sleep 10; done
