@@ -1,6 +1,6 @@
 # Numeri dei reel
 
-Aggiornato: 2026-12-18 21:10 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2026-12-19 07:42 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
@@ -24,4 +24,4 @@ Aggiornato: 2026-12-18 21:10 (UTC). Si aggiorna da solo due volte al giorno.
 | [d13_second_chocolate](https://www.youtube.com/shorts/DR6PRhhidjY) | YouTube | 2026-12-10 17:31 | 13 | 1 | 7.7% | 49.0 s | 101.0% | 1 | 0 | 0 | – | B standard S1 |
 | [d12_blockbuster_netflix](https://www.youtube.com/shorts/LsBqB9FUlD4) | YouTube | 2026-12-09 17:32 | 0 | 0 | – | 0.0 s | 0.0% | 0 | 0 | 0 | – | A standard S6 |
 
-**Attenzione, video non pubblici:** d28_musica_lenta (private), d27_caramelle_mance (private), d26_mcdonalds_affitti (private)
+**Attenzione, video non pubblici:** d28_musica_lenta (private), d27_caramelle_mance (private)
