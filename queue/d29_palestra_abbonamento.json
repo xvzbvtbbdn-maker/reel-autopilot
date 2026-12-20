@@ -1,0 +1,33 @@
+{
+  "id": "d29_palestra_abbonamento",
+  "video": "d29_palestra_abbonamento.mp4",
+  "cover": "d29_palestra_abbonamento.jpg",
+  "duration_s": 23.16,
+  "publish_at": "2026-12-20T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Abbonamento o a ingresso? Cosa scegli?",
+    "description": "La palestra guadagna di più quando tu non ci vai? 🏋️\n\nIn uno studio su tre palestre americane, chi sceglieva l'abbonamento da oltre 70 dollari al mese ci andava in media 4,3 volte al mese: più di 17 dollari per ogni ingresso, mentre col carnet da 10 ingressi ne avrebbe spesi 10. In media chi aveva l'abbonamento ci rimetteva circa 600 dollari.\n\nTu cosa avresti scelto: abbonamento o ingressi? 👇\n\nFonte: S. DellaVigna e U. Malmendier, «Paying Not to Go to the Gym», American Economic Review, 96(3), 2006.\nVoce narrante generata con l'IA.\n\n#palestra #soldi #psicologia #curiosità #abbonamento",
+    "tags": [
+      "palestra",
+      "soldi",
+      "psicologia",
+      "curiosità",
+      "abbonamento"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S6",
+    "structure": "scegli",
+    "voce": "vivace"
+  }
+}
