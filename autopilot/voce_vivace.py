@@ -25,7 +25,7 @@ PROFILES = {
     "precisa": dict(temperature=0.75, top_p=0.9, top_k=40, repetition_penalty=1.05,
                     subtalker_temperature=0.75, subtalker_top_p=0.9, subtalker_top_k=40),
 }
-DEFAULT_PROFILE = os.environ.get("VIVACE_GEN", "default")
+DEFAULT_PROFILE = os.environ.get("VIVACE_GEN", "precisa")   # 22/12: A/B 12+12 take, 0 sillabe finali perse contro 2
 
 
 def generate(model, text, prompt, kw):
