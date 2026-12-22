@@ -1,0 +1,33 @@
+{
+  "id": "d36_carta_regalo",
+  "video": "d36_carta_regalo.mp4",
+  "cover": "d36_carta_regalo.jpg",
+  "duration_s": 24.6,
+  "publish_at": "2026-12-24T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Carta da regalo: inventata o nata per caso?",
+    "description": "La carta da regalo: inventata apposta o nata per caso? 🎁\n\nPer caso. A Natale del 1917 il negozio dei fratelli Hall, a Kansas City, finì la carta velina che si usava per i regali. Misero in vendita la carta decorata per foderare le buste, 10 centesimi al foglio: andò a ruba, e anche l'anno dopo. Così cominciarono a stamparla. Quel negozio oggi è Hallmark.\n\nTu con cosa incarti i regali? 👇\n\nFonti: Hallmark, storia dell'azienda; NPR (2017).\nVoce narrante generata con l'IA.\n\n#natale #regali #curiosità #storia #business",
+    "tags": [
+      "natale",
+      "regali",
+      "curiosità",
+      "storia",
+      "business"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S6",
+    "structure": "scegli",
+    "voce": "vivace"
+  }
+}

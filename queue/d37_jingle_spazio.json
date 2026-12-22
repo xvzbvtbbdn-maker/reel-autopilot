@@ -1,0 +1,33 @@
+{
+  "id": "d37_jingle_spazio",
+  "video": "d37_jingle_spazio.mp4",
+  "cover": "d37_jingle_spazio.jpg",
+  "duration_s": 22.48,
+  "publish_at": "2026-12-24T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "La prima canzone nello spazio? È di Natale",
+    "description": "La prima canzone nello spazio: l'inno americano o Jingle Bells? 🚀🎄\n\nJingle Bells! Nel dicembre 1965 gli astronauti di Gemini 6 dissero alla base di vedere un oggetto in orbita polare, da nord a sud: per scherzo, Babbo Natale. Poi suonarono Jingle Bells con un'armonica e dei campanelli portati di nascosto: i primi strumenti suonati nello spazio. Oggi sono al museo dello Smithsonian, a Washington.\n\nTu cosa avresti risposto? 👇\n\nFonte: Smithsonian National Air and Space Museum.\nVoce narrante generata con l'IA.\n\n#natale #spazio #curiosità #storia #nasa",
+    "tags": [
+      "natale",
+      "spazio",
+      "curiosità",
+      "storia",
+      "nasa"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S6",
+    "structure": "scegli",
+    "voce": "vivace"
+  }
+}
