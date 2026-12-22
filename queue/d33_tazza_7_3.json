@@ -1,0 +1,33 @@
+{
+  "id": "d33_tazza_7_3",
+  "video": "d33_tazza_7_3.mp4",
+  "cover": "d33_tazza_7_3.jpg",
+  "duration_s": 22.26,
+  "publish_at": "2026-12-22T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Stessa tazza: 7 dollari o 3?",
+    "description": "Stessa tazza: 7 dollari o 3? ☕\n\nIn un esperimento in Canada alcuni studenti ricevevano una tazza in regalo. Chi l'aveva non la vendeva sotto i 7 dollari (valore mediano 7,12), chi non l'aveva la pagava meno di 3 (2,87): più del doppio per la stessa tazza. Quello che è nostro ci sembra valere di più.\n\nTi è mai successo su Vinted? 👇\n\nFonte: D. Kahneman, J. L. Knetsch e R. H. Thaler, «Experimental Tests of the Endowment Effect and the Coase Theorem», Journal of Political Economy, 98(6), 1990.\nVoce narrante generata con l'IA.\n\n#soldi #psicologia #vinted #curiosità #economia",
+    "tags": [
+      "soldi",
+      "psicologia",
+      "vinted",
+      "curiosità",
+      "economia"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S4",
+    "structure": "come_funziona",
+    "voce": "vivace"
+  }
+}
