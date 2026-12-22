@@ -29,5 +29,14 @@
     "title_scheme": "S6",
     "structure": "mito_verita",
     "voce": "vivace"
+  },
+  "status": {
+    "youtube": {
+      "id": "lyJnc8iTK7I",
+      "url": "https://www.youtube.com/shorts/lyJnc8iTK7I",
+      "scheduled_for": "2026-12-23T17:30:00Z",
+      "uploaded_at": "2026-12-22T15:38:57+00:00",
+      "published_at": "2026-12-23T18:30:00+01:00"
+    }
   }
 }
