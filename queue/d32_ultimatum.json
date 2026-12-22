@@ -1,0 +1,33 @@
+{
+  "id": "d32_ultimatum",
+  "video": "d32_ultimatum.mp4",
+  "cover": "d32_ultimatum.jpg",
+  "duration_s": 23.87,
+  "publish_at": "2026-12-22T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "1 euro su 10: accetti o rifiuti?",
+    "description": "Un euro a te, nove a me: accetti o rifiuti? 💶\n\nSe rifiuti, nessuno dei due prende niente. La logica dice di accettare: meglio un euro che zero. Ma negli esperimenti veri le offerte sotto il 20% vengono rifiutate spesso, e chi divide offre in media il 30-40%, spesso la metà.\n\nTu cosa avresti fatto? 👇\n\nFonte: C. F. Camerer e R. H. Thaler, «Anomalies: Ultimatums, Dictators and Manners», Journal of Economic Perspectives, 9(2), 1995.\nVoce narrante generata con l'IA.\n\n#soldi #psicologia #economia #curiosità #scelte",
+    "tags": [
+      "soldi",
+      "psicologia",
+      "economia",
+      "curiosità",
+      "scelte"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S6",
+    "structure": "scegli",
+    "voce": "vivace"
+  }
+}
