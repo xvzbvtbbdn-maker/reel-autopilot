@@ -1,0 +1,33 @@
+{
+  "id": "d35_regalo_prezzo",
+  "video": "d35_regalo_prezzo.mp4",
+  "cover": "d35_regalo_prezzo.jpg",
+  "duration_s": 21.36,
+  "publish_at": "2026-12-23T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Regalo da 100 € o 20 €: quale piace di più?",
+    "description": "Regalo da 100 € o da 20: quale fa più piacere? 🎁\n\nChi fa il regalo pensa che più costa, più piace. Chi lo riceve, invece, non lo apprezza di più. In tre studi (anelli di fidanzamento, regali di compleanno, un iPod contro un CD) il prezzo contava per chi regalava, non per chi riceveva.\n\nTu quanto spendi per un regalo? 👇\n\nFonte: Flynn e Adams, Journal of Experimental Social Psychology (2009).\nVoce narrante generata con l'IA.\n\n#natale #regali #psicologia #soldi #curiosità",
+    "tags": [
+      "natale",
+      "regali",
+      "psicologia",
+      "soldi",
+      "curiosità"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S6",
+    "structure": "scegli",
+    "voce": "vivace"
+  }
+}
