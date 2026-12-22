@@ -1,0 +1,33 @@
+{
+  "id": "d34_babbo_rosso",
+  "video": "d34_babbo_rosso.mp4",
+  "cover": "d34_babbo_rosso.jpg",
+  "duration_s": 21.75,
+  "publish_at": "2026-12-23T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Babbo Natale rosso: l'ha inventato Coca-Cola?",
+    "description": "Babbo Natale è rosso per la Coca-Cola: vero o falso? 🎅\n\nFalso. Già nel 1902 la rivista americana Puck lo disegnava vestito di rosso, e negli anni Venti un'acqua minerale (White Rock) lo usava nelle sue pubblicità. Il Babbo Natale della Coca-Cola, dipinto da Haddon Sundblom, arriva nel 1931: l'ha reso famoso, non rosso. Lo dice anche la Coca-Cola sul suo sito.\n\nTu cosa avresti risposto? 👇\n\nFonti: The Coca-Cola Company; Puck, dicembre 1902 (Library of Congress).\nVoce narrante generata con l'IA.\n\n#natale #babbonatale #curiosità #storia #cocacola",
+    "tags": [
+      "natale",
+      "babbonatale",
+      "curiosità",
+      "storia",
+      "cocacola"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S6",
+    "structure": "mito_verita",
+    "voce": "vivace"
+  }
+}
