@@ -1,6 +1,6 @@
 # Numeri dei reel
 
-Aggiornato: 2026-12-21 23:36 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2026-12-22 12:44 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
@@ -11,8 +11,8 @@ Aggiornato: 2026-12-21 23:36 (UTC). Si aggiorna da solo due volte al giorno.
 | [d27_caramelle_mance](https://www.youtube.com/shorts/OBaAL4Dbmmo) | YouTube | 2026-12-19 18:30 | 2 | 1 | 100.0% | 5.0 s | 17.2% | 0 | 0 | 0 | – | A short S1 |
 | [d26_mcdonalds_affitti](https://www.youtube.com/shorts/IJ-xZfgSrwg) | YouTube | 2026-12-18 23:30 | 0 | 1 | 100.0% | 8.0 s | 25.3% | 0 | 0 | 0 | – | A short S2 |
 | [d25_monopoly_magie](https://www.youtube.com/shorts/w-DIav_DE_c) | YouTube | 2026-12-18 18:30 | 3 | 0 | 0.0% | 0.0 s | 0.0% | 0 | 0 | 0 | – | A short S6 |
-| [d24_hanoi_rats](https://www.youtube.com/shorts/0InmpmS3J78) | YouTube | 2026-12-17 23:30 | 4 | 2 | 66.7% | 0.0 s | 0.0% | 0 | 0 | 0 | – | A short S1 |
-| [d23_popcorn_cinema](https://www.youtube.com/shorts/GK8a1wmaMg8) | YouTube | 2026-12-17 18:30 | 1 | 1 | 100.0% | 0.0 s | 0.0% | 0 | 0 | 0 | – | A short S2 |
+| [d24_hanoi_rats](https://www.youtube.com/shorts/0InmpmS3J78) | YouTube | 2026-12-17 23:30 | 4 | 0 | 0.0% | 0.0 s | 0.0% | 0 | 0 | 0 | – | A short S1 |
+| [d23_popcorn_cinema](https://www.youtube.com/shorts/GK8a1wmaMg8) | YouTube | 2026-12-17 18:30 | 2 | 0 | 0.0% | 0.0 s | 0.0% | 0 | 0 | 0 | – | A short S2 |
 | [d22_kodak_digital](https://www.youtube.com/shorts/sB6csF1DB_Y) | YouTube | 2026-12-16 23:30 | 1 | 1 | 100.0% | 19.0 s | 65.8% | 0 | 0 | 0 | – | A short S4 |
 | [d21_peak_end_pain](https://www.youtube.com/shorts/HWF987ATMzY) | YouTube | 2026-12-16 18:30 | 2 | 0 | 0.0% | 0.0 s | 0.0% | 0 | 0 | 0 | – | A short S5 |
 | [d20_instagram_13](https://www.youtube.com/shorts/m3PS_wKzMtk) | YouTube | 2026-12-15 23:30 | 0 | 0 | – | 0.0 s | 0.0% | 0 | 0 | 0 | – | A short S3 |
