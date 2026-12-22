@@ -64,6 +64,10 @@ def upload(path, yt, synthetic=False, publish_at=None):
             "description": yt.get("description", "")[:4900],
             "tags": yt.get("tags", [])[:30],
             "categoryId": str(yt.get("category_id", "27")),
+            # 22/12/2026: the channel spoke English until 16/12; telling YouTube the title and the audio are Italian
+            # helps it pick an Italian test audience for each new Short.
+            "defaultLanguage": yt.get("language", "it"),
+            "defaultAudioLanguage": yt.get("audio_language", yt.get("language", "it")),
         },
         "status": {
             "privacyStatus": yt.get("privacy", "public"),
