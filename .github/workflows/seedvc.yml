@@ -23,6 +23,14 @@ on:
         description: "inference-cfg-rate"
         required: false
         default: "0.7"
+      f0:
+        description: "true = model that follows the source's intonation (f0), shifted to voice A's pitch"
+        required: false
+        default: "false"
+      shards:
+        description: "Parallel jobs, as a JSON list of indexes, e.g. [0,1,2]"
+        required: false
+        default: "[0]"
 
 permissions:
   contents: write
@@ -31,6 +39,10 @@ jobs:
   vc:
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -70,11 +82,14 @@ jobs:
           NAMES: ${{ inputs.names }}
           STEPS: ${{ inputs.steps }}
           CFG: ${{ inputs.cfg }}
+          F0: ${{ inputs.f0 }}
+          SHARD: ${{ matrix.shard }}
+          NSHARDS: ${{ strategy.job-total }}
         run: python autopilot/seedvc_run.py
       - name: Pubblica
         if: always()
         env:
-          BR: ${{ inputs.branch }}
+          BR: ${{ inputs.branch }}-s${{ matrix.shard }}
         run: |
           git config user.name "vito-bot"
           git config user.email "vito-bot@users.noreply.github.com"

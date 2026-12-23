@@ -7,6 +7,8 @@ voice conversion) repaints each take with the timbre of that sample.
 
 Input: in/<branch>/out_vivace/*.wav for every branch fetched by the workflow (NAMES = comma-separated take names to
 keep; empty = all). Output: out_vc/<take name>.wav. STEPS = diffusion steps, CFG = inference-cfg-rate.
+F0=true: the f0 model keeps the take's own intonation and moves its pitch to voice A's (auto f0 adjust).
+SHARD/NSHARDS: this job's share of the takes when several jobs run in parallel.
 """
 import argparse
 import glob
@@ -33,11 +35,15 @@ if names:
     src = [p for p in src if os.path.basename(p)[:-4] in names]
 steps = int(os.environ.get("STEPS") or 30)
 cfg = float(os.environ.get("CFG") or 0.7)
-print(f"{len(src)} take, riferimento {REF}, passi {steps}, cfg {cfg}", flush=True)
+f0 = (os.environ.get("F0") or "false").lower() == "true"
+shard, nshards = int(os.environ.get("SHARD") or 0), int(os.environ.get("NSHARDS") or 1)
+src = src[shard::nshards]                     # parallel jobs: each one takes every n-th take
+print(f"{len(src)} take (parte {shard + 1} di {nshards}), riferimento {REF}, passi {steps}, cfg {cfg}, f0 {f0}",
+      flush=True)
 for p in src:
     name = os.path.basename(p)[:-4]
     a = argparse.Namespace(source=p, target=REF, output="/tmp/vc_out", diffusion_steps=steps, length_adjust=1.0,
-                           inference_cfg_rate=cfg, f0_condition=False, auto_f0_adjust=False, semi_tone_shift=0,
+                           inference_cfg_rate=cfg, f0_condition=f0, auto_f0_adjust=f0, semi_tone_shift=0,
                            checkpoint=None, config=None, fp16=False)
     t = time.time()
     I.main(a)

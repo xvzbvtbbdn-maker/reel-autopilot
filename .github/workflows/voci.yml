@@ -8,6 +8,10 @@ on:
       jobs:
         description: 'JSON: [{"name": "...", "text": "...", "instruct": "...", "seed": 1}]'
         required: true
+      branch:
+        description: "Branch for the output (default prove-voci)"
+        required: false
+        default: "prove-voci"
 
 permissions:
   contents: write
@@ -40,6 +44,8 @@ jobs:
           JOBS: ${{ inputs.jobs }}
         run: python autopilot/prove_voci.py
       - name: Pubblica le prove sul branch prove-voci
+        env:
+          BR: ${{ inputs.branch }}
         run: |
           git config user.name "vito-bot"
           git config user.email "vito-bot@users.noreply.github.com"
@@ -47,4 +53,4 @@ jobs:
           git rm -rq --cached . || true
           git add out_voci
           git commit -qm "prove voci $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5 6; do git push -f origin prove-voci-tmp:prove-voci && break; sleep 10; done
+          for i in 1 2 3 4 5 6; do git push -f origin "prove-voci-tmp:${BR:-prove-voci}" && break; sleep 10; done
