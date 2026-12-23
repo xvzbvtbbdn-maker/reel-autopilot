@@ -27,6 +27,11 @@ VOICES = {
     # warmth, pauses, pace) close to the ElevenLabs test; nobody's voice is cloned. Long pauses capped at 0.36 s.
     "a": ("voci/vito_a_ref.wav",
           "Un regalo, o lo stesso regalo con un omaggio: quale vale di più? Sembra ovvio: più cose, più valore."),
+    # 23/12 21:00: the same sample exactly as Emmanuele heard and chose it (pauses capped, warmer, x1.2 faster):
+    # cloning from this one copies its quick cadence too, so the lines need no time stretch (no metallic sound)
+    # and no voice conversion (which blurred the pronunciation).
+    "a2": ("voci/vito_a_ref_sentita.wav",
+           "Un regalo, o lo stesso regalo con un omaggio: quale vale di più? Sembra ovvio: più cose, più valore."),
 }
 VOICE = os.environ.get("VOICE") or "a"
 REF, REF_TEXT = VOICES[VOICE]
