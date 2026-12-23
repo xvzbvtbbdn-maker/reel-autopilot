@@ -439,7 +439,8 @@ def build(spec_path, takes_dir, target=None):
         line = S["lines"][key]
         spoken = re.sub(r"\s+", " ", line.replace("|", " ").replace("^", "")).strip()
         ref = norm_words(spoken)
-        cands = sorted(f for f in os.listdir(takes_dir) if f.startswith(f"{S['stem']}__{key}") and f.endswith(".wav"))
+        pre = f"{S['stem']}__{key}"          # «t1» must not pick up the takes of «t10», «t11»...
+        cands = sorted(f for f in os.listdir(takes_dir) if f.endswith(".wav") and (f == pre + ".wav" or f.startswith(pre + "_")))
         opts = []
         for f in cands:
             x = load(os.path.join(takes_dir, f))
