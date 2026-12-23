@@ -387,7 +387,7 @@ def a_likeness(y, ref_path, sr=SR):
     return float(np.dot(refs[ref_path], emb(librosa.resample(y, orig_sr=sr, target_sr=16000))))
 
 
-def eq_match(y, ref_path, sr=SR, max_db=6.0):
+def eq_match(y, ref_path, sr=SR, max_db=6.0, f_max=11000.0):
     """tonal balance of the voice matched to a reference recording (long-term spectrum, 1/3-octave smoothed, at
     most ±max_db, linear phase so the word timings do not move)"""
     import librosa
@@ -402,6 +402,7 @@ def eq_match(y, ref_path, sr=SR, max_db=6.0):
     sm[f < 90] = 0.0
     hi = f > 11000
     sm[hi] *= np.clip((14000 - f[hi]) / 3000, 0, 1)
+    sm[f > f_max] *= np.clip(1 - (f[f > f_max] - f_max) / 1000, 0, 1)
     fir = signal.firwin2(2049, f / (sr / 2), 10 ** (sm / 20))
     z = signal.fftconvolve(y, fir)[1024:1024 + len(y)].astype(np.float32)
     return z * (np.max(np.abs(y)) / (np.max(np.abs(z)) + 1e-9))
@@ -444,7 +445,8 @@ def build(spec_path, takes_dir, target=None):
         top = max(o["ok"] for o in opts)
         opts = [o for o in opts if o["ok"] == top]
         if S.get("ref_hz"):     # voice A: a take pitched far from the chosen voice sounds like someone else
-            inside = [o for o in opts if -3.0 <= o["st"] <= 2.5]
+            lo, hi = S.get("band", (-3.0, 2.5))
+            inside = [o for o in opts if lo <= o["st"] <= hi]
             if not inside:
                 inside = [min(opts, key=lambda o: abs(o["st"]))]
                 report.append(f"  !! {key}: nessuna take vicina all'altezza della voce A, tengo la più vicina")
@@ -454,7 +456,11 @@ def build(spec_path, takes_dir, target=None):
         if S.get("sim_floor"):  # a take that sounds less like voice A than the others is left out
             close = [o for o in opts if o["sim"] >= S["sim_floor"]]
             opts = close or [max(opts, key=lambda o: o["sim"])]
-        if S.get("rank_sim"):   # voice A: the take that sounds most like the sample first, then the liveliest
+        if S.get("rank") == "lively_close":   # among the takes closest to voice A, the liveliest
+            top = max(o["sim"] for o in opts)
+            opts = [o for o in opts if o["sim"] >= top - S.get("sim_margin", 0.025)]
+            opts.sort(key=lambda o: (o["q"], int(o["lv"]), o["sim"]), reverse=True)
+        elif S.get("rank_sim"):   # voice A: the take that sounds most like the sample first, then the liveliest
             opts.sort(key=lambda o: (o["q"], round(o["sim"], 2), int(o["lv"] // 2), -o["dur"]), reverse=True)
         else:
             opts.sort(key=lambda o: (o["q"], int(o["lv"] // 2), -o["dur"]), reverse=True)
@@ -477,6 +483,9 @@ def build(spec_path, takes_dir, target=None):
     tot = 0.04 + GAP * (len(keys) - 1) + 0.12 + sum(choice[k][pick[k]]["dur"] for k in keys) / base
     report.append(f"scelta per stare entro {target:.1f} s: {tot:.2f} s")
     tempo = base
+    if S.get("tempo_tol") and abs(tempo - 1.0) < S["tempo_tol"]:
+        tempo = 1.0       # the phase vocoder dulls the voice even at x1.001 (harmonicity 12.05 -> 11.35 dB): skip it
+        report.append("tempo lasciato naturale (differenza sotto la tolleranza)")
     ratio = 1.0
     if S.get("pitch_match") and S.get("ref_hz"):   # one shift for the whole voice: the lines keep their differences
         hz = [choice[k][pick[k]]["hz"] for k in keys if choice[k][pick[k]]["hz"]]
@@ -550,7 +559,7 @@ def build(spec_path, takes_dir, target=None):
         t += dur + gap
     v = np.concatenate(track)
     if S.get("eq_match"):
-        v = eq_match(v, S["eq_match"])
+        v = eq_match(v, S["eq_match"], max_db=S.get("eq_max_db", 6.0), f_max=S.get("eq_fmax", 11000.0))
         report.append(f"timbro tonale allineato a {os.path.basename(S['eq_match'])}")
     dst = os.path.join(work, "voice.wav")
     sf.write(dst, v, SR)
