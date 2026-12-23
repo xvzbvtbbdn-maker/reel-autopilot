@@ -35,3 +35,17 @@ num2words, pyloudnorm, opencv, pillow, reportlab, ffmpeg con rubberband. Gli sfo
   ramo media.
 - HyperFrames: `npm i hyperframes gsap @fontsource/poppins @fontsource/instrument-serif` in /home/claude/hf, con
   DO_NOT_TRACK=1 e HYPERFRAMES_NO_TELEMETRY=1; serve Chrome (/usr/bin/google-chrome).
+
+## Voce A (dal 27/12/2026: «PERFETTA BRAVISSIMO», prova 4)
+
+- Voce sintetica scelta da Emmanuele (Qwen3-TTS VoiceDesign, nessuna voce reale). Campione come l'ha sentito:
+  `voci/vito_a_ref_sentita.wav`; riferimento per il clone: `voci/vito_a_ref_pulita.wav` (stesso campione x1.2 fatto
+  con PSOLA di Praat, più pulito del vocoder di fase).
+- Take: `python3 jobs_a3.py specs/<reel>.py 4` prepara 4 lavori paralleli di vivace.yml (voce a3): per ogni frase 4
+  take «precisa» + 4 «viva» (temperatura 0.85). Circa 20 minuti a reel.
+- `voice5.py` con `voice="a3"` nello spec applica `VOICE_A3`: finitura come il campione, altezza 115.7 Hz (fascia
+  −3/+3.5 semitoni), tra le take entro 0.025 dalla più somigliante al campione (Resemblyzer) sceglie la più vivace,
+  niente stiramento se serve meno del 4% (ritmo naturale ~6.5-6.8 sillabe/s), pausa a ogni punteggiatura (0.24 s
+  dopo virgola e due punti, 0.28 dopo . ? !), nessuna pausa a metà frase.
+- Niente Seed-VC né equalizzazione di corrispondenza: rendevano la voce metallica e la pronuncia impastata.
+- Con questo ritmo un reel di 25-30 s sta in circa 85-95 parole.

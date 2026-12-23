@@ -12,9 +12,9 @@ on:
         description: "Branch for the output, e.g. vivace-a"
         required: true
       voice:
-        description: "Voice: a (from 27/12/2026) or vivace (until 26/12)"
+        description: "Voice: a3 = voice A for every reel from 27/12/2026 (vivace = reels until 26/12)"
         required: false
-        default: "a"
+        default: "a3"
 
 permissions:
   contents: write

@@ -408,10 +408,28 @@ def eq_match(y, ref_path, sr=SR, max_db=6.0, f_max=11000.0):
     return z * (np.max(np.abs(y)) / (np.max(np.abs(z)) + 1e-9))
 
 
+_HEARD = next((p for p in ("/home/claude/reel-autopilot/voci/vito_a_ref_sentita.wav",
+                            "/home/claude/prova_metodo/voci_nuove/R2_s31_ritmo.wav") if os.path.exists(p)),
+              "/home/claude/reel-autopilot/voci/vito_a_ref_sentita.wav")
+# 23/12/2026 21:38, Emmanuele on test 4: «PERFETTA BRAVISSIMO». Voice A for every reel from 27/12: takes cloned from
+# voci/vito_a_ref_pulita.wav (vivace.yml, voice "a3", 4 «precisa» + 4 «viva» per line: jobs_a3.py), then these rules.
+VOICE_A3 = dict(
+    voice_chain="a",                     # same finish as the sample he chose (more body, gentle compression)
+    ref_hz=115.7, band=(-3.0, 3.5),      # pitch of the sample; livelier takes run a little higher
+    sim_ref=_HEARD, rank="lively_close", sim_margin=0.025,   # liveliest among the takes closest to the sample
+    lv_max=22,                           # wider pitch range than that = tracking glitch or strained take
+    rate_target=6.5, tempo_tol=0.04,     # its natural pace is ~6.5-6.8 syllables/s: no time stretch (metallic)
+    pause_shape=True, pause_comma=0.24, pause_stop=0.28,     # a pause at every punctuation mark, none mid-phrase
+)
+
+
 def build(spec_path, takes_dir, target=None):
     sp = importlib.util.spec_from_file_location("spec", spec_path)
     m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
     S = m.SPEC
+    if S.get("voice") == "a3":
+        for k, v in VOICE_A3.items():
+            S.setdefault(k, v)
     work = S["work"]; os.makedirs(work, exist_ok=True)
     caps = S.get("caps", {})
     target = target or S.get("voice_target", 31.2)

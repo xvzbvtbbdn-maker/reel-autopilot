@@ -37,7 +37,7 @@ VOICES = {
     "a3": ("voci/vito_a_ref_pulita.wav",
            "Un regalo, o lo stesso regalo con un omaggio: quale vale di più? Sembra ovvio: più cose, più valore."),
 }
-VOICE = os.environ.get("VOICE") or "a"
+VOICE = os.environ.get("VOICE") or "a3"   # 23/12 21:38: «PERFETTA» (test 4) -> voice A from the clean sample
 REF, REF_TEXT = VOICES[VOICE]
 PROFILES = {
     "default": {},
