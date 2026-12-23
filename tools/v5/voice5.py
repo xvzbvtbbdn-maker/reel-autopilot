@@ -429,6 +429,8 @@ def build(spec_path, takes_dir, target=None):
                 inside = [min(opts, key=lambda o: abs(o["st"]))]
                 report.append(f"  !! {key}: nessuna take vicina all'altezza della voce A, tengo la più vicina")
             opts = inside
+        if S.get("lv_max"):     # a pitch range out of the ordinary is a tracking glitch or a strained take
+            opts = [o for o in opts if o["lv"] <= S["lv_max"]] or opts
         if S.get("sim_floor"):  # a take that sounds less like voice A than the others is left out
             close = [o for o in opts if o["sim"] >= S["sim_floor"]]
             opts = close or [max(opts, key=lambda o: o["sim"])]
@@ -476,7 +478,7 @@ def build(spec_path, takes_dir, target=None):
         if tempo != 1.0 or ratio != 1.0 or S.get("voice_chain"):
             ws = asr_words(y)
         if S.get("pause_shape"):
-            y = shape_pauses(y, ws, line)
+            y = shape_pauses(y, ws, line, comma=S.get("pause_comma", 0.28), stop=S.get("pause_stop", 0.32))
             ws = asr_words(y)
         y = level(y)
         report.append(f"  -> {key}: {f} ({o['dur']:.2f} s, vivacità {o['lv']:.1f}, corretto {o['ok']:.0%})")
@@ -520,7 +522,7 @@ def build(spec_path, takes_dir, target=None):
         track.append(y.astype(np.float32))
         gap = GAP if key != keys[-1] else 0.12
         if S.get("pause_shape") and key != keys[-1]:     # the take is cut to its speech: the whole pause is here
-            gap = 0.32 if re.search(r"[.?!…]\W*$", line.strip()) else 0.28
+            gap = S.get("pause_stop", 0.32) if re.search(r"[.?!…]\W*$", line.strip()) else S.get("pause_comma", 0.28)
         track.append(np.zeros(int(gap * SR), np.float32))
         t += dur + gap
     v = np.concatenate(track)
