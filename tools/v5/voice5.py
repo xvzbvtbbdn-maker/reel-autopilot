@@ -175,14 +175,15 @@ def compress_pauses(y, sr=SR, max_pause=0.30, keep=0.14):
     return np.concatenate(out).astype(np.float32)
 
 
-def stretch(y, tempo, sr=SR):
-    """same pitch and formants, tempo x (rubberband); done per take so the onsets stay clean."""
+def stretch(y, tempo, sr=SR, pitch=1.0):
+    """same formants, tempo x and pitch x (rubberband); done per take so the onsets stay clean."""
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         a, b = os.path.join(td, "a.wav"), os.path.join(td, "b.wav")
         sf.write(a, y, sr)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a, "-af",
-                        f"rubberband=tempo={tempo}:transients=smooth:formant=preserved:pitchq=quality:window=standard",
+                        f"rubberband=tempo={tempo}:pitch={pitch:.5f}:transients=smooth:formant=preserved:pitchq=quality:"
+                        "window=standard",
                         "-ar", str(sr), "-ac", "1", b], check=True)
         z, _ = sf.read(b, dtype="float32")
     return z
@@ -233,15 +234,157 @@ def choose(choice, keys, target):
     return pick, total()
 
 
+def brightness(y, sr=SR):
+    """median spectral centroid of the voiced frames (Hz), measured as when the voices were compared (16 kHz)"""
+    import librosa
+    x = librosa.resample(y, orig_sr=sr, target_sr=16000)
+    hop = 160
+    db = 20 * np.log10(librosa.feature.rms(y=x, frame_length=400, hop_length=hop)[0] + 1e-6)
+    cent = librosa.feature.spectral_centroid(y=x, sr=16000, hop_length=hop)[0]
+    m = min(len(db), len(cent))
+    return float(np.median(cent[:m][db[:m] > db.max() - 35]))
+
+
 def chain_a(y):
-    """voice A (23/12): the finish Emmanuele heard when he picked it: a little more body, softer highs, gentle
-    compression (ElevenLabs-like warmth and evenness, without touching who the voice is)."""
+    """voice A (23/12): the same finish as the sample Emmanuele picked: a little more body, highs softened only as
+    much as the take needs (same rule as then), gentle compression."""
+    b = brightness(y)
+    tre = -4.0 if b > 1600 else (-2.0 if b > 1480 else 0.0)
     p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af",
-                        "bass=g=2.5:f=170:w=0.8,treble=g=-2:f=3000:w=0.7,"
+                        f"bass=g=2.5:f=170:w=0.8,treble=g={tre}:f=3000:w=0.7,"
                         "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120",
                         "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"],
                        input=y.astype(np.float32).tobytes(), capture_output=True, check=True)
     return np.frombuffer(p.stdout, np.float32).copy()
+
+
+def silences(y, sr=SR, rel=-32.0, min_s=0.06):
+    """silences inside the speech (sample ranges) plus where the speech starts and ends"""
+    hop = int(0.01 * sr)
+    n = len(y) // hop
+    db = 20 * np.log10(np.array([np.sqrt(np.mean(y[i * hop:(i + 1) * hop] ** 2)) for i in range(n)]) + 1e-7)
+    sil = db < db.max() + rel
+    sp = np.where(~sil)[0]
+    iv, i = [], sp[0]
+    while i <= sp[-1]:
+        if sil[i]:
+            j = i
+            while j <= sp[-1] and sil[j]:
+                j += 1
+            if (j - i) * 0.01 >= min_s:
+                iv.append((i * hop, j * hop))
+            i = j
+        else:
+            i += 1
+    return iv, sp[0] * hop, (sp[-1] + 1) * hop
+
+
+def shape_pauses(y, ws, line, sr=SR, comma=0.28, stop=0.32, inner=0.10):
+    """voice A (Emmanuele 23/12: «anche la cadenza, anche le pause ... come quella della voce A»). In the sample he
+    picked, every punctuation mark gets about 0.3 s of silence (0.28-0.31) and a phrase never stops in the middle.
+    Each pause in the take is set that way (after a comma or colon 0.28 s, after . ? ! 0.32 s, elsewhere at most
+    0.10 s) and the take is cut to its speech: build() adds the pause between lines the same way."""
+    exp, punct = [], []
+    for tk in line.replace("|", " ").replace("^", "").split():
+        nw = norm_words(tk)
+        m = re.search(r"([,:;.?!…])\W*$", tk)
+        for j, w in enumerate(nw):
+            exp.append(w)
+            punct.append(m.group(1) if (m and j == len(nw) - 1) else "")
+    hyp, owner = [], []
+    for k, (w, _, _) in enumerate(ws):
+        for nw in norm_words(w):
+            hyp.append(nw)
+            owner.append(k)
+    _, sm = wer(exp, hyp)
+    h2e = {}
+    for blk in sm.get_matching_blocks():
+        for j in range(blk.size):
+            h2e[blk.b + j] = blk.a + j
+    first = {}
+    for h, k in enumerate(owner):
+        first.setdefault(k, h)
+    def punct_before(k):           # punctuation in the script before recognised word k ("" if none or unknown)
+        if k in first and first[k] in h2e and h2e[first[k]] > 0:
+            return punct[h2e[first[k]] - 1]
+        return ""
+    iv, s0, s1 = silences(y, sr)
+    edits, done = [], set()
+    for a, b in iv:
+        p = ""
+        # the word after the silence: the first one that starts after the silence begins (the recogniser gives
+        # start times only, and a short word can be stamped a little early, inside the silence)
+        k = next((q for q in range(len(ws)) if ws[q][1] >= a / sr - 0.03), None)
+        if k is not None and k > 0:
+            p = punct_before(k)
+            done.add(k)
+        cur = (b - a) / sr
+        edits.append((a, b, (stop if p in ".?!…" else comma) if p else min(cur, inner)))
+    # a punctuation mark the take ran through: the pause goes in the quietest 10 ms just before the next word
+    hop = int(0.01 * sr)
+    for k in range(1, len(ws)):
+        p = punct_before(k)
+        if not p or k in done:
+            continue
+        lo, hi = int((ws[k][1] - 0.10) * sr), int((ws[k][1] + 0.03) * sr)
+        lo, hi = max(lo, s0), min(hi, s1)
+        if hi - lo < 2 * hop:
+            continue
+        e = [np.mean(y[i:i + hop] ** 2) for i in range(lo, hi - hop, hop // 2)]
+        c = lo + int(np.argmin(e)) * (hop // 2) + hop // 2
+        if any(a <= c <= b for a, b, _ in edits):
+            continue
+        edits.append((c, c, stop if p in ".?!…" else comma))
+    edits.sort()
+    out, pos = [], s0
+    fade = int(0.008 * sr)
+    for a, b, tgt in edits:
+        n = int(tgt * sr)
+        if a == b:                                   # inserted pause: short fades on both sides of the cut
+            left = y[pos:a].copy()
+            left[-fade:] *= np.linspace(1, 0, min(fade, len(left)), dtype=np.float32)[-len(left[-fade:]):]
+            out += [left, np.zeros(n, np.float32)]
+            nxt = y[a:a + fade].copy()
+            nxt *= np.linspace(0, 1, len(nxt), dtype=np.float32)
+            out.append(nxt)
+            pos = a + len(nxt)
+            continue
+        seg = y[a:b]
+        if n <= len(seg):
+            h = n // 2
+            seg = np.concatenate([seg[:h], seg[len(seg) - (n - h):]])
+        else:
+            mid = len(seg) // 2
+            seg = np.concatenate([seg[:mid], np.zeros(n - len(seg), np.float32), seg[mid:]])
+        out += [y[pos:a], seg]
+        pos = b
+    out.append(y[pos:s1])
+    z = np.concatenate(out).astype(np.float32)
+    f = int(0.01 * sr)
+    z[:f] *= np.linspace(0, 1, f, dtype=np.float32)
+    z[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
+    return z
+
+
+_ENC = None
+
+
+def a_likeness(y, ref_path, sr=SR):
+    """speaker similarity (Resemblyzer, weights inside its pip package) between a take and voice A's sample"""
+    global _ENC
+    import librosa
+    os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")   # the package's own pre-2020 weights file
+    from resemblyzer import VoiceEncoder
+    if _ENC is None:
+        _ENC = (VoiceEncoder("cpu", verbose=False), {})
+    enc, refs = _ENC
+
+    def emb(x):
+        x = x / (np.max(np.abs(x)) + 1e-9) * 0.9
+        return enc.embed_utterance(x)
+    if ref_path not in refs:
+        refs[ref_path] = emb(librosa.load(ref_path, sr=16000)[0])
+    return float(np.dot(refs[ref_path], emb(librosa.resample(y, orig_sr=sr, target_sr=16000))))
 
 
 def build(spec_path, takes_dir, target=None):
@@ -273,8 +416,11 @@ def build(spec_path, takes_dir, target=None):
                           f"altezza {hz:5.1f} Hz ({st:+.1f} st) | {' '.join(w for w,_,_ in ws)}")
             heard = " ".join(w for w, _, _ in ws)
             q = -max(0, line.count("?") - heard.count("?"))   # a «?» the recogniser did not hear = flat question
+            sim = a_likeness(y, S["sim_ref"]) if S.get("sim_ref") else 0.0
+            if S.get("sim_ref"):
+                report[-1] += f"  somiglianza A {sim:.3f}"
             opts.append(dict(f=f, y=y, ws=ws, ok=ok, lv=lv, dur=len(y) / SR, q=q, hz=hz, st=st,
-                             talk=talk_time(y), syl=syllables(spoken)))
+                             talk=talk_time(y), syl=syllables(spoken), sim=sim))
         top = max(o["ok"] for o in opts)
         opts = [o for o in opts if o["ok"] == top]
         if S.get("ref_hz"):     # voice A: a take pitched far from the chosen voice sounds like someone else
@@ -283,6 +429,9 @@ def build(spec_path, takes_dir, target=None):
                 inside = [min(opts, key=lambda o: abs(o["st"]))]
                 report.append(f"  !! {key}: nessuna take vicina all'altezza della voce A, tengo la più vicina")
             opts = inside
+        if S.get("sim_floor"):  # a take that sounds less like voice A than the others is left out
+            close = [o for o in opts if o["sim"] >= S["sim_floor"]]
+            opts = close or [max(opts, key=lambda o: o["sim"])]
         opts.sort(key=lambda o: (o["q"], int(o["lv"] // 2), -o["dur"]), reverse=True)
         choice[key] = opts
     base = S.get("tempo_base", 1.0)
@@ -303,6 +452,14 @@ def build(spec_path, takes_dir, target=None):
     tot = 0.04 + GAP * (len(keys) - 1) + 0.12 + sum(choice[k][pick[k]]["dur"] for k in keys) / base
     report.append(f"scelta per stare entro {target:.1f} s: {tot:.2f} s")
     tempo = base
+    ratio = 1.0
+    if S.get("pitch_match") and S.get("ref_hz"):   # one shift for the whole voice: the lines keep their differences
+        hz = [choice[k][pick[k]]["hz"] for k in keys if choice[k][pick[k]]["hz"]]
+        shift = 12 * np.log2(S["ref_hz"] / float(np.exp(np.mean(np.log(hz))))) if hz else 0.0
+        shift = max(-2.0, min(2.0, shift))
+        if abs(shift) >= 0.3:
+            ratio = 2 ** (shift / 12)
+            report.append(f"altezza portata a quella della voce A: {shift:+.1f} semitoni su ogni take")
     if tot > S.get("tempo_above", 29.9):        # a touch faster (max 4%, pitch and formants kept) to stay in 25-30 s
         tempo = round(base * min(1.04, tot / S.get("tempo_to", 29.6)), 3)
     if tempo != 1.0:
@@ -312,11 +469,14 @@ def build(spec_path, takes_dir, target=None):
         line = S["lines"][key]
         o = choice[key][pick[key]]
         f, y, ws = o["f"], o["y"], o["ws"]
-        if tempo != 1.0:
-            y = stretch(y, tempo)
+        if tempo != 1.0 or ratio != 1.0:
+            y = stretch(y, tempo, pitch=ratio)
         if S.get("voice_chain") == "a":
             y = chain_a(y)
-        if tempo != 1.0 or S.get("voice_chain"):
+        if tempo != 1.0 or ratio != 1.0 or S.get("voice_chain"):
+            ws = asr_words(y)
+        if S.get("pause_shape"):
+            y = shape_pauses(y, ws, line)
             ws = asr_words(y)
         y = level(y)
         report.append(f"  -> {key}: {f} ({o['dur']:.2f} s, vivacità {o['lv']:.1f}, corretto {o['ok']:.0%})")
@@ -359,6 +519,8 @@ def build(spec_path, takes_dir, target=None):
                           correct=o["ok"], lv=round(o["lv"], 1)))
         track.append(y.astype(np.float32))
         gap = GAP if key != keys[-1] else 0.12
+        if S.get("pause_shape") and key != keys[-1]:     # the take is cut to its speech: the whole pause is here
+            gap = 0.32 if re.search(r"[.?!…]\W*$", line.strip()) else 0.28
         track.append(np.zeros(int(gap * SR), np.float32))
         t += dur + gap
     v = np.concatenate(track)
