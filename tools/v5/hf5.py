@@ -114,13 +114,41 @@ CAP_X0, CAP_X1 = 120, 780      # caption box: inside every platform's safe area 
 MAXW = CAP_X1 - CAP_X0 - 10    # px of text on one line (the 10 px stroke sticks out by 5 px each side)
 BOX_PAD = 20                   # a yellow box adds 8 px padding and 2 px margin on each side
 _FONT = None
+# 23/12/2026: the look follows the subject («cambiare in base all'argomento anche l'impostazione del video»)
+THEMES = {
+    "medievale": dict(
+        fonts={"cinzel": "/home/claude/fonts/Cinzel[wght].ttf", "fraktur": "/home/claude/fonts/UnifrakturMaguntia-Book.ttf"},
+        measure=("/home/claude/fonts/Cinzel[wght].ttf", b"Bold"), title_measure=("/home/claude/fonts/Cinzel[wght].ttf", b"Black"),
+        box_ink="#2a1606",
+        css='''
+@font-face { font-family: "Cinzel"; font-weight: 400 900; src: url(assets/cinzel.ttf) format("truetype"); }
+@font-face { font-family: "Fraktur"; src: url(assets/fraktur.ttf) format("truetype"); }
+.pill { top: 286px; padding: 7px 26px 6px; border-radius: 6px; background: linear-gradient(#8b2323, #5c1212);
+  color: #f6e7c1; font: 700 27px/1.25 "Cinzel"; letter-spacing: 1.5px; border: 3px solid #d8b25a;
+  box-shadow: 0 4px 0 rgba(20, 8, 2, .55), 0 0 18px rgba(0, 0, 0, .45); }
+#title div { font-family: "Cinzel"; font-weight: 900; color: #f6e7c1; letter-spacing: 0;
+  -webkit-text-stroke: 8px #241104; text-shadow: 0 0 2px #241104, 0 6px 0 rgba(26, 12, 3, .6), 0 0 28px rgba(255, 168, 60, .38); }
+#title .t2 { color: #ecb94c; }
+.cap { font: 700 64px/1.2 "Cinzel"; letter-spacing: 0; color: #f6e7c1; }
+.w { -webkit-text-stroke: var(--sw) #1c0d03; text-shadow: 0 4px 14px rgba(0, 0, 0, .75), 0 0 16px rgba(255, 150, 50, .22); }
+.w.box::before { background: linear-gradient(#f4e2b4, #d6b36f); border-radius: 5px; border: 2px solid #6e4614;
+  box-shadow: 0 5px 0 rgba(36, 16, 4, .62); }
+.w.serif { font-family: "Fraktur"; font-style: normal; font-weight: 400; font-size: 1.1em; }
+'''),
+}
+THEME = None
 
 
 def text_w(t):
     global _FONT
     if _FONT is None:
         from PIL import ImageFont
-        _FONT = ImageFont.truetype("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf", CAP_FONT)
+        if THEME:
+            path, var = THEMES[THEME]["measure"]
+            _FONT = ImageFont.truetype(path, 64)
+            _FONT.set_variation_by_name(var)
+        else:
+            _FONT = ImageFont.truetype("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf", CAP_FONT)
     w = 0.0
     for k, tok in enumerate(t.split()):
         f = 0.86 if ("«" in tok or "»" in tok) else 1.0     # «quoted» words are in the narrower italic serif
@@ -262,14 +290,21 @@ def last_group_t0(timing):
 def title_size(lines, width=760, hi=76, lo=46):
     from PIL import ImageFont
     for size in range(hi, lo - 1, -2):
-        f = ImageFont.truetype("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf", size)
+        if THEME:
+            path, var = THEMES[THEME]["title_measure"]
+            f = ImageFont.truetype(path, size)
+            f.set_variation_by_name(var)
+        else:
+            f = ImageFont.truetype("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf", size)
         if max(f.getlength(t) * 1.05 for t in lines) + 2 * 9 <= width:
             return size
     return lo
 
 
 def build(spec_path):
+    global THEME, _FONT
     S = load_spec(spec_path)
+    THEME, _FONT = (S.get("theme") if S.get("theme") in THEMES else None), None
     work = S["work"]
     tim = json.load(open(os.path.join(work, "timing.json")))
     dur = film_end(tim)
@@ -280,6 +315,8 @@ def build(spec_path):
         shutil.copyfile(src, os.path.join(proj, "assets", name))
     for k, f in FONTS.items():
         shutil.copyfile(f, os.path.join(proj, "assets", k + ".woff2"))
+    for k, f in (THEMES[THEME]["fonts"].items() if THEME else ()):
+        shutil.copyfile(f, os.path.join(proj, "assets", k + os.path.splitext(f)[1]))
     beats = tim["beats"]
     words = [w for b in beats for w in b["words"]]
     pieces = chunks(beats, words)
@@ -318,7 +355,8 @@ def build(spec_path):
             if box[j]:
                 js.append(f'tl.fromTo("#w{i}_{j}", {{"--bo": 0, "--bx": 0.6}}, {{"--bo": 1, "--bx": 1, '
                           f'duration: 0.14, ease: "back.out(2)"}}, {at:.3f});')
-                js.append(f'tl.fromTo("#w{i}_{j}", {{color: "#ffffff", "--sw": "10px"}}, {{color: "#1b1238", '
+                ink = THEMES[THEME]["box_ink"] if THEME else "#1b1238"
+                js.append(f'tl.fromTo("#w{i}_{j}", {{color: "{"#f6e7c1" if THEME else "#ffffff"}", "--sw": "10px"}}, {{color: "{ink}", '
                           f'"--sw": "0px", duration: 0.08}}, {at:.3f});')
             if cnt[j]:
                 js.append(f'countUp("#w{i}_{j} .num", {at:.3f}, 0.45);')
@@ -355,6 +393,7 @@ html, body {{ margin: 0; padding: 0; background: #000; }}
   background: #FFD23F; border-radius: 14px; box-shadow: 0 6px 0 rgba(12, 6, 30, .55);
   opacity: var(--bo); transform: scaleX(var(--bx)); }}
 .w.serif {{ font-family: "SerifI"; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }}
+{THEMES[THEME]["css"] if THEME else ""}
 </style>
 <script src="assets/gsap.min.js"></script>
 </head>

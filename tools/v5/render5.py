@@ -51,18 +51,38 @@ def hex2rgb(h):
 
 
 # ---------------------------------------------------------------- background
-@functools.lru_cache(maxsize=16)
-def set_image(path, tint_top, tint_bot):
+@functools.lru_cache(maxsize=32)
+def set_image(path, tint_top, tint_bot, sharp=False):
     im = Image.open(path).convert("RGB")
     W2, H2 = int(W * 1.12), int(H * 1.12)
     k = max(W2 / im.width, H2 / im.height)
     im = im.resize((int(im.width * k + 0.5), int(im.height * k + 0.5)), Image.LANCZOS)
     x0, y0 = (im.width - W2) // 2, (im.height - H2) // 2
     a = np.array(im.crop((x0, y0, x0 + W2, y0 + H2)), np.float32)
+    if sharp:                                    # the illustration IS the scene: no blur, no tint
+        return a.astype(np.uint8)
     a = cv2.GaussianBlur(a, (0, 0), 2.2)
     yv = np.linspace(0, 1, H2, dtype=np.float32)[:, None, None]
     tint = np.array(tint_top, np.float32) * (1 - yv) + np.array(tint_bot, np.float32) * yv
     return np.clip(a * 0.85 + tint * 0.15, 0, 255).astype(np.uint8)
+
+
+CAM = {"in": ((1.00, 0, 0), (1.12, 0, 0)), "out": ((1.12, 0, 0), (1.00, 0, 0)),
+       "left": ((1.08, 40, 0), (1.08, -40, 0)), "right": ((1.08, -40, 0), (1.08, 40, 0)),
+       "up": ((1.08, 0, 50), (1.08, 0, -50)), "down": ((1.08, 0, -50), (1.08, 0, 50)),
+       "push": ((1.02, 0, 0), (1.22, 0, -30))}
+
+
+def story_frame(A, move, prog):
+    """Ken Burns: from one framing to another over the whole beat, eased; A is the picture at 1.12 x the frame"""
+    (z0, x0, y0), (z1, x1, y1) = CAM.get(move, CAM["in"])
+    e = prog * prog * (3 - 2 * prog)
+    z, px, py = z0 + (z1 - z0) * e, x0 + (x1 - x0) * e, y0 + (y1 - y0) * e
+    z = z / 1.06                                 # the picture is 1.12 x the frame: room for the moves
+    M = cv2.getRotationMatrix2D((A.shape[1] / 2, A.shape[0] / 2), 0.0, z)
+    M[0, 2] += (W - A.shape[1]) / 2 + px
+    M[1, 2] += (H - A.shape[0]) / 2 + py
+    return cv2.warpAffine(A, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
 def set_frame(A, t, bi, prog):
@@ -215,7 +235,9 @@ SFX_LIB = {'whoosh': 'whoosh/f1dc6045-7965-41de-87f8-4731d2583fd2.wav', 'swipe':
 def sfx(name):
     import functools  # noqa: F401
     if name not in _SFX_CACHE:
-        x, sr = sf.read(os.path.join(SFX_DIR, SFX_LIB[name]), dtype="float32")
+        path = (os.path.join(SFX_DIR, SFX_LIB[name]) if name in SFX_LIB
+                else os.path.join("/home/claude/v5/sfx_medieval/out", name + ".wav"))   # earshot set (medieval)
+        x, sr = sf.read(path, dtype="float32")
         if x.ndim > 1:
             x = x.mean(1)
         if sr != SR:
@@ -254,16 +276,22 @@ def mix(spec, work, timing):
     import sfx as S
     v, _ = sf.read(os.path.join(work, "voice.wav"), dtype="float32")
     n = int(film_end(timing) * SR) + 1
-    m = A.music(bars=16, bpm=spec.get("bpm", 112))
-    reps = int(np.ceil(n / len(m))) + 1
-    m = np.tile(m, reps)[:n].astype(np.float32)
+    med = spec.get("theme") == "medievale"
+    if med:                                      # original lute, drone and frame drum, with a quiet fire
+        import medieval as MV
+        m = MV.music(n / SR + 0.5, bpm=spec.get("bpm", 72))[:n]
+        m = np.pad(m, (0, max(0, n - len(m))))
+    else:
+        m = A.music(bars=16, bpm=spec.get("bpm", 112))
+        reps = int(np.ceil(n / len(m))) + 1
+        m = np.tile(m, reps)[:n].astype(np.float32)
     env = np.abs(np.pad(v, (0, n - len(v))))
     k = int(0.01 * SR)
     env = np.convolve(env, np.ones(k) / k, mode="same")
     rel = int(0.25 * SR)                         # slow release
     env = np.maximum.accumulate(env[::-1].reshape(-1)[::-1]) * 0 + np.convolve(env, np.ones(rel) / rel, mode="same")
     envn = np.clip(env / (np.percentile(env[env > 1e-4], 95) + 1e-9), 0, 1)
-    music = m * spec.get("music_gain", 0.10) * (1 - spec.get("duck", 0.85) * envn ** 0.7)
+    music = m * spec.get("music_gain", 0.16 if med else 0.10) * (1 - spec.get("duck", 0.7 if med else 0.85) * envn ** 0.7)
     out = np.pad(v, (0, n - len(v))) + music
     fx = np.zeros(n, np.float32)
 
@@ -279,16 +307,17 @@ def mix(spec, work, timing):
     custom = {(k, i): (off, name, g) for k, i, off, name, g in spec.get("sfx", [])}
     for i, b in enumerate(beats):
         if i > 0:                                # transition: the whoosh peaks on the cut and is gone by the voice
-            name = "whoosh" if i % 2 else "swipe"
+            name = ("whoosh_low" if med else ("whoosh" if i % 2 else "swipe"))
             w = sfx(name).copy()
-            t_start = cut_time(b, i) - SFX_PEAK[name]
+            pk_ = SFX_PEAK.get(name, float(np.argmax(np.abs(w)) / SR))
+            t_start = cut_time(b, i) - pk_
             keep = int((b["t0"] - 0.03 - t_start) * SR)          # fade the tail out before the first syllable
             fade = int(0.10 * SR)
             if keep < len(w):
                 k0 = max(0, keep - fade)
                 w[k0:keep] *= np.linspace(1.0, 0.0, keep - k0, dtype=np.float32)
                 w[keep:] = 0.0
-            add(w, max(0, t_start), 0.32)
+            add(w, max(0, t_start), 0.16 if med else 0.32)
         for j, p in enumerate(b["pieces"]):
             if (b["key"], j) in custom:
                 off, name, g = custom[(b["key"], j)]
@@ -297,7 +326,8 @@ def mix(spec, work, timing):
                 toks, times = token_time(p, words)
                 bx = boxed(toks, True)
                 k = bx.index(True) if True in bx else len(toks) - 1
-                add(sfx("ding" if any(ch.isdigit() for ch in p["cap"]) else "pop"), max(p["t0"], times[k] - 0.02), 0.34)
+                snd = "timpani" if med else ("ding" if any(ch.isdigit() for ch in p["cap"]) else "pop")
+                add(sfx(snd), max(p["t0"], times[k] - 0.02), 0.30 if med else 0.34)
     out = out + fx
     pre = os.path.join(work, "mix_pre.wav")
     sf.write(pre, out / max(1.0, np.abs(out).max() * 1.05), SR)
@@ -345,10 +375,28 @@ def frame_at(mod, S, timing, A, t, rms, thr, fi, text=True):
     ue = t - cut_time(b, bi)                     # time since the cut (entrance animation)
     u = max(0.0, t - b["t0"])
     prog = min(1.0, u / max(0.5, b["t1"] - b["t0"]))
-    if isinstance(A, dict):                      # story series: each beat has its own place
-        A = A.get(b["key"], A["_default"])
-    fr = set_frame(A, t, bi, prog)
+    if S.get("story"):                           # full-screen illustrations, one per beat, with a slow camera move
+        moves = list(CAM)
+        def pic(i, pr):
+            bb_ = beats[i]
+            mv = S.get("cam", {}).get(bb_["key"], moves[i % len(moves)])
+            return story_frame(A.get(bb_["key"], A["_default"]), mv, pr)
+        p_cut = cut_time(b, bi)
+        span = max(0.5, (beats[bi + 1]["t0"] if bi + 1 < len(beats) else b["t1"] + 1.0) - p_cut)
+        fr = pic(bi, min(1.0, max(0.0, (t - p_cut) / span)))
+        xf = S.get("xfade", 0.32)
+        if bi > 0 and t - p_cut < xf:
+            prev = pic(bi - 1, 1.0)
+            k = (t - p_cut) / xf
+            fr = cv2.addWeighted(prev, 1 - k, fr, k, 0)
+    else:
+        if isinstance(A, dict):                  # story series: each beat has its own place
+            A = A.get(b["key"], A["_default"])
+        fr = set_frame(A, t, bi, prog)
     cv2.multiply(fr, polish_mask(), dst=fr, scale=1 / 255)
+    if S.get("theme") == "medievale":
+        import medieval as MV
+        MV.grade(fr, t, flicker=S.get("flicker", 0.03))
     talking = rms[min(fi, len(rms) - 1)] > thr and (fi % 3 != 2)
     ctx = Ctx(S, b["key"], u, t, talking, fi)
     ctx.p = [p["t0"] - b["t0"] for p in b["pieces"]]
@@ -414,9 +462,10 @@ def render(spec_path, test=None, audio_only=False, base=False):
     work = S["work"]
     timing = json.load(open(os.path.join(work, "timing.json")))
     pal = S.get("tint", ("#2a1d5c", "#0e0a24"))
-    A = set_image(S["set"], hex2rgb(pal[0]), hex2rgb(pal[1]))
+    sharp = bool(S.get("story"))
+    A = set_image(S["set"], hex2rgb(pal[0]), hex2rgb(pal[1]), sharp)
     if S.get("sets"):                            # {beat key: background image} for stories
-        A = {"_default": A, **{k: set_image(p, hex2rgb(pal[0]), hex2rgb(pal[1])) for k, p in S["sets"].items()}}
+        A = {"_default": A, **{k: set_image(p, hex2rgb(pal[0]), hex2rgb(pal[1]), sharp) for k, p in S["sets"].items()}}
     v, _ = sf.read(os.path.join(work, "voice.wav"), dtype="float32")
     hop = SR // FPS
     rms = np.array([np.sqrt(np.mean(v[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(len(v) // hop + 1)])

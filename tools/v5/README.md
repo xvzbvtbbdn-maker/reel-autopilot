@@ -59,3 +59,16 @@ num2words, pyloudnorm, opencv, pillow, reportlab, ffmpeg con rubberband. Gli sfo
   battuta (render5). Bibbia della serie nel documento «01» su Drive (Progetti_Condivisi).
 - Voce: `jobs_a3.py` (4 lavori paralleli), poi `voice5.py` con `voice="a3"`, `voice_target=40`.
 - `voice5.norm_words`: «10.000» si legge diecimila (separatore delle migliaia), non «dieci virgola zero».
+
+## Giallo medievale «Il veleno del re» (23/12/2026 sera, sostituisce la serie del nonno)
+
+- Emmanuele: grafiche medievali fatte da Gemini, molti colpi di scena, gancio fortissimo, impostazione del video che
+  cambia con l'argomento. Bibbia e richieste delle immagini (R15) nei documenti «01» e «02» su Drive; le immagini
+  vanno in Gemini_immagini/veleno_del_re e qui in /home/claude/assets/veleno (stessi nomi).
+- Modalità storia in `render5.py` (`story=True`): un'illustrazione a tutto schermo per battuta (`sets`), movimento di
+  camera per battuta (`cam`: in, out, left, right, up, down, push), dissolvenza tra le immagini (`xfade`).
+- Tema `medievale` (`theme="medievale"`): `medieval.py` fa la musica originale (liuto Karplus-Strong, bordone, tamburo
+  a cornice, fuoco nel camino) e la grana con luce di candela; effetti di earshot (`sfx_medieval/spec.json`: tuono,
+  campana, sussulto, battito, porta, monete, gong, timpano...); `hf5.py` usa Cinzel (titoli e sottotitoli),
+  UnifrakturMaguntia, etichetta della puntata come nastro rosso con bordo d'oro, parole chiave su pergamena.
+- Font: `fonts/` (SIL Open Font License, dal repository google/fonts).

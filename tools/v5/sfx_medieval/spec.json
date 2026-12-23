@@ -1,0 +1,111 @@
+{
+"set": "film",
+"format": "wav",
+"sounds": [
+{
+"name": "thunder",
+"sound": "thunder/crack"
+},
+{
+"name": "thunder_roll",
+"sound": "thunder/roll"
+},
+{
+"name": "bell",
+"sound": "note/church_bell",
+"pitch": "D4"
+},
+{
+"name": "gasp",
+"sound": "gasp/breath"
+},
+{
+"name": "heart",
+"sound": "heart/beat"
+},
+{
+"name": "creak",
+"sound": "door/creak"
+},
+{
+"name": "coins",
+"sound": "coins/floor"
+},
+{
+"name": "page",
+"sound": "page/turn"
+},
+{
+"name": "wolf",
+"sound": "wolf/howl"
+},
+{
+"name": "owl",
+"sound": "owl/hoot"
+},
+{
+"name": "crow",
+"sound": "crow/caw"
+},
+{
+"name": "gong",
+"sound": "gong/hit"
+},
+{
+"name": "timpani",
+"sound": "timpani/hit"
+},
+{
+"name": "boom",
+"sound": "bass_drum/orchestral"
+},
+{
+"name": "swell",
+"sound": "swell/cymbal"
+},
+{
+"name": "swell_dark",
+"sound": "swell/gong"
+},
+{
+"name": "whoosh_low",
+"sound": "whoosh/low"
+},
+{
+"name": "fire",
+"sound": "fire/small"
+},
+{
+"name": "wind",
+"sound": "wind/window"
+},
+{
+"name": "lock",
+"sound": "lock/key"
+},
+{
+"name": "chain",
+"sound": "chain/rattle"
+},
+{
+"name": "step",
+"sound": "step/floorboard"
+},
+{
+"name": "paper_rip",
+"sound": "paper/rip"
+},
+{
+"name": "frame_drum",
+"sound": "frame_drum/deep"
+},
+{
+"name": "sword",
+"sound": "sword/draw"
+},
+{
+"name": "rain",
+"sound": "rain/roof"
+}
+]
+}
