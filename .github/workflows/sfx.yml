@@ -1,0 +1,37 @@
+name: sfx
+# Openverse sound effects (CC0 / public domain only) -> branch "sfx". Read-only on everything else.
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: 'JSON list of {"name","q","max_s","n"}'
+        required: true
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: branch sfx
+        run: |
+          git fetch origin sfx:sfx 2>/dev/null && git checkout sfx -- sfx 2>/dev/null || true
+      - name: Openverse
+        env:
+          QUERIES: ${{ inputs.queries }}
+        run: python3 autopilot/openverse_sfx.py
+      - name: push
+        run: |
+          git config user.name "reel-autopilot"
+          git config user.email "reel-autopilot@users.noreply.github.com"
+          cp -r sfx /tmp/sfx_out
+          git fetch origin sfx 2>/dev/null && git checkout -B sfx origin/sfx 2>/dev/null || git checkout --orphan sfx
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/sfx_out sfx
+          git add sfx
+          git commit -qm "sfx: Openverse CC0/PD" || echo "niente di nuovo"
+          git push -q origin sfx
