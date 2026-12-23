@@ -1,0 +1,82 @@
+name: Ritocco timbro voce A
+
+# 23/12/2026: Seed-VC (GPL-3.0) repaints the cloned takes with the timbre of voice A's sample (voci/vito_a_ref.wav,
+# a synthetic voice: nobody's real voice). See autopilot/seedvc_run.py. No secrets; output to the branch «branch».
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Comma-separated branches with takes in out_vivace/, e.g. vivace-va2,vivace-va3"
+        required: true
+      names:
+        description: "Comma-separated take names without .wav (empty = all)"
+        required: false
+        default: ""
+      branch:
+        description: "Branch for the output, e.g. vc-a1"
+        required: true
+      steps:
+        description: "Diffusion steps"
+        required: false
+        default: "30"
+      cfg:
+        description: "inference-cfg-rate"
+        required: false
+        default: "0.7"
+
+permissions:
+  contents: write
+
+jobs:
+  vc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Cache dei modelli e dei pacchetti
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/seedvc_ckpt
+            ~/.cache/pip
+          key: seedvc-v1-cpu-1
+      - name: Installa Seed-VC (solo CPU)
+        run: |
+          git clone -q --depth 1 https://github.com/Plachtaa/seed-vc /tmp/seedvc
+          mkdir -p /tmp/seedvc_ckpt && ln -s /tmp/seedvc_ckpt /tmp/seedvc/checkpoints
+          python -m pip install -q --upgrade pip
+          pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "numpy==1.26.4" "scipy==1.13.1" "librosa==0.10.2" "huggingface-hub>=0.28.1" "munch==4.0.0" \
+            "einops==0.8.0" "descript-audio-codec==1.0.0" "transformers==4.46.3" "soundfile==0.12.1" \
+            "hydra-core==1.3.2" pyyaml matplotlib tqdm accelerate
+      - name: Prendi le take
+        env:
+          SRC: ${{ inputs.sources }}
+        run: |
+          for b in $(echo "$SRC" | tr ',' ' '); do
+            git fetch -q --depth 1 origin "$b:refs/remotes/origin/$b"
+            mkdir -p "in/$b" && git archive "origin/$b" out_vivace | tar -x -C "in/$b"
+          done
+          ls in/*/out_vivace
+      - name: Ritocca il timbro
+        env:
+          NAMES: ${{ inputs.names }}
+          STEPS: ${{ inputs.steps }}
+          CFG: ${{ inputs.cfg }}
+        run: python autopilot/seedvc_run.py
+      - name: Pubblica
+        env:
+          BR: ${{ inputs.branch }}
+        run: |
+          git config user.name "vito-bot"
+          git config user.email "vito-bot@users.noreply.github.com"
+          git checkout --orphan out-tmp
+          git rm -rq --cached . || true
+          git add out_vc
+          git commit -qm "ritocco timbro voce A $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5 6; do git push -f origin "out-tmp:$BR" && break; sleep 10; done
