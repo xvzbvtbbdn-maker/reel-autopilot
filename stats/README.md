@@ -1,6 +1,6 @@
 # Numeri dei reel
 
-Aggiornato: 2026-12-23 08:09 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2026-12-23 12:23 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
