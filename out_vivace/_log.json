@@ -1,0 +1,62 @@
+[
+ {
+  "name": "d39_carne_magra__t5",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 5.84,
+  "secs": 59
+ },
+ {
+  "name": "d39_carne_magra__t5_take1",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 5.84,
+  "secs": 58
+ },
+ {
+  "name": "d39_carne_magra__t5_take2",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 5.68,
+  "secs": 56
+ },
+ {
+  "name": "d39_carne_magra__t5_take3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 5.84,
+  "secs": 57
+ }
+]
