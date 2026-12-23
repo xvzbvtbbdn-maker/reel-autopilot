@@ -1,0 +1,34 @@
+{
+  "id": "d38_regalo_omaggio",
+  "video": "d38_regalo_omaggio.mp4",
+  "cover": "d38_regalo_omaggio.jpg",
+  "duration_s": 30.07,
+  "publish_at": "2026-12-25T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Regalo con omaggio: vale 242 $ o 177 $?",
+    "description": "Un regalo, o lo stesso regalo con un omaggio: quale vale di più? 🎁\n\nIn un esperimento, chi vedeva solo un lettore musicale era disposto a pagare in media 242 dollari; con una canzone gratis in più, 177. Chi riceve non somma i regali: fa la media, e il pensierino piccolo abbassa il valore di tutto. Eppure 11 su 12 di quelli che preparavano il pacchetto l'omaggio l'avevano messo.\n\nTu l'avresti aggiunto? 👇\n\nFonte: Weaver, Garcia e Schwarz, Journal of Consumer Research (2012).\nVoce narrante generata con l'IA.\n\n#natale #regali #psicologia #soldi #curiosità",
+    "tags": [
+      "natale",
+      "regali",
+      "psicologia",
+      "soldi",
+      "curiosità"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S6",
+    "structure": "scegli",
+    "voce": "vivace",
+    "look": "v5"
+  }
+}
