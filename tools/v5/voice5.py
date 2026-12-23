@@ -387,6 +387,26 @@ def a_likeness(y, ref_path, sr=SR):
     return float(np.dot(refs[ref_path], emb(librosa.resample(y, orig_sr=sr, target_sr=16000))))
 
 
+def eq_match(y, ref_path, sr=SR, max_db=6.0):
+    """tonal balance of the voice matched to a reference recording (long-term spectrum, 1/3-octave smoothed, at
+    most ±max_db, linear phase so the word timings do not move)"""
+    import librosa
+    from scipy import signal
+    a = librosa.load(ref_path, sr=sr)[0]
+    f, pa = signal.welch(a, fs=sr, nperseg=4096, noverlap=3072)
+    _, pb = signal.welch(y, fs=sr, nperseg=4096, noverlap=3072)
+    r = 10 * np.log10((pa + 1e-12) / (pb + 1e-12))
+    r -= np.median(r[(f > 300) & (f < 3000)])
+    sm = np.array([np.mean(r[(f >= fc / 2 ** (1 / 6)) & (f <= fc * 2 ** (1 / 6))]) if fc > 20 else 0.0 for fc in f])
+    sm = np.clip(np.nan_to_num(sm), -max_db, max_db)
+    sm[f < 90] = 0.0
+    hi = f > 11000
+    sm[hi] *= np.clip((14000 - f[hi]) / 3000, 0, 1)
+    fir = signal.firwin2(2049, f / (sr / 2), 10 ** (sm / 20))
+    z = signal.fftconvolve(y, fir)[1024:1024 + len(y)].astype(np.float32)
+    return z * (np.max(np.abs(y)) / (np.max(np.abs(z)) + 1e-9))
+
+
 def build(spec_path, takes_dir, target=None):
     sp = importlib.util.spec_from_file_location("spec", spec_path)
     m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
@@ -434,7 +454,10 @@ def build(spec_path, takes_dir, target=None):
         if S.get("sim_floor"):  # a take that sounds less like voice A than the others is left out
             close = [o for o in opts if o["sim"] >= S["sim_floor"]]
             opts = close or [max(opts, key=lambda o: o["sim"])]
-        opts.sort(key=lambda o: (o["q"], int(o["lv"] // 2), -o["dur"]), reverse=True)
+        if S.get("rank_sim"):   # voice A: the take that sounds most like the sample first, then the liveliest
+            opts.sort(key=lambda o: (o["q"], round(o["sim"], 2), int(o["lv"] // 2), -o["dur"]), reverse=True)
+        else:
+            opts.sort(key=lambda o: (o["q"], int(o["lv"] // 2), -o["dur"]), reverse=True)
         choice[key] = opts
     base = S.get("tempo_base", 1.0)
 
@@ -526,6 +549,9 @@ def build(spec_path, takes_dir, target=None):
         track.append(np.zeros(int(gap * SR), np.float32))
         t += dur + gap
     v = np.concatenate(track)
+    if S.get("eq_match"):
+        v = eq_match(v, S["eq_match"])
+        report.append(f"timbro tonale allineato a {os.path.basename(S['eq_match'])}")
     dst = os.path.join(work, "voice.wav")
     sf.write(dst, v, SR)
     json.dump(dict(duration=round(len(v) / SR, 3), tempo=tempo, beats=beats),
