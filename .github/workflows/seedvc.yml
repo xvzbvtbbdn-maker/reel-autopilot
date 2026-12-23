@@ -30,7 +30,7 @@ permissions:
 jobs:
   vc:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v5
         with:
@@ -64,12 +64,15 @@ jobs:
           done
           ls in/*/out_vivace
       - name: Ritocca il timbro
+        timeout-minutes: 220
+        continue-on-error: true
         env:
           NAMES: ${{ inputs.names }}
           STEPS: ${{ inputs.steps }}
           CFG: ${{ inputs.cfg }}
         run: python autopilot/seedvc_run.py
       - name: Pubblica
+        if: always()
         env:
           BR: ${{ inputs.branch }}
         run: |
