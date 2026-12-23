@@ -11,6 +11,10 @@ on:
       branch:
         description: "Branch for the output, e.g. vivace-a"
         required: true
+      voice:
+        description: "Voice: a (from 27/12/2026) or vivace (until 26/12)"
+        required: false
+        default: "a"
 
 permissions:
   contents: write
@@ -41,6 +45,7 @@ jobs:
       - name: Genera le battute
         env:
           JOBS: ${{ inputs.jobs }}
+          VOICE: ${{ inputs.voice }}
         run: python autopilot/voce_vivace.py
       - name: Pubblica le take
         env:

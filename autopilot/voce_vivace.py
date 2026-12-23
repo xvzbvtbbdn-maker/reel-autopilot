@@ -17,9 +17,19 @@ import soundfile as sf
 import torch
 from qwen_tts import Qwen3TTSModel
 
-REF = "voci/vivace_ref.wav"
-REF_TEXT = ("La palestra guadagna di più quando tu non ci vai? Puoi pagarla così: più di settanta dollari al mese, "
-            "oppure dieci per ogni ingresso.")
+VOICES = {
+    # 19/12: «Ragazzo molto vivace il 2 mi piace» (VoiceDesign sample Q1, seed 11)
+    "vivace": ("voci/vivace_ref.wav",
+               "La palestra guadagna di più quando tu non ci vai? Puoi pagarla così: più di settanta dollari al mese, "
+               "oppure dieci per ogni ingresso."),
+    # 23/12 18:43: «La voce a». A new synthetic voice (VoiceDesign, prompt «Italian male narrator in his twenties
+    # with a low, warm, round baritone voice…», seed 31), picked among 16 for its general traits (pitch, range,
+    # warmth, pauses, pace) close to the ElevenLabs test; nobody's voice is cloned. Long pauses capped at 0.36 s.
+    "a": ("voci/vito_a_ref.wav",
+          "Un regalo, o lo stesso regalo con un omaggio: quale vale di più? Sembra ovvio: più cose, più valore."),
+}
+VOICE = os.environ.get("VOICE") or "a"
+REF, REF_TEXT = VOICES[VOICE]
 PROFILES = {
     "default": {},
     "precisa": dict(temperature=0.75, top_p=0.9, top_k=40, repetition_penalty=1.05,
@@ -53,7 +63,7 @@ t0 = time.time()
 model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32,
                                       attn_implementation="sdpa")
 prompt = model.create_voice_clone_prompt(ref_audio=REF, ref_text=REF_TEXT, x_vector_only_mode=False)
-print(f"modello e voce pronti in {time.time() - t0:.0f} s", flush=True)
+print(f"modello e voce «{VOICE}» pronti in {time.time() - t0:.0f} s", flush=True)
 log = []
 for j in jobs:
     g = j.get("gen", DEFAULT_PROFILE)
@@ -64,7 +74,7 @@ for j in jobs:
         wav, sr, used = generate(model, j["text"], prompt, kw)
         name = j["name"] + ("" if k == 0 else f"_take{k}")
         sf.write(f"out_vivace/{name}.wav", wav, sr)
-        log.append({"name": name, "gen": g if isinstance(g, str) else "custom", "kwargs": used,
+        log.append({"name": name, "voice": VOICE, "gen": g if isinstance(g, str) else "custom", "kwargs": used,
                     "dur": round(len(wav) / sr, 2), "secs": round(time.time() - t1)})
         print(f"{name}: {len(wav) / sr:.1f} s in {time.time() - t1:.0f} s ({g if isinstance(g, str) else 'custom'})",
               flush=True)
