@@ -227,7 +227,7 @@ def mix(spec, work, timing):
     beats = timing["beats"]
     for i, b in enumerate(beats):
         if i > 0:
-            add(S.whoosh(0.35), max(0, b["t0"] - 0.18), 0.16)
+            add(S.whoosh(0.35), max(0, b["t0"] - 0.40), 0.12)   # ends before the first syllable
         for p in b["pieces"]:
             if p["punch"] and not any(ch.isdigit() for ch in p["cap"]):
                 add(S.pop(0.1), p["t0"], 0.22)

@@ -7,7 +7,7 @@ D40 = dict(
     t3="Riciclato? | Si offende | ^meno di quanto credi.",
     t4="Buttato? | ^Quello sì che offende.",
     t5="Il motivo? | Per chi regala, | ^una volta dato, il regalo è tuo.",
-    t6="È chi lo riceve | a credere che il regalo | ^resti un po' di chi l'ha fatto.",
+    t6="Chi lo riceve, invece, | crede che il regalo | ^resti un po' di chi l'ha fatto.",
     cta="Quindi, oggi, davanti ai regali sbagliati, | ^ricorda:",
 )
 D41 = dict(

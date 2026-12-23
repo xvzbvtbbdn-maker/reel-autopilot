@@ -133,13 +133,13 @@ def reel_section(R, tmp):
              P(f"<b>Hashtag:</b> {R['hashtags']} (5, tutti pertinenti)", "c"),
              P(f"<b>Copertina:</b> il fotogramma a {fmt(R['cover_s'])} s (a sinistra). {R['cover_why']}", "c"),
              Spacer(1, 3)] + [Paragraph(t, ST["c"], bulletText="•") for t in R["publish"]]
-    out += [P("7. Caption, titolo e hashtag", "h3"),
-            table([[Image(cover, width=40 * mm, height=40 * mm * 16 / 9), right]], [46 * mm, 128 * mm], head=False,
-                  zebra=False)]
+    out += [KeepTogether([P("7. Caption, titolo e hashtag", "h3"),
+                          table([[Image(cover, width=40 * mm, height=40 * mm * 16 / 9), right]], [46 * mm, 128 * mm],
+                                head=False, zebra=False)])]
     rows = [[hdr("Criterio"), hdr("Voto"), hdr("Perché")]]
     for k, v, why in R["ratings"]:
         rows.append([P(k, "c"), P(f"{fmt(v, 1 if v % 1 else 0)}/10", "cb"), P(why, "c")])
-    out += [P("8. Valutazione critica", "h3"), table(rows, [42 * mm, 18 * mm, 114 * mm]),
+    out += [KeepTogether([P("8. Valutazione critica", "h3"), table(rows, [42 * mm, 18 * mm, 114 * mm])]),
             P("Cosa era debole e cosa ho cambiato prima della consegna", "h3")] + bullets(R["changed"])
     out += [P("Cosa resta debole (onestamente)", "h3")] + bullets(R["weak"])
     return out

@@ -273,3 +273,84 @@ def face_icon(happy=True, size=110, color=YELLOW):
     else:
         d.arc([s * 0.30, s * 0.62, s * 0.70, s * 0.90], 200, 340, fill=INK, width=10)
     return _done(im)
+
+
+@functools.lru_cache(maxsize=8)
+def bin_(size=200, color=(120, 130, 150)):
+    """trash bin."""
+    im, d = _canvas(size, int(size * 1.15))
+    s = size * 2
+    h = s * 1.15
+    d.polygon([(s * 0.16, h * 0.22), (s * 0.84, h * 0.22), (s * 0.76, h * 0.96), (s * 0.24, h * 0.96)], fill=color)
+    d.line([(s * 0.16, h * 0.22), (s * 0.84, h * 0.22), (s * 0.76, h * 0.96), (s * 0.24, h * 0.96), (s * 0.16, h * 0.22)],
+           fill=INK, width=10, joint="curve")
+    for x in (0.36, 0.5, 0.64):
+        d.line([(s * x, h * 0.32), (s * (x + (0.5 - x) * 0.12), h * 0.86)], fill=INK, width=8)
+    d.rounded_rectangle([s * 0.08, h * 0.12, s * 0.92, h * 0.22], radius=12, fill=color, outline=INK, width=9)
+    d.rounded_rectangle([s * 0.40, h * 0.04, s * 0.60, h * 0.12], radius=10, fill=color, outline=INK, width=8)
+    return _done(im)
+
+
+@functools.lru_cache(maxsize=8)
+def clock(size=170, t="20 MIN"):
+    im, d = _canvas(size, int(size * 1.35))
+    s = size * 2
+    d.ellipse([10, 10, s - 10, s - 10], fill=WHITE, outline=INK, width=12)
+    for k in range(12):
+        a = k * math.pi / 6
+        r0, r1 = s * 0.36, s * 0.42
+        d.line([(s / 2 + r0 * math.sin(a), s / 2 - r0 * math.cos(a)), (s / 2 + r1 * math.sin(a), s / 2 - r1 * math.cos(a))],
+               fill=INK, width=8)
+    d.line([(s / 2, s / 2), (s / 2, s * 0.2)], fill=INK, width=12)
+    d.line([(s / 2, s / 2), (s * 0.5 + s * 0.26 * math.sin(math.pi * 2 / 3), s * 0.5 - s * 0.26 * math.cos(math.pi * 2 / 3))],
+           fill=RED, width=12)
+    d.ellipse([s / 2 - 14, s / 2 - 14, s / 2 + 14, s / 2 + 14], fill=INK)
+    f = _fit_font(d, t, s - 20, int(s * 0.24))
+    d.text((s / 2, s * 1.18), t, font=f, fill=WHITE, anchor="mm", stroke_width=8, stroke_fill=INK)
+    return _done(im)
+
+
+@functools.lru_cache(maxsize=8)
+def calc(w=180, h=250, color=(70, 80, 110)):
+    """generic calculator."""
+    im, d = _canvas(w, h)
+    W2, H2 = w * 2, h * 2
+    d.rounded_rectangle([6, 6, W2 - 6, H2 - 6], radius=40, fill=color, outline=INK, width=10)
+    d.rounded_rectangle([36, 36, W2 - 36, H2 * 0.30], radius=16, fill=(190, 230, 200), outline=INK, width=8)
+    d.text((W2 - 60, H2 * 0.17), "0", font=font(int(H2 * 0.12)), fill=INK, anchor="rm")
+    bw = (W2 - 72 - 3 * 18) / 4
+    bh = (H2 * 0.62 - 3 * 18) / 4
+    for r in range(4):
+        for c in range(4):
+            x0 = 36 + c * (bw + 18)
+            y0 = H2 * 0.34 + r * (bh + 18)
+            col = ORANGE if c == 3 else (235, 238, 248)
+            d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], radius=12, fill=col, outline=INK, width=6)
+    return _done(im)
+
+
+@functools.lru_cache(maxsize=32)
+def hbar(part, total, w=420, h=70, color=GREEN):
+    """horizontal bar: part of total highlighted."""
+    im, d = _canvas(w, h)
+    W2, H2 = w * 2, h * 2
+    d.rounded_rectangle([6, 6, W2 - 6, H2 - 6], radius=H2 // 2, fill=(225, 228, 240), outline=INK, width=9)
+    pw = max(34, (W2 - 12) * part / total)
+    d.rounded_rectangle([6, 6, 6 + pw, H2 - 6], radius=H2 // 2, fill=color, outline=INK, width=9)
+    return _done(im)
+
+
+@functools.lru_cache(maxsize=4)
+def rope(x0, y0, x1, y1, w=1080, h=1100, sag=60):
+    """dashed string between two points (scene coordinates), with a little sag."""
+    im = Image.new("RGBA", (w * 2, h * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    pts = []
+    for i in range(41):
+        t = i / 40
+        x = x0 + (x1 - x0) * t
+        y = y0 + (y1 - y0) * t + sag * 4 * t * (1 - t)
+        pts.append((x * 2, y * 2))
+    for i in range(0, 40, 2):
+        d.line([pts[i], pts[i + 1]], fill=(255, 245, 210), width=10)
+    return im.resize((w, h), Image.LANCZOS)
