@@ -1,0 +1,306 @@
+"""Voice for a reel (rebuilt 23/12/2026): takes of the «vivace» voice from GitHub -> recogniser score + liveliness ->
+best take per line -> trimmed, levelled voice track at 48 kHz with the time of every caption piece and word.
+
+python3 voice5.py <spec.py> <takes_dir>   writes <work>/voice.wav, <work>/timing.json, <work>/takes_report.txt
+"""
+import difflib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+
+import numpy as np
+import soundfile as sf
+from num2words import num2words
+
+SR = 48000
+GAP = 0.12  # silence between lines (s)
+M = "/home/claude/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/"
+_REC = None
+
+
+def rec():
+    global _REC
+    if _REC is None:
+        import sherpa_onnx
+        _REC = sherpa_onnx.OfflineRecognizer.from_transducer(
+            encoder=M + "encoder.int8.onnx", decoder=M + "decoder.int8.onnx", joiner=M + "joiner.int8.onnx",
+            tokens=M + "tokens.txt", num_threads=2, model_type="nemo_transducer", decoding_method="greedy_search")
+    return _REC
+
+
+def load(path, sr=SR):
+    x, s = sf.read(path, dtype="float32", always_2d=False)
+    if x.ndim > 1:
+        x = x.mean(1)
+    if s != sr:
+        import librosa
+        x = librosa.resample(x, orig_sr=s, target_sr=sr)
+    return x.astype(np.float32)
+
+
+def asr_words(x, sr=SR):
+    """[(word, t0, t1)] from the recogniser (16 kHz inside)."""
+    import librosa
+    y = librosa.resample(x, orig_sr=sr, target_sr=16000) if sr != 16000 else x
+    r = rec()
+    st = r.create_stream()
+    st.accept_waveform(16000, np.concatenate([np.zeros(3200, np.float32), y, np.zeros(4800, np.float32)]))
+    r.decode_stream(st)
+    res = st.result
+    words, cur, t0 = [], "", None
+    for tok, ts in zip(res.tokens, res.timestamps):
+        ts -= 0.2
+        if tok.startswith("▁") or tok.startswith(" ") or cur == "":
+            if cur:
+                words.append([cur, t0, ts])
+            cur, t0 = tok.lstrip("▁ "), ts
+        else:
+            cur += tok
+    if cur:
+        words.append([cur, t0, t0 + 0.3])
+    for i in range(len(words) - 1):
+        words[i][2] = min(words[i][2], words[i + 1][1]) if words[i][2] > words[i][1] else words[i + 1][1]
+    return [(w, max(0.0, a), max(0.0, b)) for w, a, b in words if w.strip()]
+
+
+def norm_words(text):
+    """lowercase words without punctuation; digits and % spelled out in Italian; elisions split."""
+    t = text.lower().replace("’", "'").replace("%", " per cento ")
+    t = re.sub(r"(\d+)[.,](\d+)", r"\1 virgola \2", t)
+    t = re.sub(r"\d+", lambda m: " " + num2words(int(m.group()), lang="it") + " ", t)
+    t = re.sub(r"([a-zàèéìòù]+)'", r"\1 ", t)
+    t = re.sub(r"[^a-zàèéìòù ]+", " ", t)
+    return t.split()
+
+
+def wer(ref, hyp):
+    sm = difflib.SequenceMatcher(a=ref, b=hyp, autojunk=False)
+    match = sum(b.size for b in sm.get_matching_blocks())
+    return 1.0 - match / max(1, len(ref)), sm
+
+
+def liveliness(x, sr=SR):
+    import librosa
+    y = librosa.resample(x, orig_sr=sr, target_sr=16000)
+    f0, vf, _ = librosa.pyin(y, fmin=80, fmax=500, sr=16000, frame_length=1024)
+    f = f0[vf & ~np.isnan(f0)]
+    if len(f) < 10:
+        return 0.0
+    st = 12 * np.log2(f / np.median(f))
+    return float(np.percentile(st, 90) - np.percentile(st, 10))
+
+
+def trim(x, sr=SR, lead=0.04, tail=0.16, fade=0.05):
+    hop = int(0.02 * sr)
+    n = len(x) // hop
+    r = np.array([np.sqrt(np.mean(x[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(n)])
+    p95 = float(np.percentile(r, 95))
+    loud = np.nonzero(r > 0.15 * p95)[0]
+    if not len(loud):
+        return x, 0.0
+    s, e = int(loud[0]), int(loud[-1]) + 1
+    while s > 0 and r[s - 1] > 0.05 * p95:     # soft onset
+        s -= 1
+    lim = min(n, e + 15)                         # follow the decay of the last syllable (max 0.3 s)
+    while e < lim and r[e] > 0.05 * p95:
+        e += 1
+    a = max(0, s * hop - int(lead * sr))
+    y = x[a:min(len(x), e * hop + int(tail * sr))].copy()
+    k = int(fade * sr)
+    y[-k:] *= np.linspace(1, 0, k)
+    y[:int(0.005 * sr)] *= np.linspace(0, 1, int(0.005 * sr))
+    return y, a / sr
+
+
+def compress_pauses(y, sr=SR, max_pause=0.30, keep=0.14):
+    """shorten silences inside a take to max_pause (no speed change): long gaps after «?» made reels drag."""
+    hop = int(0.01 * sr)
+    n = len(y) // hop
+    r = np.array([np.sqrt(np.mean(y[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(n)])
+    thr = 0.06 * np.percentile(r, 95)
+    sil = r < thr
+    out, i, last = [], 0, 0
+    xf = int(0.01 * sr)
+    while i < n:
+        if sil[i]:
+            j = i
+            while j < n and sil[j]:
+                j += 1
+            if (j - i) * 0.01 > max_pause and i > 0 and j < n:
+                a = i * hop + int(keep * sr)                 # keep the first part of the pause
+                b = j * hop - int((max_pause - keep) * sr)   # and the last part
+                seg = y[last:a].copy()
+                if out:
+                    seg[:xf] *= np.linspace(0, 1, xf)
+                seg[-xf:] *= np.linspace(1, 0, xf)
+                out.append(seg)
+                last = b
+            i = j
+        else:
+            i += 1
+    seg = y[last:].copy()
+    if out:
+        seg[:xf] *= np.linspace(0, 1, xf)
+    out.append(seg)
+    return np.concatenate(out).astype(np.float32)
+
+
+def squash(words):
+    """letters only, without the silent h: «con grassa» = «congrassa», «ha» = «a»."""
+    return "".join(w[1:] if w.startswith("h") else w for w in words)
+
+
+def level(x, target_db=-20.0):
+    act = x[np.abs(x) > 0.02 * np.abs(x).max()]
+    rms = np.sqrt(np.mean(act ** 2) + 1e-12)
+    return x * (10 ** (target_db / 20) / rms)
+
+
+def pieces_of(line):
+    out = []
+    for p in line.split("|"):
+        p = p.strip()
+        if p:
+            out.append((p.lstrip("^").strip(), p.startswith("^")))
+    return out
+
+
+def choose(choice, keys, target):
+    """liveliest correct take per line, then swap to shorter takes (least liveliness lost per second saved) until
+    the voice fits the target length (Emmanuele, 22/12: reels of 25-30 s on average)."""
+    pick = {k: 0 for k in keys}
+    gaps = 0.04 + GAP * (len(keys) - 1) + 0.12
+
+    def total():
+        return gaps + sum(choice[k][pick[k]]["dur"] for k in keys)
+    while total() > target:
+        best = None
+        for k in keys:
+            cur = choice[k][pick[k]]
+            for j, o in enumerate(choice[k]):
+                saved = cur["dur"] - o["dur"]
+                if saved > 0.05:
+                    cost = max(0.0, cur["lv"] - o["lv"]) / saved
+                    if best is None or cost < best[0]:
+                        best = (cost, k, j)
+        if best is None:
+            break
+        pick[best[1]] = best[2]
+    return pick, total()
+
+
+def build(spec_path, takes_dir, target=None):
+    sp = importlib.util.spec_from_file_location("spec", spec_path)
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    S = m.SPEC
+    work = S["work"]; os.makedirs(work, exist_ok=True)
+    caps = S.get("caps", {})
+    target = target or S.get("voice_target", 31.0)
+    report, choice = [], {}
+    keys = list(S["lines"])
+    for key in keys:
+        line = S["lines"][key]
+        spoken = re.sub(r"\s+", " ", line.replace("|", " ").replace("^", "")).strip()
+        ref = norm_words(spoken)
+        cands = sorted(f for f in os.listdir(takes_dir) if f.startswith(f"{S['stem']}__{key}") and f.endswith(".wav"))
+        opts = []
+        for f in cands:
+            x = load(os.path.join(takes_dir, f))
+            y, off = trim(x)
+            y = compress_pauses(y)
+            ws = asr_words(y)
+            hyp = norm_words(" ".join(w for w, _, _ in ws))
+            e, _ = wer(ref, hyp)
+            ok = 1.0 if squash(ref) == squash(hyp) else round(1 - e, 2)
+            lv = liveliness(y)
+            report.append(f"{key:5s} {f:40s} {len(y)/SR:5.2f}s  corretto {ok:4.0%}  vivacità {lv:4.1f} st | "
+                          f"{' '.join(w for w,_,_ in ws)}")
+            heard = " ".join(w for w, _, _ in ws)
+            q = -max(0, line.count("?") - heard.count("?"))   # a «?» the recogniser did not hear = flat question
+            opts.append(dict(f=f, y=y, ws=ws, ok=ok, lv=lv, dur=len(y) / SR, q=q))
+        top = max(o["ok"] for o in opts)
+        opts = [o for o in opts if o["ok"] == top]
+        opts.sort(key=lambda o: (o["q"], int(o["lv"] // 2), -o["dur"]), reverse=True)
+        choice[key] = opts
+    pick, tot = choose(choice, keys, target)
+    report.append(f"scelta per stare entro {target:.1f} s: {tot:.2f} s")
+    track, beats, t = [np.zeros(int(0.04 * SR), np.float32)], [], 0.04
+    for key in keys:
+        line = S["lines"][key]
+        o = choice[key][pick[key]]
+        f, y, ws = o["f"], level(o["y"]), o["ws"]
+        report.append(f"  -> {key}: {f} ({o['dur']:.2f} s, vivacità {o['lv']:.1f}, corretto {o['ok']:.0%})")
+        pcs = pieces_of(line)
+        cap_pcs = pieces_of(caps[key]) if key in caps else pcs
+        exp, owner = [], []
+        for i, (p, _) in enumerate(pcs):
+            for w in norm_words(p):
+                exp.append(w); owner.append(i)
+        hyp, ht = [], []
+        for w, a, b in ws:
+            for nw in norm_words(w):
+                hyp.append(nw); ht.append((a, b))
+        _, sm = wer(exp, hyp)
+        times = [None] * len(exp)
+        for blk in sm.get_matching_blocks():
+            for j in range(blk.size):
+                times[blk.a + j] = ht[blk.b + j]
+        dur = len(y) / SR
+        known = [i for i, v in enumerate(times) if v]
+        for i in range(len(times)):              # fill unmatched words by interpolation
+            if times[i] is None:
+                lo = max([k for k in known if k < i], default=None)
+                hi = min([k for k in known if k > i], default=None)
+                a = times[lo][1] if lo is not None else 0.05
+                b = times[hi][0] if hi is not None else dur - 0.1
+                n_gap = (hi if hi is not None else len(times)) - (lo if lo is not None else -1) - 1
+                pos = i - (lo if lo is not None else -1)
+                step = (b - a) / max(1, n_gap)
+                times[i] = (a + step * (pos - 1), a + step * pos)
+        pieces = []
+        for i, (p, punch) in enumerate(pcs):
+            idx = [k for k, o2 in enumerate(owner) if o2 == i]
+            p0 = times[idx[0]][0] if idx else 0.0
+            p1 = times[idx[-1]][1] if idx else dur
+            cap = cap_pcs[i][0] if i < len(cap_pcs) else p
+            pieces.append(dict(text=p, cap=cap, punch=punch, t0=round(t + p0, 3), t1=round(t + p1, 3)))
+        words = [dict(w=exp[k], t0=round(t + times[k][0], 3), t1=round(t + times[k][1], 3)) for k in range(len(exp))]
+        beats.append(dict(key=key, t0=round(t, 3), t1=round(t + dur, 3), take=f, pieces=pieces, words=words,
+                          correct=o["ok"], lv=round(o["lv"], 1)))
+        track.append(y.astype(np.float32))
+        gap = GAP if key != keys[-1] else 0.12
+        track.append(np.zeros(int(gap * SR), np.float32))
+        t += dur + gap
+    v = np.concatenate(track)
+    dst = os.path.join(work, "voice.wav")
+    sf.write(dst, v, SR)
+    dur = len(v) / SR
+    tempo = 1.0
+    if dur > S.get("tempo_above", 29.9):        # a touch faster (max 4%, pitch and formants kept) to stay in 25-30 s
+        tempo = round(min(1.04, dur / S.get("tempo_to", 29.6)), 3)
+        raw = os.path.join(work, "voice_raw.wav")
+        os.replace(dst, raw)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
+                        f"rubberband=tempo={tempo}:transients=smooth:formant=preserved:pitchq=quality:window=standard",
+                        "-ar", str(SR), "-ac", "1", dst], check=True)
+        v, _ = sf.read(dst, dtype="float32")
+        for b in beats:
+            b["t0"] = round(b["t0"] / tempo, 3); b["t1"] = round(b["t1"] / tempo, 3)
+            for p in b["pieces"]:
+                p["t0"] = round(p["t0"] / tempo, 3); p["t1"] = round(p["t1"] / tempo, 3)
+            for w in b["words"]:
+                w["t0"] = round(w["t0"] / tempo, 3); w["t1"] = round(w["t1"] / tempo, 3)
+        report.append(f"tempo x{tempo} (da {dur:.2f} s a {len(v) / SR:.2f} s)")
+    json.dump(dict(duration=round(len(v) / SR, 3), tempo=tempo, beats=beats),
+              open(os.path.join(work, "timing.json"), "w"), ensure_ascii=False, indent=1)
+    open(os.path.join(work, "takes_report.txt"), "w").write("\n".join(report))
+    print("\n".join(report))
+    print(f"voce: {len(v)/SR:.2f} s, battute {len(beats)}; corrette al 100%: "
+          f"{sum(b['correct'] == 1.0 for b in beats)}/{len(beats)}")
+
+
+if __name__ == "__main__":
+    build(sys.argv[1], sys.argv[2])
