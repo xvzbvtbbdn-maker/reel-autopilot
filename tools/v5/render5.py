@@ -85,6 +85,156 @@ def story_frame(A, move, prog):
     return cv2.warpAffine(A, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
+
+# ---------------------------------------------------------------- story shots (24/12/2026)
+# A shot is one picture with a camera going from one framing to another. A framing is (fx, fy, Z): the point of the
+# picture (0-1) put in the middle of the frame, and the zoom (1 = the whole 9:16 picture fills the frame). Shots start
+# on the voice's phrases: on the same picture the camera glides to who or what is named; a new picture cross-fades in.
+# Pictures are read at 3x (Real-ESRGAN, upscale5.py) and kept at a few sizes so close-ups stay sharp.
+LEVELS = (1.15, 1.6, 2.2, 3.0)
+SHOT_GLIDE = 0.55
+
+
+@functools.lru_cache(maxsize=40)
+def pic_level(path, L):
+    im = cv2.imread(path, cv2.IMREAD_COLOR)[:, :, ::-1]
+    h, w = im.shape[:2]
+    c = max(W / w, H / h) * L
+    size = (int(round(w * c)), int(round(h * c)))
+    return np.ascontiguousarray(cv2.resize(im, size, interpolation=cv2.INTER_AREA if c < 1 else cv2.INTER_CUBIC))
+
+
+def cam_geom(path, f):
+    """level picture, warp scale and clamped centre (picture px) for the framing f = (fx, fy, Z)"""
+    fx, fy, Z = f
+    L = next((lv for lv in LEVELS if lv >= Z / 1.15), LEVELS[-1])
+    A = pic_level(path, L)
+    k = Z / L
+    Ah, Aw = A.shape[:2]
+    hw, hh = W / (2 * k), H / (2 * k)
+    ax = min(max(fx * Aw, hw), Aw - hw) if Aw > 2 * hw else Aw / 2
+    ay = min(max(fy * Ah, hh), Ah - hh) if Ah > 2 * hh else Ah / 2
+    return A, k, ax, ay
+
+
+def cam_frame(path, f):
+    A, k, ax, ay = cam_geom(path, f)
+    M = np.float32([[k, 0, W / 2 - k * ax], [0, k, H / 2 - k * ay]])
+    return cv2.warpAffine(A, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+def cam_point(path, f, px, py):
+    """where the picture point (px, py) (0-1) is on the frame"""
+    A, k, ax, ay = cam_geom(path, f)
+    return W / 2 + k * (px * A.shape[1] - ax), H / 2 + k * (py * A.shape[0] - ay)
+
+
+def smooth(k):
+    k = min(1.0, max(0.0, k))
+    return k * k * (3 - 2 * k)
+
+
+def lerp_f(a, b, e):
+    return (a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e, a[2] * (b[2] / a[2]) ** e)
+
+
+def story_shots(S, timing):
+    if "_shots" in S:
+        return S["_shots"]
+    beats, out = timing["beats"], []
+    for i, b in enumerate(beats):
+        for sh in S["shots"][b["key"]]:
+            pi, pic, f0, f1 = sh[:4]
+            t = 0.0 if (i == 0 and pi == 0) else (cut_time(b, i) if pi == 0 else b["pieces"][pi]["t0"] - 0.10)
+            out.append(dict(t=t, pic=pic or out[-1]["pic"], f0=f0, f1=f1, x=sh[4] if len(sh) > 4 else {}))
+    end = film_end(timing)
+    for j, sh in enumerate(out):
+        sh["t1"] = out[j + 1]["t"] if j + 1 < len(out) else end
+    S["_shots"] = out
+    return out
+
+
+def shot_cam(sh, t):
+    return lerp_f(sh["f0"], sh["f1"], smooth((t - sh["t"]) / max(0.5, sh["t1"] - sh["t"])))
+
+
+def shots_frame(S, timing, t):
+    shots = story_shots(S, timing)
+    j = max([i for i, sh in enumerate(shots) if sh["t"] <= t] or [0])
+    sh = shots[j]
+    f = shot_cam(sh, t)
+    prev = shots[j - 1] if j > 0 else None
+    since = t - sh["t"]
+    if prev is not None and prev["pic"] == sh["pic"] and since < SHOT_GLIDE:     # glide to the new framing
+        f = lerp_f(shot_cam(prev, sh["t"]), f, smooth(since / SHOT_GLIDE))
+    fr = cam_frame(S["pics"][sh["pic"]], f)
+    xf = S.get("xfade", 0.30)
+    if prev is not None and prev["pic"] != sh["pic"] and since < xf:            # a new picture cross-fades in
+        old = cam_frame(S["pics"][prev["pic"]], shot_cam(prev, sh["t"]))
+        fr = cv2.addWeighted(old, 1 - since / xf, fr, since / xf, 0)
+    return fr, sh, f
+
+
+@functools.lru_cache(maxsize=2)
+def glint_sprite(n=257):
+    y, x = np.mgrid[-1:1:n * 1j, -1:1:n * 1j].astype(np.float32)
+    u, v = (x + y) * 0.7071, (x - y) * 0.7071
+    r = np.sqrt(x * x + y * y)
+    i = (np.exp(-np.abs(y) / 0.02) * np.exp(-np.abs(x) / 0.42) + np.exp(-np.abs(x) / 0.02) * np.exp(-np.abs(y) / 0.42)
+         + 0.4 * (np.exp(-np.abs(u) / 0.015) * np.exp(-np.abs(v) / 0.16)
+                  + np.exp(-np.abs(v) / 0.015) * np.exp(-np.abs(u) / 0.16))
+         + np.exp(-(r / 0.10) ** 2) + 0.55 * np.exp(-(r / 0.30) ** 2) + 0.25 * np.exp(-(r / 0.70) ** 2))
+    i = np.clip(i, 0, 1.6) / 1.6
+    return (i[..., None] * np.array([255, 238, 180], np.float32)).astype(np.uint8)
+
+
+def draw_glint(fr, X, Y, size, a, rot=0.0):
+    """a gold glint added to the frame (light adds, so it never darkens what is under it)"""
+    sp = glint_sprite()
+    n = sp.shape[0]
+    s = int(size) + 2
+    M = cv2.getRotationMatrix2D((n / 2, n / 2), rot, size / n)
+    M[0, 2] += s / 2 - n / 2
+    M[1, 2] += s / 2 - n / 2
+    g = cv2.warpAffine(sp, M, (s, s), flags=cv2.INTER_LINEAR)
+    if a < 1:
+        g = cv2.convertScaleAbs(g, alpha=a)
+    x0, y0 = int(X - s / 2), int(Y - s / 2)
+    xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + s), min(H, y0 + s)
+    if xa < xb and ya < yb:
+        fr[ya:yb, xa:xb] = cv2.add(fr[ya:yb, xa:xb], g[ya - y0:yb - y0, xa - x0:xb - x0])
+
+
+def shot_fx(S, sh, f, fr, t):
+    x, u = sh["x"], t - sh["t"]
+    if x.get("desat"):                           # «impallidisce»: the colour drains out
+        k = x["desat"] * smooth(u / 0.5)
+        g = cv2.cvtColor(cv2.cvtColor(fr, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB)
+        g = cv2.add(g, np.full_like(g, 14))
+        cv2.addWeighted(fr, 1 - k, g, k, 0, dst=fr)
+    if x.get("glint"):
+        px, py, size = x["glint"]
+        a = smooth((u - 0.10) / 0.25)
+        if a > 0:
+            X, Y = cam_point(S["pics"][sh["pic"]], f, px, py)
+            tw = 0.85 + 0.15 * math.sin(2 * math.pi * 3.1 * t)
+            draw_glint(fr, X, Y, size * (0.55 + 0.45 * a) * tw, a, rot=25 * t)
+
+
+@functools.lru_cache(maxsize=24)
+def cutout_img(path, h):
+    """a cut-out figure (RGBA PNG; feet from anchors.json next to it) at height h, with its soft shadow"""
+    im = Image.open(path).convert("RGBA")
+    k = h / im.height
+    anc = json.load(open(os.path.join(os.path.dirname(path), "anchors.json"))).get(os.path.basename(path)[:-4], {})
+    fx = anc.get("feet_x", im.width / 2) * k
+    im = im.resize((max(1, round(im.width * k)), h), Image.LANCZOS)
+    pad = max(8, h // 16)
+    q = cv2.copyMakeBorder(np.asarray(im.getchannel("A")), pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
+    q = cv2.GaussianBlur(q, (0, 0), h / 40)
+    return im, fx, q, pad
+
+
 def set_frame(A, t, bi, prog):
     z, px, py = ((1.0, 0, 0), (1.045, -30, -16), (1.02, 28, 12))[bi % 3]
     z *= 1.0 + 0.03 * prog
@@ -125,6 +275,7 @@ class Ctx:
     def __init__(self, spec, key, u, t, talking, frame_idx):
         self.spec, self.key, self.u, self.t, self.talking, self.fi = spec, key, u, t, talking, frame_idx
         self.img = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+        self.over = []                           # cut-out figures drawn straight on the frame (frame pixels)
 
     def pop(self, t0, dur=0.28):
         return ease_back((self.u - t0) / dur) if self.u >= t0 else 0.0
@@ -139,6 +290,12 @@ class Ctx:
         if alpha < 1.0:
             a = im.getchannel("A").point(lambda v: int(v * alpha)); im = im.copy(); im.putalpha(a)
         self.img.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+    def cutout(self, path, x, y, height, alpha=1.0, shadow=True):
+        """a cut-out figure (Gemini's Vito poses) on the frame, feet at (x, y) frame pixels: no rescaling of the
+        scene layer, so it stays sharp"""
+        im, fx, q, pad = cutout_img(path, max(8, int(round(height))))
+        self.over.append((im, int(round(x - fx)), int(round(y - im.height)), alpha, q if shadow else None, pad))
 
     def text(self, t, cx, cy, size=64, fill=WHITE, s=1.0, stroke=8, max_w=900):
         self.put(P.text(t, size, fill, stroke, INK, max_w), cx, cy, s)
@@ -375,7 +532,10 @@ def frame_at(mod, S, timing, A, t, rms, thr, fi, text=True):
     ue = t - cut_time(b, bi)                     # time since the cut (entrance animation)
     u = max(0.0, t - b["t0"])
     prog = min(1.0, u / max(0.5, b["t1"] - b["t0"]))
-    if S.get("story"):                           # full-screen illustrations, one per beat, with a slow camera move
+    shot = None
+    if S.get("shots"):                           # story shots: the camera follows the voice (see story_shots)
+        fr, shot, fcam = shots_frame(S, timing, t)
+    elif S.get("story"):                         # full-screen illustrations, one per beat, with a slow camera move
         moves = list(CAM)
         def pic(i, pr):
             bb_ = beats[i]
@@ -394,6 +554,8 @@ def frame_at(mod, S, timing, A, t, rms, thr, fi, text=True):
             A = A.get(b["key"], A["_default"])
         fr = set_frame(A, t, bi, prog)
     cv2.multiply(fr, polish_mask(), dst=fr, scale=1 / 255)
+    if shot is not None:
+        shot_fx(S, shot, fcam, fr, t)
     if S.get("theme") == "medievale":
         import medieval as MV
         MV.grade(fr, t, flicker=S.get("flicker", 0.03))
@@ -404,7 +566,7 @@ def frame_at(mod, S, timing, A, t, rms, thr, fi, text=True):
     ctx.bi = bi
     mod.scene(b["key"], u, ctx)
     sc = ctx.img
-    if bi > 0 and ue < 0.24:                     # entrance of a new beat
+    if bi > 0 and ue < 0.24 and S.get("scene_pop", True):   # entrance of a new beat
         s = 0.93 + 0.07 * ease_back(max(0.0, ue) / 0.22)
         al = max(0.0, min(1.0, ue / 0.07))
         sc2 = sc.resize((int(SW * s), int(SH * s)), Image.BILINEAR)
@@ -429,6 +591,16 @@ def frame_at(mod, S, timing, A, t, rms, thr, fi, text=True):
         fr[ys, xs] = cv2.multiply(fr[ys, xs], keep, scale=1 / 255)
         crop = sc.crop((bb[0], bb[1], bb[2], bb[3]))
         blend(fr, crop, SCENE_X + bb[0], SCENE_Y + bb[1])
+    for im, ox, oy, al, q, pad in ctx.over:      # cut-out figures, each on its own soft shadow
+        if q is not None:
+            sx, sy = ox - pad + 6, oy - pad + 9
+            hq, wq = q.shape
+            xa, ya, xb, yb = max(0, sx), max(0, sy), min(W, sx + wq), min(H, sy + hq)
+            if xa < xb and ya < yb:
+                sub = q[ya - sy:yb - sy, xa - sx:xb - sx].astype(np.uint16)
+                keep = cv2.merge([(255 - sub * int(120 * al) // 255).astype(np.uint8)] * 3)
+                fr[ya:yb, xa:xb] = cv2.multiply(fr[ya:yb, xa:xb], keep, scale=1 / 255)
+        blend(fr, im, ox, oy, al)
     if not text:
         return fr
     # title on the hook
