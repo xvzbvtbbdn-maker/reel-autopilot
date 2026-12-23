@@ -69,6 +69,7 @@ def asr_words(x, sr=SR):
 def norm_words(text):
     """lowercase words without punctuation; digits and % spelled out in Italian; elisions split."""
     t = text.lower().replace("’", "'").replace("%", " per cento ")
+    t = re.sub(r"(?<![\d.])(\d{1,3}(?:\.\d{3})+)(?![\d.,])", lambda m: m.group(1).replace(".", ""), t)  # 10.000
     t = re.sub(r"(\d+)[.,](\d+)", r"\1 virgola \2", t)
     t = re.sub(r"\d+", lambda m: " " + num2words(int(m.group()), lang="it") + " ", t)
     t = re.sub(r"([a-zàèéìòù]+)'", r"\1 ", t)

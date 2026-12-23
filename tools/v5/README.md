@@ -49,3 +49,13 @@ num2words, pyloudnorm, opencv, pillow, reportlab, ffmpeg con rubberband. Gli sfo
   dopo virgola e due punti, 0.28 dopo . ? !), nessuna pausa a metà frase.
 - Niente Seed-VC né equalizzazione di corrispondenza: rendevano la voce metallica e la pronuncia impastata.
 - Con questo ritmo un reel di 25-30 s sta in circa 85-95 parole.
+
+## Serie a puntate «L'eredità di nonno Ettore» (dal 27/12/2026)
+
+- `cast5.py`: i personaggi della serie disegnati come Vito (Giulia gatta, Marco donnola, Sara coniglia, notaio Gufo,
+  nonno Ettore tasso), mezzi busti con 6 espressioni; `sprops.py`: oggetti della storia (cornice, TV, chiave,
+  cassaforte, busta, porta, orologio).
+- Spec delle puntate: `specs/eNN_eredita.py`, testi in `specs/lines_serie.py`; `SPEC["sets"]` cambia lo sfondo a ogni
+  battuta (render5). Bibbia della serie nel documento «01» su Drive (Progetti_Condivisi).
+- Voce: `jobs_a3.py` (4 lavori paralleli), poi `voice5.py` con `voice="a3"`, `voice_target=40`.
+- `voice5.norm_words`: «10.000» si legge diecimila (separatore delle migliaia), non «dieci virgola zero».

@@ -51,7 +51,7 @@ def hex2rgb(h):
 
 
 # ---------------------------------------------------------------- background
-@functools.lru_cache(maxsize=2)
+@functools.lru_cache(maxsize=16)
 def set_image(path, tint_top, tint_bot):
     im = Image.open(path).convert("RGB")
     W2, H2 = int(W * 1.12), int(H * 1.12)
@@ -345,6 +345,8 @@ def frame_at(mod, S, timing, A, t, rms, thr, fi, text=True):
     ue = t - cut_time(b, bi)                     # time since the cut (entrance animation)
     u = max(0.0, t - b["t0"])
     prog = min(1.0, u / max(0.5, b["t1"] - b["t0"]))
+    if isinstance(A, dict):                      # story series: each beat has its own place
+        A = A.get(b["key"], A["_default"])
     fr = set_frame(A, t, bi, prog)
     cv2.multiply(fr, polish_mask(), dst=fr, scale=1 / 255)
     talking = rms[min(fi, len(rms) - 1)] > thr and (fi % 3 != 2)
@@ -413,6 +415,8 @@ def render(spec_path, test=None, audio_only=False, base=False):
     timing = json.load(open(os.path.join(work, "timing.json")))
     pal = S.get("tint", ("#2a1d5c", "#0e0a24"))
     A = set_image(S["set"], hex2rgb(pal[0]), hex2rgb(pal[1]))
+    if S.get("sets"):                            # {beat key: background image} for stories
+        A = {"_default": A, **{k: set_image(p, hex2rgb(pal[0]), hex2rgb(pal[1])) for k, p in S["sets"].items()}}
     v, _ = sf.read(os.path.join(work, "voice.wav"), dtype="float32")
     hop = SR // FPS
     rms = np.array([np.sqrt(np.mean(v[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(len(v) // hop + 1)])
