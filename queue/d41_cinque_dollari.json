@@ -1,0 +1,34 @@
+{
+  "id": "d41_cinque_dollari",
+  "video": "d41_cinque_dollari.mp4",
+  "cover": "d41_cinque_dollari.jpg",
+  "duration_s": 31.53,
+  "publish_at": "2026-12-26T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "5 $ di sconto a 20 minuti: ci vai?",
+    "description": "5 dollari di sconto, ma il negozio è a 20 minuti: ci vai, o rinunci? 🧮\n\nIn un esperimento famoso, il 68% diceva che avrebbe fatto 20 minuti di strada per risparmiare 5 dollari su una calcolatrice da 15; quando la calcolatrice costava 125, solo il 29%. Stesso risparmio, stessa strada: cambia solo quanto ci sembra grande lo sconto rispetto al prezzo.\n\nTu ci saresti andato? 👇\n\nFonte: Tversky e Kahneman, Science (1981).\nVoce narrante generata con l'IA.\n\n#soldi #psicologia #saldi #risparmio #curiosità",
+    "tags": [
+      "soldi",
+      "psicologia",
+      "saldi",
+      "risparmio",
+      "curiosità"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S6",
+    "structure": "scegli",
+    "voce": "vivace",
+    "look": "v5"
+  }
+}

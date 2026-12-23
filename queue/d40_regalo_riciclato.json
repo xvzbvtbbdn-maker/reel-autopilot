@@ -1,0 +1,34 @@
+{
+  "id": "d40_regalo_riciclato",
+  "video": "d40_regalo_riciclato.mp4",
+  "cover": "d40_regalo_riciclato.jpg",
+  "duration_s": 25.77,
+  "publish_at": "2026-12-26T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Regalo riciclato o buttato: quale offende di più?",
+    "description": "Un regalo che non ti piace: riciclarlo, o buttarlo? 🎁\n\nChi riceve un regalo pensa che riciclarlo offenda quanto buttarlo. Ma negli esperimenti chi era nel ruolo di chi regala si offendeva meno di quanto credevano gli altri, e trovava peggio vederlo buttato: per chi regala, una volta dato, il regalo è di chi lo riceve.\n\nTu cosa fai con i regali sbagliati? 👇\n\nFonte: Adams, Flynn e Norton, Psychological Science (2012).\nVoce narrante generata con l'IA.\n\n#natale #regali #psicologia #santostefano #curiosità",
+    "tags": [
+      "natale",
+      "regali",
+      "psicologia",
+      "santostefano",
+      "curiosità"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "title_scheme": "S6",
+    "structure": "scegli",
+    "voce": "vivace",
+    "look": "v5"
+  }
+}
