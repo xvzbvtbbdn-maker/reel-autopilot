@@ -26,9 +26,9 @@ def main():
     credits = json.load(open(cred_path)) if os.path.exists(cred_path) else {}
     for qd in queries:
         name, q, max_s = qd["name"], qd["q"], float(qd.get("max_s", 2.0))
-        params = dict(q=q, license="cc0,pdm", page_size=20, filter_dead="true", mature="false")
-        if qd.get("category", "sound_effect"):
-            params["category"] = qd.get("category", "sound_effect")
+        params = dict(q=q, license="cc0,pdm", page_size=20)
+        if qd.get("category"):
+            params["category"] = qd["category"]
         url = API + "?" + urllib.parse.urlencode(params)
         try:
             data = json.loads(get(url))
@@ -37,6 +37,8 @@ def main():
             continue
         res = data.get("results", [])
         print(f"[{name}] {q!r}: {data.get('result_count')} risultati, {len(res)} in pagina")
+        if not res:
+            print("   risposta:", json.dumps(data)[:600])
         kept = 0
         os.makedirs(os.path.join(OUT, name), exist_ok=True)
         for r in res:
@@ -74,7 +76,7 @@ def main():
                 "landing": r.get("foreign_landing_url"), "url": r.get("url"), "duration_s": dur, "query": q}
             kept += 1
             print(f"   + {r['id']} {r.get('title')!r} {dur:.2f}s {r.get('license')} ({r.get('source')})")
-        time.sleep(2)
+        time.sleep(int(os.environ.get("PAUSE_S", "20")))
     json.dump(credits, open(cred_path, "w"), ensure_ascii=False, indent=1)
 
 
