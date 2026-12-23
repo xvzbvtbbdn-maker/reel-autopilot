@@ -82,15 +82,42 @@ def wer(ref, hyp):
     return 1.0 - match / max(1, len(ref)), sm
 
 
-def liveliness(x, sr=SR):
+def pitch_traits(x, sr=SR):
+    """(liveliness in semitones, median pitch in Hz)"""
     import librosa
     y = librosa.resample(x, orig_sr=sr, target_sr=16000)
-    f0, vf, _ = librosa.pyin(y, fmin=80, fmax=500, sr=16000, frame_length=1024)
+    f0, vf, _ = librosa.pyin(y, fmin=70, fmax=500, sr=16000, frame_length=1024)
     f = f0[vf & ~np.isnan(f0)]
     if len(f) < 10:
-        return 0.0
+        return 0.0, 0.0
     st = 12 * np.log2(f / np.median(f))
-    return float(np.percentile(st, 90) - np.percentile(st, 10))
+    return float(np.percentile(st, 90) - np.percentile(st, 10)), float(np.median(f))
+
+
+def liveliness(x, sr=SR):
+    return pitch_traits(x, sr)[0]
+
+
+def syllables(text):
+    return len(re.findall(r"[aeiouàèéìòù]+", " ".join(norm_words(text))))
+
+
+def talk_time(x, sr=SR):
+    """seconds of speech without the pauses of 0.15 s or more (the pace is syllables per talk second)"""
+    hop = int(0.01 * sr)
+    n = len(x) // hop
+    db = 20 * np.log10(np.array([np.sqrt(np.mean(x[i * hop:(i + 1) * hop] ** 2)) for i in range(n)]) + 1e-6)
+    sp = db > db.max() - 35
+    idx = np.where(sp)[0]
+    s, cur, gaps = sp[idx[0]:idx[-1] + 1], 0, 0.0
+    for v in s:
+        if not v:
+            cur += 1
+        else:
+            if cur >= 15:
+                gaps += cur * 0.01
+            cur = 0
+    return len(s) * 0.01 - gaps
 
 
 def trim(x, sr=SR, lead=0.04, tail=0.16, fade=0.05):
@@ -206,6 +233,17 @@ def choose(choice, keys, target):
     return pick, total()
 
 
+def chain_a(y):
+    """voice A (23/12): the finish Emmanuele heard when he picked it: a little more body, softer highs, gentle
+    compression (ElevenLabs-like warmth and evenness, without touching who the voice is)."""
+    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af",
+                        "bass=g=2.5:f=170:w=0.8,treble=g=-2:f=3000:w=0.7,"
+                        "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120",
+                        "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"],
+                       input=y.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, np.float32).copy()
+
+
 def build(spec_path, takes_dir, target=None):
     sp = importlib.util.spec_from_file_location("spec", spec_path)
     m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
@@ -229,26 +267,45 @@ def build(spec_path, takes_dir, target=None):
             hyp = norm_words(" ".join(w for w, _, _ in ws))
             e, _ = wer(ref, hyp)
             ok = 1.0 if squash(ref) == squash(hyp) else round(1 - e, 2)
-            lv = liveliness(y)
-            report.append(f"{key:5s} {f:40s} {len(y)/SR:5.2f}s  corretto {ok:4.0%}  vivacità {lv:4.1f} st | "
-                          f"{' '.join(w for w,_,_ in ws)}")
+            lv, hz = pitch_traits(y)
+            st = 12 * np.log2(hz / S["ref_hz"]) if S.get("ref_hz") and hz else 0.0
+            report.append(f"{key:5s} {f:40s} {len(y)/SR:5.2f}s  corretto {ok:4.0%}  vivacità {lv:4.1f} st  "
+                          f"altezza {hz:5.1f} Hz ({st:+.1f} st) | {' '.join(w for w,_,_ in ws)}")
             heard = " ".join(w for w, _, _ in ws)
             q = -max(0, line.count("?") - heard.count("?"))   # a «?» the recogniser did not hear = flat question
-            opts.append(dict(f=f, y=y, ws=ws, ok=ok, lv=lv, dur=len(y) / SR, q=q))
+            opts.append(dict(f=f, y=y, ws=ws, ok=ok, lv=lv, dur=len(y) / SR, q=q, hz=hz, st=st,
+                             talk=talk_time(y), syl=syllables(spoken)))
         top = max(o["ok"] for o in opts)
         opts = [o for o in opts if o["ok"] == top]
+        if S.get("ref_hz"):     # voice A: a take pitched far from the chosen voice sounds like someone else
+            inside = [o for o in opts if -3.0 <= o["st"] <= 2.5]
+            if not inside:
+                inside = [min(opts, key=lambda o: abs(o["st"]))]
+                report.append(f"  !! {key}: nessuna take vicina all'altezza della voce A, tengo la più vicina")
+            opts = inside
         opts.sort(key=lambda o: (o["q"], int(o["lv"] // 2), -o["dur"]), reverse=True)
         choice[key] = opts
-    pick, tot = choose(choice, keys, target)
+    base = S.get("tempo_base", 1.0)
+
+    def pace_base(pk):        # one tempo for the whole voice so its pace (syllables per talk second) hits the target
+        rate = sum(choice[k][pk[k]]["syl"] for k in keys) / sum(choice[k][pk[k]]["talk"] for k in keys)
+        return round(min(1.25, max(1.0, S["rate_target"] / rate)), 3), rate
+    if S.get("rate_target"):
+        base, _ = pace_base({k: 0 for k in keys})
+    pick, tot = choose(choice, keys, target * base)
+    if S.get("rate_target"):
+        base, rate0 = pace_base(pick)
+        report.append(f"ritmo naturale {rate0:.2f} sillabe/s -> obiettivo {S['rate_target']:.2f}: tempo x{base}")
     for k, fname in S.get("force", {}).items():   # a take chosen by hand after listening/checking the final mix
         for j, o in enumerate(choice[k]):
             if o["f"] == fname:
                 pick[k] = j
-    tot = 0.04 + GAP * (len(keys) - 1) + 0.12 + sum(choice[k][pick[k]]["dur"] for k in keys)
+    tot = 0.04 + GAP * (len(keys) - 1) + 0.12 + sum(choice[k][pick[k]]["dur"] for k in keys) / base
     report.append(f"scelta per stare entro {target:.1f} s: {tot:.2f} s")
-    tempo = 1.0
+    tempo = base
     if tot > S.get("tempo_above", 29.9):        # a touch faster (max 4%, pitch and formants kept) to stay in 25-30 s
-        tempo = round(min(1.04, tot / S.get("tempo_to", 29.6)), 3)
+        tempo = round(base * min(1.04, tot / S.get("tempo_to", 29.6)), 3)
+    if tempo != 1.0:
         report.append(f"tempo x{tempo} su ogni take")
     track, beats, t = [np.zeros(int(0.04 * SR), np.float32)], [], 0.04
     for key in keys:
@@ -257,6 +314,9 @@ def build(spec_path, takes_dir, target=None):
         f, y, ws = o["f"], o["y"], o["ws"]
         if tempo != 1.0:
             y = stretch(y, tempo)
+        if S.get("voice_chain") == "a":
+            y = chain_a(y)
+        if tempo != 1.0 or S.get("voice_chain"):
             ws = asr_words(y)
         y = level(y)
         report.append(f"  -> {key}: {f} ({o['dur']:.2f} s, vivacità {o['lv']:.1f}, corretto {o['ok']:.0%})")
