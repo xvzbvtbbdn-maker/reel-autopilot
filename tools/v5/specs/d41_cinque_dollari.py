@@ -21,7 +21,7 @@ SPEC = dict(
     title=("5 dollari di sconto", "a 20 minuti: ci vai?"), accent="#FFD23F",
     src="Fonte: Tversky e Kahneman, Science (1981)",
     set="/home/claude/assets/sets/gemini_ufficio.jpg", tint=("#1e2a55", "#0b0c22"),
-    out_dir="/mnt/user-data/outputs/v5", file="d41_cinque_dollari", bpm=112,
+    out_dir="/mnt/user-data/outputs/v5", file="d41_cinque_dollari", bpm=112, sfx=[("hook", 1, 0.0, "tick", 0.16), ("t2", 2, 0.2, "cash", 0.28), ("t3", 1, 0.0, "correct", 0.30), ("t5", 1, 0.0, "wrong", 0.30), ("t7", 1, 0.0, "tick", 0.16)],
     force={"t4": "d41_cinque_dollari__t4.wav"})
 
 CALC = P.calc(170, 236)

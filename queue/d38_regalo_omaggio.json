@@ -2,7 +2,7 @@
   "id": "d38_regalo_omaggio",
   "video": "d38_regalo_omaggio.mp4",
   "cover": "d38_regalo_omaggio.jpg",
-  "duration_s": 30.07,
+  "duration_s": 30.6,
   "publish_at": "2026-12-25T18:30:00+01:00",
   "approved": true,
   "platforms": [
@@ -29,6 +29,6 @@
     "title_scheme": "S6",
     "structure": "scegli",
     "voce": "vivace",
-    "look": "v5"
+    "look": "v5hf"
   }
 }

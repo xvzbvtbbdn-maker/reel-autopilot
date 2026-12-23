@@ -17,8 +17,9 @@ SPEC = dict(
           "t6": "Il motivo? | «Magra» ci fa pensare a cose buone, | ^«grassa» a cose da evitare."},
     title=("75% magra", "o 25% grassa?"), accent="#FFD23F",
     src="Fonte: Levin e Gaeth, Journal of Consumer Research (1988)",
+    src_screen="Fonte: Journal of Consumer Research (1988)",   # one line on screen; authors in the description
     set="/home/claude/assets/sets/gemini_salotto.jpg", tint=("#1d2a5c", "#0b0d24"),
-    out_dir="/mnt/user-data/outputs/v5", file="d39_carne_magra", bpm=112)
+    out_dir="/mnt/user-data/outputs/v5", file="d39_carne_magra", bpm=112, sfx=[("t1", 1, 0.0, "swipe", 0.30), ("t3", 2, 0.0, "correct", 0.30), ("t4", 1, 0.0, "wrong", 0.30), ("t5", 2, 0.0, "ding", 0.30)])
 
 LEAN = P.tray("75% MAGRA", P.GREEN, 380, 240)
 FAT = P.tray("25% GRASSA", P.ORANGE, 380, 240)

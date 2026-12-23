@@ -2,7 +2,7 @@
   "id": "d40_regalo_riciclato",
   "video": "d40_regalo_riciclato.mp4",
   "cover": "d40_regalo_riciclato.jpg",
-  "duration_s": 25.77,
+  "duration_s": 26.78,
   "publish_at": "2026-12-26T18:30:00+01:00",
   "approved": true,
   "platforms": [
@@ -29,6 +29,6 @@
     "title_scheme": "S6",
     "structure": "scegli",
     "voce": "vivace",
-    "look": "v5"
+    "look": "v5hf"
   }
 }

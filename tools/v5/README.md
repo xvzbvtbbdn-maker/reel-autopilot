@@ -15,3 +15,23 @@ script sono andati persi: da qui si riparte in pochi minuti).
 Servono: sherpa-onnx (modello parakeet-tdt-0.6b-v3-int8 e silero_vad dalle release GitHub di k2-fsa), librosa,
 num2words, pyloudnorm, opencv, pillow, reportlab, ffmpeg con rubberband. Gli sfondi sono in Drive
 (Progetti_Condivisi/Gemini_immagini). La voce di riferimento NON è in questo repository.
+
+## Metodo HyperFrames (23/12/2026, dal video di @paglietta.spiega)
+
+- `hf5.py`: il testo del reel diventa una pagina web (HyperFrames di HeyGen, open source, Apache-2.0) sopra
+  l'immagine di `render5.py --base`: fonte in una riga, titolo del gancio, sottotitoli parola per parola (la parola
+  detta si accende, le altre sono attenuate), parole chiave e numeri in un riquadro giallo, numeri grandi che
+  salgono da zero, «parole tra virgolette» in corsivo serif. Righe tagliate per frase dove si legge meglio (mai dopo
+  «a/di/il…», mai tra un numero e la sua unità). Tutto dentro l'area libera di TikTok, Reels e Shorts (y 288-1248,
+  x 120-888, x ≤ 780 sotto y 840); `--check` lancia `hyperframes check`. Render su disco locale, poi copia.
+- `render5.py`: scena al 76% centrata su x 504 (y 350); ogni taglio arriva 0,15 s prima della frase, con il picco
+  del whoosh sul taglio e la coda sfumata prima della voce; pop/ding sulla parola nel riquadro giallo, quando è detta;
+  effetti registrati CC0 da Openverse (`sfx_lib/`, ramo `sfx`, workflow `sfx.yml`), suoni scelti a mano nello spec
+  (`sfx=[(battuta, pezzo, ritardo, suono, volume)]`).
+- `verify_hf.py`: durata, volume, un fotogramma per battuta, avvisi del check, tagli contro picchi dei whoosh
+  (`hyperframes measure events --map`), riconoscitore sul mix finale.
+- `studio.py`: una cartella per reel (copione.md, voce/, composizione/, render/).
+- `run_hf_all.sh`, `before_after.sh`, `swap_media.py`: rifare più reel, video «prima | dopo», sostituire video sul
+  ramo media.
+- HyperFrames: `npm i hyperframes gsap @fontsource/poppins @fontsource/instrument-serif` in /home/claude/hf, con
+  DO_NOT_TRACK=1 e HYPERFRAMES_NO_TELEMETRY=1; serve Chrome (/usr/bin/google-chrome).

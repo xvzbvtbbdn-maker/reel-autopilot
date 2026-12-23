@@ -2,7 +2,7 @@
   "id": "d39_carne_magra",
   "video": "d39_carne_magra.mp4",
   "cover": "d39_carne_magra.jpg",
-  "duration_s": 29.91,
+  "duration_s": 30.62,
   "publish_at": "2026-12-25T23:30:00+01:00",
   "approved": true,
   "platforms": [
@@ -29,6 +29,6 @@
     "title_scheme": "S6",
     "structure": "scegli",
     "voce": "vivace",
-    "look": "v5"
+    "look": "v5hf"
   }
 }

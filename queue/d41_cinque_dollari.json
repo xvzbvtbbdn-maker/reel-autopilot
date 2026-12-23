@@ -2,7 +2,7 @@
   "id": "d41_cinque_dollari",
   "video": "d41_cinque_dollari.mp4",
   "cover": "d41_cinque_dollari.jpg",
-  "duration_s": 31.53,
+  "duration_s": 32.07,
   "publish_at": "2026-12-26T23:30:00+01:00",
   "approved": true,
   "platforms": [
@@ -29,6 +29,6 @@
     "title_scheme": "S6",
     "structure": "scegli",
     "voce": "vivace",
-    "look": "v5"
+    "look": "v5hf"
   }
 }

@@ -23,9 +23,17 @@ import props5 as P  # noqa: E402
 import vito5  # noqa: E402
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
-SCENE_Y, SW, SH = 380, 1080, 1100
+SW, SH = 1080, 1100
+# Layout v5.1 (23/12/2026): TikTok, Reels and Shorts cover the top ~290 px, the bottom ~660 px and a right column
+# with their own buttons and text (HyperFrames safe areas). Scene drawn at 1080x1100, shown at 82% and centred.
+# layout v5.3 (23/12): every word inside the area TikTok, Reels and Shorts all leave clear (y 288-1248, x 120-888,
+# x <= 780 below y 840: the action rails are on the right), so the scene is centred on x 504, not 540
+SCENE_S = 0.76
+SCENE_CX = 504
+SCENE_X, SCENE_Y = int(SCENE_CX - SW * SCENE_S / 2), 350
 YELLOW, WHITE, INK = (255, 210, 63), (255, 255, 255), (24, 14, 56)
-CAP_Y = 1585
+CAP_Y = 1203          # caption centre for the old PIL path; HyperFrames anchors the bottom at 1243
+TITLE_Y, PILL_Y = 350, 318
 
 
 def ease_back(k, s=1.7):
@@ -199,12 +207,53 @@ def source_img(t):
 
 
 # ---------------------------------------------------------------- audio
+SFX_DIR = "/home/claude/v5/sfx_lib/sfx"
+# CC0 sound effects from Openverse (Freesound), picked by looking at waveform and spectrogram (sfx_sheet.py)
+SFX_LIB = {'whoosh': 'whoosh/f1dc6045-7965-41de-87f8-4731d2583fd2.wav', 'swipe': 'whoosh/b7ae7822-8ec5-4a82-b6f8-d539b51caa61.wav', 'pop': 'pop/784e2334-bc3b-4a35-9c27-36906e632560.wav', 'ding': 'ding/8e30b688-e42b-4e26-9202-96541ed81972.wav', 'cash': 'cash/4999927c-74ba-46db-96ba-5b023c5f50a1.wav', 'coin': 'coin/ef74b76b-805f-46d1-9683-a457a99b5da5.wav', 'wrong': 'wrong/85ada84a-2535-4fe5-8227-da677d22b231.wav', 'correct': 'correct/59594111-13c9-44c0-b440-622f0a64300e.wav', 'boing': 'boing/52bfa506-9f51-4a6d-aa37-8425731d8351.wav', 'click': 'click/d3ab488b-dee1-4c40-89ab-67837664b616.wav', 'paper': 'paper/72646164-3012-44d3-82e5-7a4eff094811.wav', 'trash': 'trash/e585ebbb-28be-495f-b675-5932e8ffd79c.wav', 'tick': 'tick/df939781-adb5-4a90-9bd7-a4e377bb3a90.wav', 'riser': 'riser/96a9062b-be8d-42ae-aacc-f64d3a34294a.wav'}
+
+
+def sfx(name):
+    import functools  # noqa: F401
+    if name not in _SFX_CACHE:
+        x, sr = sf.read(os.path.join(SFX_DIR, SFX_LIB[name]), dtype="float32")
+        if x.ndim > 1:
+            x = x.mean(1)
+        if sr != SR:
+            import librosa
+            x = librosa.resample(x, orig_sr=sr, target_sr=SR)
+        _SFX_CACHE[name] = x.astype(np.float32)
+    return _SFX_CACHE[name]
+
+
+_SFX_CACHE = {}
+
+
+CUT_LEAD = 0.15      # s: a new beat's picture arrives this long before its first word, with the whoosh's peak on it
+SFX_PEAK = {"whoosh": 0.07, "swipe": 0.059}   # s from the start of the file to its loudest point (sfx_sheet.py)
+
+
+def cut_time(b, i):
+    return b["t0"] - (CUT_LEAD if i > 0 else 0.0)
+
+
+def film_end(timing):
+    """end of the film: 0.3 s after the voice, and the last caption line on screen at least 2.05 s."""
+    last = timing["beats"][-1]["pieces"][-1]["t0"]
+    end = max(timing["duration"] + 0.3, last + 2.05)
+    try:                                         # the text layer may cut the last line later than the script did:
+        from hf5 import last_group_t0             # its last group still gets 1.4 s (a long silent tail loses the
+        end = max(end, last_group_t0(timing) - 0.06 + 1.4)   # loop; 25-30 s on average)
+    except Exception:  # noqa: BLE001
+        pass
+    return round(end, 3)
+
+
 def mix(spec, work, timing):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import audio_assets as A
     import sfx as S
     v, _ = sf.read(os.path.join(work, "voice.wav"), dtype="float32")
-    n = len(v) + int(0.3 * SR)
+    n = int(film_end(timing) * SR) + 1
     m = A.music(bars=16, bpm=spec.get("bpm", 112))
     reps = int(np.ceil(n / len(m))) + 1
     m = np.tile(m, reps)[:n].astype(np.float32)
@@ -225,12 +274,30 @@ def mix(spec, work, timing):
         sig = sig[:n - s] * g
         fx[s:s + len(sig)] += sig
     beats = timing["beats"]
+    from hf5 import boxed, token_time        # the text layer decides which word is boxed and when it is said
+    words = [w for bb in beats for w in bb["words"]]
+    custom = {(k, i): (off, name, g) for k, i, off, name, g in spec.get("sfx", [])}
     for i, b in enumerate(beats):
-        if i > 0:
-            add(S.whoosh(0.35), max(0, b["t0"] - 0.40), 0.12)   # ends before the first syllable
-        for p in b["pieces"]:
-            if p["punch"] and not any(ch.isdigit() for ch in p["cap"]):
-                add(S.pop(0.1), p["t0"], 0.22)
+        if i > 0:                                # transition: the whoosh peaks on the cut and is gone by the voice
+            name = "whoosh" if i % 2 else "swipe"
+            w = sfx(name).copy()
+            t_start = cut_time(b, i) - SFX_PEAK[name]
+            keep = int((b["t0"] - 0.03 - t_start) * SR)          # fade the tail out before the first syllable
+            fade = int(0.10 * SR)
+            if keep < len(w):
+                k0 = max(0, keep - fade)
+                w[k0:keep] *= np.linspace(1.0, 0.0, keep - k0, dtype=np.float32)
+                w[keep:] = 0.0
+            add(w, max(0, t_start), 0.32)
+        for j, p in enumerate(b["pieces"]):
+            if (b["key"], j) in custom:
+                off, name, g = custom[(b["key"], j)]
+                add(sfx(name), p["t0"] + off, g)
+            elif p["punch"]:                     # on the word that gets the yellow box, when it is said
+                toks, times = token_time(p, words)
+                bx = boxed(toks, True)
+                k = bx.index(True) if True in bx else len(toks) - 1
+                add(sfx("ding" if any(ch.isdigit() for ch in p["cap"]) else "pop"), max(p["t0"], times[k] - 0.02), 0.34)
     out = out + fx
     pre = os.path.join(work, "mix_pre.wav")
     sf.write(pre, out / max(1.0, np.abs(out).max() * 1.05), SR)
@@ -268,14 +335,15 @@ def load_spec(path):
     return m
 
 
-def frame_at(mod, S, timing, A, t, rms, thr, fi):
+def frame_at(mod, S, timing, A, t, rms, thr, fi, text=True):
     beats = timing["beats"]
     bi = 0
     for i, b in enumerate(beats):
-        if b["t0"] - 0.02 <= t:
+        if cut_time(b, i) - 0.02 <= t:
             bi = i
     b = beats[bi]
-    u = t - b["t0"]
+    ue = t - cut_time(b, bi)                     # time since the cut (entrance animation)
+    u = max(0.0, t - b["t0"])
     prog = min(1.0, u / max(0.5, b["t1"] - b["t0"]))
     fr = set_frame(A, t, bi, prog)
     cv2.multiply(fr, polish_mask(), dst=fr, scale=1 / 255)
@@ -286,36 +354,42 @@ def frame_at(mod, S, timing, A, t, rms, thr, fi):
     ctx.bi = bi
     mod.scene(b["key"], u, ctx)
     sc = ctx.img
-    if bi > 0 and u < 0.24:                      # entrance of a new beat
-        s = 0.93 + 0.07 * ease_back(u / 0.22)
-        al = min(1.0, u / 0.07)
+    if bi > 0 and ue < 0.24:                     # entrance of a new beat
+        s = 0.93 + 0.07 * ease_back(max(0.0, ue) / 0.22)
+        al = max(0.0, min(1.0, ue / 0.07))
         sc2 = sc.resize((int(SW * s), int(SH * s)), Image.BILINEAR)
         tmp = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
         tmp.alpha_composite(sc2, ((SW - sc2.width) // 2, (SH - sc2.height) // 2))
         sc = tmp
         if al < 1:
             sc.putalpha(sc.getchannel("A").point(lambda v: int(v * al)))
+    if SCENE_S != 1.0:
+        sc = sc.resize((int(SW * SCENE_S), int(SH * SCENE_S)), Image.BILINEAR)
+    sw, sh = sc.size
     bb = sc.getbbox()
     if bb:                                       # soft dark halo behind the scene, computed at quarter size
-        x0, y0 = max(0, bb[0] - 48), max(0, bb[1] - 48)
-        x1, y1 = min(SW, bb[2] + 48), min(SH, bb[3] + 48)
+        x0, y0 = max(0, bb[0] - 40), max(0, bb[1] - 40)
+        x1, y1 = min(sw, bb[2] + 40), min(sh, bb[3] + 40)
         a = np.asarray(sc.getchannel("A"))[y0:y1, x0:x1]
         q = cv2.resize(a, ((x1 - x0) // 4 + 1, (y1 - y0) // 4 + 1), interpolation=cv2.INTER_AREA)
         q = cv2.GaussianBlur(q, (0, 0), 4)
         halo = cv2.resize(q, (x1 - x0, y1 - y0), interpolation=cv2.INTER_LINEAR)
         keep = cv2.merge([255 - (halo.astype(np.uint16) * 102 // 255).astype(np.uint8)] * 3)
-        fr[SCENE_Y + y0:SCENE_Y + y1, x0:x1] = cv2.multiply(fr[SCENE_Y + y0:SCENE_Y + y1, x0:x1], keep, scale=1 / 255)
+        ys, xs = slice(SCENE_Y + y0, SCENE_Y + y1), slice(SCENE_X + x0, SCENE_X + x1)
+        fr[ys, xs] = cv2.multiply(fr[ys, xs], keep, scale=1 / 255)
         crop = sc.crop((bb[0], bb[1], bb[2], bb[3]))
-        blend(fr, crop, bb[0], SCENE_Y + bb[1])
+        blend(fr, crop, SCENE_X + bb[0], SCENE_Y + bb[1])
+    if not text:
+        return fr
     # title on the hook
     hook = beats[0]
     if t < hook["t1"] + 0.25:
         al = 1.0 if t < hook["t1"] else 1 - (t - hook["t1"]) / 0.25
         ti = title_img(S["title"][0], S["title"][1], hex2rgb(S.get("accent", "#FFD23F")))
-        blend(fr, ti, 0, 132, al)
+        blend(fr, ti, 0, TITLE_Y, al)
     # source pill
     si = source_img(S["src"])
-    blend(fr, si, (W - si.width) // 2, 52)
+    blend(fr, si, (W - si.width) // 2, PILL_Y - si.height // 2)
     # caption piece
     cur = beats[0]["pieces"][0]                  # the first caption is on screen from the first frame
     for bb in beats:
@@ -332,7 +406,7 @@ def frame_at(mod, S, timing, A, t, rms, thr, fi):
     return fr
 
 
-def render(spec_path, test=None, audio_only=False):
+def render(spec_path, test=None, audio_only=False, base=False):
     mod = load_spec(spec_path)
     S = mod.SPEC
     work = S["work"]
@@ -352,27 +426,36 @@ def render(spec_path, test=None, audio_only=False):
         outs = []
         for t in test:
             fi = int(t * FPS)
-            fr = frame_at(mod, S, timing, A, t, rms, thr, fi)
+            fr = frame_at(mod, S, timing, A, t, rms, thr, fi, text=not base)
             p = os.path.join(work, "test", f"t_{t:05.2f}.png"); Image.fromarray(fr).save(p); outs.append(p)
         return outs
     audio = mix(S, work, timing)
     if audio_only:
         return audio
-    dur = timing["duration"] + 0.3
+    dur = film_end(timing)
     nfr = int(dur * FPS)
-    os.makedirs(S["out_dir"], exist_ok=True)
-    out = os.path.join(S["out_dir"], S["file"] + ".mp4")
+    if base:                                    # picture only, for the HyperFrames composition (hf5.py)
+        out = os.path.join(work, "base.mp4")
+        cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+               "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
+               "-movflags", "+faststart", out + ".part.mp4"]
+    else:
+        os.makedirs(S["out_dir"], exist_ok=True)
+        out = os.path.join(S["out_dir"], S["file"] + ".mp4")
+        cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+               "-i", "-", "-i", audio, "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+               "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out + ".part.mp4"]
     tmp = out + ".part.mp4"
-    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-           "-i", "-", "-i", audio, "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", tmp]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     Ctx.MEM.clear()
     for fi in range(nfr):
-        pr.stdin.write(frame_at(mod, S, timing, A, fi / FPS, rms, thr, fi).tobytes())
+        pr.stdin.write(frame_at(mod, S, timing, A, fi / FPS, rms, thr, fi, text=not base).tobytes())
     pr.stdin.close(); pr.wait()
     if pr.returncode == 0:
         os.replace(tmp, out)
+    if base:
+        print(f"{out}: {nfr / FPS:.2f} s (solo immagine)")
+        return out
     I, TP = loudness(out)
     print(f"{out}: {nfr / FPS:.2f} s, {I:.1f} LUFS, picco {TP:.1f} dBTP")
     return out
@@ -385,4 +468,4 @@ if __name__ == "__main__":
         ts = [float(x) for x in a[a.index("--test") + 1].split(",")]
         print("\n".join(render(spec, test=ts)))
     else:
-        render(spec, audio_only="--audio-only" in a)
+        render(spec, audio_only="--audio-only" in a, base="--base" in a)

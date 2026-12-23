@@ -15,8 +15,9 @@ SPEC = dict(
           "t6": "E chi prepara il pacchetto? | 11 su 12 | ^ci avevano messo l'omaggio."},
     title=("Un regalo da solo", "o con un omaggio?"), accent="#FFD23F",
     src="Fonte: Weaver, Garcia e Schwarz, Journal of Consumer Research (2012)",
+    src_screen="Fonte: Journal of Consumer Research (2012)",   # one line on screen; authors in the description
     set="/home/claude/assets/sets/gemini_negozio.jpg", tint=("#3a2266", "#100a28"),
-    out_dir="/mnt/user-data/outputs/v5", file="d38_regalo_omaggio", bpm=112)
+    out_dir="/mnt/user-data/outputs/v5", file="d38_regalo_omaggio", bpm=112, sfx=[("t4", 0, 0.81, "cash", 0.26), ("t4", 2, 0.0, "wrong", 0.30), ("t6", 1, 0.05, "click", 0.40), ("t2", 2, 0.25, "paper", 0.30)])
 
 GIFT = P.gift(270, 220, P.RED, P.YELLOW)
 SMALL = P.gift(130, 108, P.GREEN, P.YELLOW)

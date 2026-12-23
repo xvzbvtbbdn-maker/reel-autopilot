@@ -13,8 +13,9 @@ SPEC = dict(
     work="/home/claude/v5/work/d40", stem="d40_regalo_riciclato", lines=D40,
     caps={}, title=("Un regalo che non ti piace:", "riciclarlo o buttarlo?"), accent="#FFD23F",
     src="Fonte: Adams, Flynn e Norton, Psychological Science (2012)",
+    src_screen="Fonte: Psychological Science (2012)",   # one line on screen; authors in the description
     set="/home/claude/assets/sets/gemini_salotto.jpg", tint=("#2a2160", "#0c0a26"),
-    out_dir="/mnt/user-data/outputs/v5", file="d40_regalo_riciclato", bpm=112)
+    out_dir="/mnt/user-data/outputs/v5", file="d40_regalo_riciclato", bpm=112, sfx=[("t4", 0, 0.45, "trash", 0.40), ("t3", 2, 0.0, "correct", 0.30), ("t5", 2, 0.0, "ding", 0.32), ("t6", 1, 0.0, "boing", 0.22)])
 
 UGLY = P.gift(200, 165, (150, 130, 90), (110, 90, 60))     # the gift nobody wanted: dull colours
 GIFT = P.gift(170, 140, P.RED, P.YELLOW)
