@@ -32,6 +32,10 @@ VOICES = {
     # and no voice conversion (which blurred the pronunciation).
     "a2": ("voci/vito_a_ref_sentita.wav",
            "Un regalo, o lo stesso regalo con un omaggio: quale vale di più? Sembra ovvio: più cose, più valore."),
+    # 23/12 21:23 «ancora meno metallica e leggermente più vivace»: the same x1.2 sample made with Praat's PSOLA
+    # (cleaner than the phase vocoder: harmonicity 11.6 against 11.5 dB, 0.994 like the one he heard) + same finish.
+    "a3": ("voci/vito_a_ref_pulita.wav",
+           "Un regalo, o lo stesso regalo con un omaggio: quale vale di più? Sembra ovvio: più cose, più valore."),
 }
 VOICE = os.environ.get("VOICE") or "a"
 REF, REF_TEXT = VOICES[VOICE]
