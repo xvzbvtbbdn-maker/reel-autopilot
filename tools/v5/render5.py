@@ -422,7 +422,8 @@ def film_end(timing):
     end = max(timing["duration"] + 0.3, last + 2.05)
     try:                                         # the text layer may cut the last line later than the script did:
         from hf5 import last_group_t0             # its last group still gets 1.4 s (a long silent tail loses the
-        end = max(end, last_group_t0(timing) - 0.06 + 1.4)   # loop; 25-30 s on average)
+        end = max(end, last_group_t0(timing) - 0.06 + timing.get("last_hold", 1.4))  # loop; 25-30 s on average;
+                                                  # a story's closing line may ask for 2 s: spec last_hold)
     except Exception:  # noqa: BLE001
         pass
     return round(end, 3)
@@ -435,9 +436,23 @@ def mix(spec, work, timing):
     v, _ = sf.read(os.path.join(work, "voice.wav"), dtype="float32")
     n = int(film_end(timing) * SR) + 1
     med = spec.get("theme") == "medievale"
+    mod = spec.get("theme") == "moderno"
+
+    def at(ref):                                 # (beat key, piece, offset s) -> time on the film
+        if not ref:
+            return None
+        k_, j_, off_ = ref
+        for bb in timing["beats"]:
+            if bb["key"] == k_:
+                return bb["pieces"][j_]["t0"] + off_
+        return None
     if med:                                      # original lute, drone and frame drum, with a quiet fire
         import medieval as MV
         m = MV.music(n / SR + 0.5, bpm=spec.get("bpm", 72))[:n]
+        m = np.pad(m, (0, max(0, n - len(m))))
+    elif mod:                                    # 25/12/2026 story series: original suspense score (suspense.py)
+        import suspense as SU
+        m = SU.music(n / SR + 0.1, SR, hb_start=at(spec.get("heartbeat_at")), stop_at=at(spec.get("music_stop")))[:n]
         m = np.pad(m, (0, max(0, n - len(m))))
     else:
         m = A.music(bars=16, bpm=spec.get("bpm", 112))
@@ -465,7 +480,7 @@ def mix(spec, work, timing):
     custom = {(k, i): (off, name, g) for k, i, off, name, g in spec.get("sfx", [])}
     for i, b in enumerate(beats):
         if i > 0:                                # transition: the whoosh peaks on the cut and is gone by the voice
-            name = ("whoosh_low" if med else ("whoosh" if i % 2 else "swipe"))
+            name = spec.get("trans_sfx") or ("whoosh_low" if med else ("whoosh" if i % 2 else "swipe"))
             w = sfx(name).copy()
             pk_ = SFX_PEAK.get(name, float(np.argmax(np.abs(w)) / SR))
             t_start = cut_time(b, i) - pk_
@@ -475,11 +490,19 @@ def mix(spec, work, timing):
                 k0 = max(0, keep - fade)
                 w[k0:keep] *= np.linspace(1.0, 0.0, keep - k0, dtype=np.float32)
                 w[keep:] = 0.0
-            add(w, max(0, t_start), 0.16 if med else 0.32)
+            add(w, max(0, t_start), spec.get("trans_gain", 0.16 if med else 0.32))
         for j, p in enumerate(b["pieces"]):
             if (b["key"], j) in custom:
                 off, name, g = custom[(b["key"], j)]
-                add(sfx(name), p["t0"] + off, g)
+                if off == "punch":               # on the boxed word, when it is said
+                    toks, times = token_time(p, words)
+                    bx = boxed(toks, True)
+                    k = bx.index(True) if True in bx else len(toks) - 1
+                    add(sfx(name), max(p["t0"], times[k] - 0.02), g)
+                else:
+                    add(sfx(name), p["t0"] + off, g)
+            elif p["punch"] and "punch_sfx" in spec and not spec["punch_sfx"]:
+                pass                             # this film puts its own accents (custom sfx) instead
             elif p["punch"]:                     # on the word that gets the yellow box, when it is said
                 toks, times = token_time(p, words)
                 bx = boxed(toks, True)

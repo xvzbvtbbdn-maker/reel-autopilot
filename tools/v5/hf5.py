@@ -136,6 +136,21 @@ THEMES = {
 .w.serif { font-family: "Fraktur"; font-style: normal; font-weight: 400; font-size: 1.1em; }
 '''),
 }
+THEMES["moderno"] = dict(             # 25/12/2026: modern story series («Lo sconosciuto nelle foto»): clean sans, red key words
+    fonts={"inter": "/home/claude/fonts/dl/Inter.ttf"},
+    measure=("/home/claude/fonts/dl/Inter.ttf", b"ExtraBold"), title_measure=("/home/claude/fonts/dl/Inter.ttf", b"Black"),
+    box_ink="#ffffff",
+    css='''
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url(assets/inter.ttf) format("truetype"); }
+.pill { top: 286px; padding: 6px 22px; border-radius: 6px; background: rgba(8, 10, 16, .72); color: #f2f2f2;
+  font: 700 30px/1.25 "Inter"; letter-spacing: .5px; border-left: 5px solid #e0322f; }
+#title div { font-family: "Inter"; font-weight: 900; color: #ffffff; letter-spacing: -1.5px;
+  -webkit-text-stroke: 8px #07080c; text-shadow: 0 0 2px #07080c, 0 6px 0 rgba(0, 0, 0, .55), 0 0 26px rgba(0, 0, 0, .55); }
+#title .t2 { color: #ff4a3d; }
+.cap { font: 800 64px/1.18 "Inter"; letter-spacing: -0.5px; color: #ffffff; }
+.w { -webkit-text-stroke: var(--sw) #06070b; text-shadow: 0 4px 14px rgba(0, 0, 0, .8); }
+.w.box::before { background: #e0322f; border-radius: 8px; box-shadow: 0 5px 0 rgba(0, 0, 0, .55); }
+''')
 THEME = None
 
 

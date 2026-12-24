@@ -583,7 +583,8 @@ def build(spec_path, takes_dir, target=None):
         report.append(f"timbro tonale allineato a {os.path.basename(S['eq_match'])}")
     dst = os.path.join(work, "voice.wav")
     sf.write(dst, v, SR)
-    json.dump(dict(duration=round(len(v) / SR, 3), tempo=tempo, beats=beats),
+    extra = {"last_hold": S["last_hold"]} if S.get("last_hold") else {}    # how long the closing line stays (film_end)
+    json.dump(dict(duration=round(len(v) / SR, 3), tempo=tempo, beats=beats, **extra),
               open(os.path.join(work, "timing.json"), "w"), ensure_ascii=False, indent=1)
     open(os.path.join(work, "takes_report.txt"), "w").write("\n".join(report))
     print("\n".join(report))
