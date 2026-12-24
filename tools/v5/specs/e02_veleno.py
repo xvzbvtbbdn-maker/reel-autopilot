@@ -60,5 +60,9 @@ SPEC = dict(
 NARR = Narrator(POSES, SPEC["work"])
 
 
+SHOW_VITO = False           # 24/12 20:16 Emmanuele: «La volpe lì all'angolo è un po' inutile» → no medallion
+
+
 def scene(key, u, ctx):
-    NARR.scene(key, u, ctx)
+    if SHOW_VITO:
+        NARR.scene(key, u, ctx)
