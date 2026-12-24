@@ -30,5 +30,14 @@
     "structure": "scegli",
     "voce": "vivace",
     "look": "v5hf"
+  },
+  "status": {
+    "youtube": {
+      "id": "GYAHsKblY3c",
+      "url": "https://www.youtube.com/shorts/GYAHsKblY3c",
+      "scheduled_for": "2026-12-25T22:30:00Z",
+      "uploaded_at": "2026-12-24T01:47:35+00:00",
+      "published_at": "2026-12-25T23:30:00+01:00"
+    }
   }
 }
