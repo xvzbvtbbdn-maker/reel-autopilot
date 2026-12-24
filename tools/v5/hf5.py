@@ -123,8 +123,8 @@ THEMES = {
         css='''
 @font-face { font-family: "Cinzel"; font-weight: 400 900; src: url(assets/cinzel.ttf) format("truetype"); }
 @font-face { font-family: "Fraktur"; src: url(assets/fraktur.ttf) format("truetype"); }
-.pill { top: 286px; padding: 7px 26px 6px; border-radius: 6px; background: linear-gradient(#8b2323, #5c1212);
-  color: #f6e7c1; font: 700 27px/1.25 "Cinzel"; letter-spacing: 1.5px; border: 3px solid #d8b25a;
+.pill { top: 282px; padding: 7px 26px 6px; border-radius: 6px; background: linear-gradient(#8b2323, #5c1212);
+  color: #f6e7c1; font: 700 30px/1.25 "Cinzel"; letter-spacing: 1.5px; border: 3px solid #d8b25a;
   box-shadow: 0 4px 0 rgba(20, 8, 2, .55), 0 0 18px rgba(0, 0, 0, .45); }
 #title div { font-family: "Cinzel"; font-weight: 900; color: #f6e7c1; letter-spacing: 0;
   -webkit-text-stroke: 8px #241104; text-shadow: 0 0 2px #241104, 0 6px 0 rgba(26, 12, 3, .6), 0 0 28px rgba(255, 168, 60, .38); }
