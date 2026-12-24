@@ -165,8 +165,9 @@ def shots_frame(S, timing, t):
     f = shot_cam(sh, t)
     prev = shots[j - 1] if j > 0 else None
     since = t - sh["t"]
-    if prev is not None and prev["pic"] == sh["pic"] and since < SHOT_GLIDE:     # glide to the new framing
-        f = lerp_f(shot_cam(prev, sh["t"]), f, smooth(since / SHOT_GLIDE))
+    glide = S.get("glide", SHOT_GLIDE)
+    if prev is not None and prev["pic"] == sh["pic"] and since < glide:          # glide to the new framing
+        f = lerp_f(shot_cam(prev, sh["t"]), f, smooth(since / glide))
     fr = cam_frame(S["pics"][sh["pic"]], f)
     xf = S.get("xfade", 0.30)
     if prev is not None and prev["pic"] != sh["pic"] and since < xf:            # a new picture cross-fades in

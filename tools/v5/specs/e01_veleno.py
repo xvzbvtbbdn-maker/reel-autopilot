@@ -64,7 +64,8 @@ BELL = [("t8", 1, 0.05 + 0.62 * i, "bell", 0.16) for i in range(13)]      # thir
 SPEC = dict(
     work="/home/claude/v5/work/v01", stem="e01_veleno", lines=E01,
     voice="a3", voice_target=40.0, tempo_above=40.5,      # stories: 30-40 s
-    story=True, theme="medievale", bpm=72, xfade=0.30, flicker=0.035, scene_pop=False,
+    story=True, theme="medievale", bpm=82, xfade=0.22, glide=0.42, flicker=0.035, scene_pop=False,
+    pause_comma=0.17, pause_stop=0.21,     # 24/12 20:39 «ritmo leggermente più incalzante» (were 0.24/0.28, bpm 72)
     title=("Chi ha avvelenato", "il re?"), accent="#ECB94C",
     src="Il veleno del re · Puntata 1", src_screen="Il veleno del re · Puntata 1",
     set=PICS[C], pics=PICS, shots=SHOTS,
@@ -83,6 +84,11 @@ NARR = Narrator(POSES, SPEC["work"])
 SHOW_VITO = False           # 24/12 20:16 Emmanuele: «La volpe lì all'angolo è un po' inutile» → no medallion
 
 
+from narrator5 import Host  # noqa: E402
+
+HOST = Host(POSES, SPEC["work"])      # Vito opens the story and asks the closing question
+
+
 def scene(key, u, ctx):
-    if SHOW_VITO:
+    if SHOW_VITO:                     # 24/12 20:39: the host version «non mi piace molto» either → no Vito for now
         NARR.scene(key, u, ctx)

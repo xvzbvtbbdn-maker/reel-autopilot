@@ -45,7 +45,8 @@ POSES = {"hook": ["racconta", "racconta", "sorpreso"], "t1": ["racconta", "indic
 SPEC = dict(
     work="/home/claude/v5/work/v02", stem="e02_veleno", lines=E02,
     voice="a3", voice_target=40.0, tempo_above=40.5,      # stories: 30-40 s
-    story=True, theme="medievale", bpm=72, xfade=0.30, flicker=0.035, scene_pop=False,
+    story=True, theme="medievale", bpm=82, xfade=0.22, glide=0.42, flicker=0.035, scene_pop=False,
+    pause_comma=0.17, pause_stop=0.21,     # 24/12 20:39 «ritmo leggermente più incalzante» (were 0.24/0.28, bpm 72)
     title=("Chiuso", "da dentro"), accent="#ECB94C",
     src="Il veleno del re · Puntata 2", src_screen="Il veleno del re · Puntata 2",
     set=PICS[CA], pics=PICS, shots=SHOTS,
@@ -63,6 +64,11 @@ NARR = Narrator(POSES, SPEC["work"])
 SHOW_VITO = False           # 24/12 20:16 Emmanuele: «La volpe lì all'angolo è un po' inutile» → no medallion
 
 
+from narrator5 import Host  # noqa: E402
+
+HOST = Host(POSES, SPEC["work"])      # Vito opens the story and asks the closing question
+
+
 def scene(key, u, ctx):
-    if SHOW_VITO:
+    if SHOW_VITO:                     # 24/12 20:39: the host version «non mi piace molto» either → no Vito for now
         NARR.scene(key, u, ctx)
