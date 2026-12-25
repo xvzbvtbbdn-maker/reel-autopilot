@@ -1,0 +1,36 @@
+{
+  "id": "s1e02_guarda",
+  "video": "s1e02_guarda.mp4",
+  "cover": "s1e02_guarda.jpg",
+  "duration_s": 33.34,
+  "publish_at": "2026-12-27T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Lo sconosciuto nelle mie foto di famiglia guarda solo me · Puntata 2",
+    "description": "Nella puntata 1 ho trovato lo stesso uomo sullo sfondo di tutte le foto di famiglia, dal mio battesimo alla veglia di mia madre. Ingrandendole ho visto dove guarda, e chi guarda lui. Poi ho portato le foto a mio padre.\n\nLo sconosciuto nelle foto · puntata 2 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 2,
+    "method": "content-engine"
+  }
+}
