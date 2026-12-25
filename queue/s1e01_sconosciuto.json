@@ -31,5 +31,14 @@
     "look": "v5hf-moderno",
     "series": "lo_sconosciuto_nelle_foto",
     "episode": 1
+  },
+  "status": {
+    "youtube": {
+      "id": "kfFYhnqITQE",
+      "url": "https://www.youtube.com/shorts/kfFYhnqITQE",
+      "scheduled_for": "2026-12-27T17:30:00Z",
+      "uploaded_at": "2026-12-25T21:30:36+00:00",
+      "published_at": "2026-12-27T18:30:00+01:00"
+    }
   }
 }
