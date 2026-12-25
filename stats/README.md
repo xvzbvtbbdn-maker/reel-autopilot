@@ -1,18 +1,19 @@
 # Numeri dei reel
 
-Aggiornato: 2026-12-24 22:00 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2026-12-25 12:17 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
 | Reel | Dove | Pubblicato | Visualizz. | Coinvolte | % coinvolte | Visione media | % visto | Like | Commenti | Condiv. | Salvati | Prova |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [d41_cinque_dollari](https://www.youtube.com/shorts/fFdiGg_C1wE) | YouTube | 2026-12-26 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S6 |
 | [d40_regalo_riciclato](https://www.youtube.com/shorts/jc7jbjVANMs) | YouTube | 2026-12-26 18:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S6 |
 | [d39_carne_magra](https://www.youtube.com/shorts/GYAHsKblY3c) | YouTube | 2026-12-25 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S6 |
 | [d38_regalo_omaggio](https://www.youtube.com/shorts/IJ55TOfm3k0) | YouTube | 2026-12-25 18:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S6 |
 | [d37_jingle_spazio](https://www.youtube.com/shorts/kbN6vSuEEg8) | YouTube | 2026-12-24 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S6 |
 | [d36_carta_regalo](https://www.youtube.com/shorts/uZ9EXxvesRM) | YouTube | 2026-12-24 18:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S6 |
 | [d35_regalo_prezzo](https://www.youtube.com/shorts/pJJ8srfXLeo) | YouTube | 2026-12-23 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S6 |
-| [d34_babbo_rosso](https://www.youtube.com/shorts/lyJnc8iTK7I) | YouTube | 2026-12-23 18:30 | 4 | – | – | – | – | 0 | 0 | – | – | A short S6 |
+| [d34_babbo_rosso](https://www.youtube.com/shorts/lyJnc8iTK7I) | YouTube | 2026-12-23 18:30 | 10 | – | – | – | – | 0 | 0 | – | – | A short S6 |
 | [d33_tazza_7_3](https://www.youtube.com/shorts/K83au_mVtys) | YouTube | 2026-12-22 23:30 | 1 | 0 | – | 0.0 s | 0.0% | 0 | 0 | 0 | – | A short S4 |
 | [d32_ultimatum](https://www.youtube.com/shorts/ixvEFdSETHQ) | YouTube | 2026-12-22 18:30 | 0 | 0 | – | 0.0 s | 0.0% | 0 | 0 | 0 | – | A short S6 |
 | [d29_palestra_abbonamento](https://www.youtube.com/shorts/06rW4p_QUM0) | YouTube | 2026-12-20 23:30 | 3 | 1 | 33.3% | 37.0 s | 155.5% | 0 | 0 | 0 | – | A short S6 |
@@ -34,4 +35,4 @@ Aggiornato: 2026-12-24 22:00 (UTC). Si aggiorna da solo due volte al giorno.
 | [d13_second_chocolate](https://www.youtube.com/shorts/DR6PRhhidjY) | YouTube | 2026-12-10 17:31 | 13 | 1 | 7.7% | 49.0 s | 101.0% | 1 | 0 | 0 | – | B standard S1 |
 | [d12_blockbuster_netflix](https://www.youtube.com/shorts/LsBqB9FUlD4) | YouTube | 2026-12-09 17:32 | 0 | 0 | – | 0.0 s | 0.0% | 0 | 0 | 0 | – | A standard S6 |
 
-**Attenzione, video non pubblici:** d40_regalo_riciclato (private), d39_carne_magra (private), d38_regalo_omaggio (private), d37_jingle_spazio (private)
+**Attenzione, video non pubblici:** d41_cinque_dollari (private), d40_regalo_riciclato (private), d39_carne_magra (private), d38_regalo_omaggio (private)
