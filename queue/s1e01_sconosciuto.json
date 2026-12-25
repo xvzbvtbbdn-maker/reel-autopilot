@@ -1,0 +1,35 @@
+{
+  "id": "s1e01_sconosciuto",
+  "video": "s1e01_sconosciuto.mp4",
+  "cover": "s1e01_sconosciuto.jpg",
+  "duration_s": 33.26,
+  "publish_at": "2026-12-27T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "In ogni foto della mia vita c'è lo stesso sconosciuto · Puntata 1",
+    "description": "Mia madre ci ha lasciato una scatola di foto. In tutte, sullo sfondo, c'è lo stesso uomo: al battesimo, alla comunione, al diploma, alla laurea. Ventidue anni, e nessuno l'aveva mai notato. Fino alla foto della veglia.\n\nLo sconosciuto nelle foto · puntata 1 di 12. La puntata 2 esce il 27 dicembre alle 23:30.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 1
+  }
+}
