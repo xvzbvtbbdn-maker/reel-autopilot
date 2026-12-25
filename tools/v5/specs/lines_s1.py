@@ -15,3 +15,16 @@ S1E01 = {
     "t4": "Poi mia cugina mi manda le foto della veglia di stasera.",
     "cta": "Lui è sulla porta. | Più vicino che mai. | ^E stavolta guarda dritto in camera.",
 }
+
+
+# Puntata 2 «Guarda me» (25/12/2026): content-engine (ECC) + brand-voice, critica di Gemini integrata
+# (ep02_content_engine.md). Idea unica: lo sconosciuto non guarda la festa, guarda Luca; alla comunione la madre guarda lui.
+S1E02 = {
+    "hook": "Ho ingrandito trenta foto di famiglia. | In nessuna lo sconosciuto guarda la festa. | ^Guarda me.",
+    "t1": "Battesimo: guarda me, in braccio a mia madre. | Diploma: guarda me, dall'altra parte della strada. | "
+          "Laurea: l'obiettivo è puntato su di me. | ^Solo su di me.",
+    "t2": "Poi la comunione. | Lui guarda me, come sempre. | Ma in questa foto qualcuno guarda lui. | ^Mia madre.",
+    "t3": "Ventidue anni di foto. | Mai indicato, mai nominato. | ^Chi era, lei lo sapeva.",
+    "t4": "Stanotte ho svegliato mio padre e gli ho messo le foto davanti.",
+    "cta": "Le ha guardate una per una. | Poi è diventato bianco. | ^«Buttale.»",
+}

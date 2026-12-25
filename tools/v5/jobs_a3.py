@@ -16,7 +16,7 @@ m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
 S = m.SPEC
 runs = int(sys.argv[2]) if len(sys.argv) > 2 else 4
 keys = list(S["lines"])
-say = lambda s: re.sub(r"\s+", " ", s.replace("|", " ").replace("^", "")).strip()
+say = lambda s: re.sub(r"\s+", " ", s.replace("|", " ").replace("^", "").replace("«", "").replace("»", "")).strip()
 for k in range(runs):
     part = keys[k::runs]
     if not part:

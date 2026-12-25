@@ -206,10 +206,93 @@ def draw_glint(fr, X, Y, size, a, rot=0.0):
         fr[ya:yb, xa:xb] = cv2.add(fr[ya:yb, xa:xb], g[ya - y0:yb - y0, xa - x0:xb - x0])
 
 
+MARK_RED, MARK_LIGHT = (232, 46, 40), (255, 238, 186)
+
+
+def _blend_layer(fr, draw, alpha):
+    """draws on a copy and blends it in (cv2 has no per-shape alpha)"""
+    if alpha <= 0:
+        return
+    lay = fr.copy()
+    draw(lay)
+    cv2.addWeighted(lay, alpha, fr, 1 - alpha, 0, dst=fr)
+
+
+def draw_marks(S, sh, f, fr, u):
+    """«investigation» marks on a story shot (25/12/2026, puntata 2): rings around faces and a dashed line that draws
+    itself from one face to another. Picture coordinates, so they follow the camera. Each mark:
+      ("ring", px, py, r, colour, t_on)                    r = radius as a fraction of the picture width
+      ("line", px1, py1, px2, py2, colour, t_on, dur)      draws from 1 to 2 in dur seconds, then a small dot at 2
+    t_on is in seconds from the start of the shot; a negative t_on means «already there»."""
+    path = S["pics"][sh["pic"]]
+    for m in sh["x"].get("marks", ()):
+        if m[0] == "ring":
+            _, px, py, r, col, t_on = m
+            k = smooth((u - t_on) / 0.22) if t_on >= 0 else 1.0
+            if k <= 0:
+                continue
+            X, Y = cam_point(path, f, px, py)
+            X2, _ = cam_point(path, f, px + r, py)
+            R = abs(X2 - X) * (1.0 + 0.35 * (1 - k))
+            c = (int(X * 16), int(Y * 16))
+            rr = int(R * 16)
+
+            def ring(lay, c=c, rr=rr, col=col):
+                cv2.circle(lay, c, rr, (10, 10, 12), 15, cv2.LINE_AA, 4)
+                cv2.circle(lay, c, rr, col, 8, cv2.LINE_AA, 4)
+            _blend_layer(fr, ring, k)
+        elif m[0] == "line":
+            _, px1, py1, px2, py2, col, t_on, dur = m
+            e = smooth((u - t_on) / dur) if t_on >= 0 else 1.0
+            if e <= 0:
+                continue
+            X1, Y1 = cam_point(path, f, px1, py1)
+            X2, Y2 = cam_point(path, f, px2, py2)
+            L = math.hypot(X2 - X1, Y2 - Y1)
+            if L < 1:
+                continue
+            ux, uy = (X2 - X1) / L, (Y2 - Y1) / L
+            pad = 0.0
+            for mm in sh["x"].get("marks", ()):           # start and end outside the rings
+                if mm[0] == "ring":
+                    RX, RY = cam_point(path, f, mm[1], mm[2])
+                    RR = abs(cam_point(path, f, mm[1] + mm[3], mm[2])[0] - RX)
+                    if math.hypot(RX - X1, RY - Y1) < 2:
+                        X1, Y1 = X1 + ux * (RR + 10), Y1 + uy * (RR + 10)
+                    if math.hypot(RX - X2, RY - Y2) < 2:
+                        pad = RR + 10
+            L = math.hypot(X2 - X1, Y2 - Y1) - pad
+            if L <= 0:
+                continue
+            seg, gap = 26.0, 16.0
+            drawn = L * e
+
+            def line(lay, X1=X1, Y1=Y1, ux=ux, uy=uy, drawn=drawn, col=col):
+                d = 0.0
+                while d < drawn:
+                    a, b = d, min(d + seg, drawn)
+                    p1 = (int((X1 + ux * a) * 16), int((Y1 + uy * a) * 16))
+                    p2 = (int((X1 + ux * b) * 16), int((Y1 + uy * b) * 16))
+                    cv2.line(lay, p1, p2, (10, 10, 12), 14, cv2.LINE_AA, 4)
+                    cv2.line(lay, p1, p2, col, 7, cv2.LINE_AA, 4)
+                    d += seg + gap
+                if drawn >= L - 1:                       # arrived: a small arrow head
+                    tip = (X1 + ux * L, Y1 + uy * L)
+                    for sgn in (1, -1):
+                        bx = tip[0] - ux * 30 + sgn * uy * 18
+                        by = tip[1] - uy * 30 - sgn * ux * 18
+                        cv2.line(lay, (int(tip[0] * 16), int(tip[1] * 16)), (int(bx * 16), int(by * 16)),
+                                 (10, 10, 12), 14, cv2.LINE_AA, 4)
+                        cv2.line(lay, (int(tip[0] * 16), int(tip[1] * 16)), (int(bx * 16), int(by * 16)),
+                                 col, 7, cv2.LINE_AA, 4)
+            _blend_layer(fr, line, min(1.0, 0.25 + e))
+
+
 def shot_fx(S, sh, f, fr, t):
     x, u = sh["x"], t - sh["t"]
-    if x.get("desat"):                           # «impallidisce»: the colour drains out
-        k = x["desat"] * smooth(u / 0.5)
+    if x.get("desat"):                           # «impallidisce»: the colour drains out (desat0: already drained)
+        k0 = x.get("desat0", 0.0)
+        k = k0 + (x["desat"] - k0) * smooth(u / 0.5)
         g = cv2.cvtColor(cv2.cvtColor(fr, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB)
         g = cv2.add(g, np.full_like(g, 14))
         cv2.addWeighted(fr, 1 - k, g, k, 0, dst=fr)
@@ -220,6 +303,8 @@ def shot_fx(S, sh, f, fr, t):
             X, Y = cam_point(S["pics"][sh["pic"]], f, px, py)
             tw = 0.85 + 0.15 * math.sin(2 * math.pi * 3.1 * t)
             draw_glint(fr, X, Y, size * (0.55 + 0.45 * a) * tw, a, rot=25 * t)
+    if x.get("marks"):                           # drawn last: the marks keep their colour on a drained picture
+        draw_marks(S, sh, f, fr, u)
 
 
 @functools.lru_cache(maxsize=24)
@@ -477,7 +562,9 @@ def mix(spec, work, timing):
     beats = timing["beats"]
     from hf5 import boxed, token_time        # the text layer decides which word is boxed and when it is said
     words = [w for bb in beats for w in bb["words"]]
-    custom = {(k, i): (off, name, g) for k, i, off, name, g in spec.get("sfx", [])}
+    custom = {}                                  # (beat, piece) -> [(offset, name, gain), ...]: several per piece
+    for k, i, off, name, g in spec.get("sfx", []):
+        custom.setdefault((k, i), []).append((off, name, g))
     for i, b in enumerate(beats):
         if i > 0:                                # transition: the whoosh peaks on the cut and is gone by the voice
             name = spec.get("trans_sfx") or ("whoosh_low" if med else ("whoosh" if i % 2 else "swipe"))
@@ -493,14 +580,14 @@ def mix(spec, work, timing):
             add(w, max(0, t_start), spec.get("trans_gain", 0.16 if med else 0.32))
         for j, p in enumerate(b["pieces"]):
             if (b["key"], j) in custom:
-                off, name, g = custom[(b["key"], j)]
-                if off == "punch":               # on the boxed word, when it is said
-                    toks, times = token_time(p, words)
-                    bx = boxed(toks, True)
-                    k = bx.index(True) if True in bx else len(toks) - 1
-                    add(sfx(name), max(p["t0"], times[k] - 0.02), g)
-                else:
-                    add(sfx(name), p["t0"] + off, g)
+                for off, name, g in custom[(b["key"], j)]:
+                    if off == "punch":           # on the boxed word, when it is said
+                        toks, times = token_time(p, words)
+                        bx = boxed(toks, True)
+                        k = bx.index(True) if True in bx else len(toks) - 1
+                        add(sfx(name), max(p["t0"], times[k] - 0.02), g)
+                    else:
+                        add(sfx(name), p["t0"] + off, g)
             elif p["punch"] and "punch_sfx" in spec and not spec["punch_sfx"]:
                 pass                             # this film puts its own accents (custom sfx) instead
             elif p["punch"]:                     # on the word that gets the yellow box, when it is said
