@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, "/home/claude/v5")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lines_s1 import S1E02  # noqa: E402
+from lines_s1 import CAPS_S1E02, S1E02  # noqa: E402
 
 HI = "/home/claude/assets/sconosciuto/hi/"
 FALLBACK = {"cucina": "studio", "mani": "studio", "giorgio": "viso", "ritratto": "veglia"}
@@ -55,6 +55,7 @@ def line(a, b, col=RED, t_on=0.10, dur=0.45):
 
 
 ON = -1.0                                             # already on screen
+OUT_TOP, OUT_BTN = "/home/claude/assets/sconosciuto/outro/top_3.png", "/home/claude/assets/sconosciuto/outro/button.png"
 SHOTS = {
     "hook": [(0, "compleanno", (0.48, 0.50, 1.04), (0.47, 0.51, 1.07), {"marks": [ring(GATE, 0.05, t_on=0.25)]}),
              (1, None, (0.47, 0.51, 1.07), (0.48, 0.52, 1.09),                      # the line lands before «Guarda me»
@@ -88,6 +89,12 @@ SHOTS = {
              {"desat": 0.40}),
             (2, None, at(FACE[0], 0.42, 1.45, 640), at(FACE[0], 0.42, 1.75, 640),        # «Buttale.»
              {"desat0": 0.40, "desat": 0.60})],
+    # 26/12: closing block (see puntata 1)
+    "outro": [(0, None, at(FACE[0], 0.42, 1.75, 640), at(FACE[0], 0.42, 1.86, 640),
+               {"desat0": 0.60, "desat": 0.65, "dim": 0.50, "cards": [(OUT_TOP, 540, 730, 0.05, False)]}),
+              (1, None, at(FACE[0], 0.42, 1.86, 640), at(FACE[0], 0.42, 1.95, 640),
+               {"desat0": 0.65, "desat": 0.65, "dim0": 0.50, "dim": 0.50,
+                "cards": [(OUT_TOP, 540, 730, ON, False), (OUT_BTN, 540, 935, 0.06, True)]})],
 }
 
 SPEC = dict(
@@ -98,7 +105,10 @@ SPEC = dict(
     title=("", ""), accent="#ff4a3d",
     src="Lo sconosciuto nelle foto · 2", src_screen="Lo sconosciuto nelle foto · 2",
     set=PICS["compleanno"], pics=PICS, shots=SHOTS,
-    heartbeat_at=("t3", 0, 0.0), music_stop=("cta", 2, -0.08), last_hold=2.1,
+    heartbeat_at=("t3", 0, 0.0), music_stop=("cta", 2, -0.08), last_hold=2.0,
+    caps=CAPS_S1E02, gap_after={"cta": 1.0},            # 26/12: 1 s of silence after «Buttale.»
+    force={"hook": "s1e02__hook_p_take3.wav", "t1": "s1e02__t1_v_take3.wav", "t2": "s1e02__t2_p_take1.wav",
+           "t3": "s1e02__t3_p_take2.wav", "t4": "s1e02__t4_v_take3.wav", "cta": "s1e02__cta_p_take1.wav"},
     music_gain=0.22, duck=0.50, trans_sfx="whoosh_soft", trans_gain=0.20, punch_sfx=None,
     sfx=[("hook", 0, 0.0, "sting", 0.32), ("hook", 0, 0.15, "click", 0.22), ("hook", 2, 0.0, "whoosh_soft", 0.20),
          ("hook", 2, "punch", "heart", 0.38),
@@ -106,7 +116,8 @@ SPEC = dict(
          ("t1", 3, "punch", "heart", 0.34),
          ("t2", 0, 0.0, "shutter", 0.42), ("t2", 2, 0.45, "heart", 0.40), ("t2", 3, "punch", "swell_dark", 0.32),
          ("t3", 2, "punch", "heart", 0.38),
-         ("cta", 0, 0.05, "page", 0.30), ("cta", 2, "punch", "boom", 0.60)],
+         ("cta", 0, 0.05, "page", 0.30), ("cta", 2, "punch", "boom", 0.60),
+         ("outro", 0, 0.0, "sting", 0.24), ("outro", 1, -0.04, "click", 0.22)],
     out_dir="/home/claude/serie/render", file="s1e02_guarda",
 )
 

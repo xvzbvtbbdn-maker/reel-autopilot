@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, "/home/claude/v5")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lines_s1 import S1E01  # noqa: E402
+from lines_s1 import CAPS_S1E01, S1E01  # noqa: E402
 
 HI = "/home/claude/assets/sconosciuto/hi/"
 
@@ -44,6 +44,7 @@ CARD = (0.545, 0.48)          # Marta's notification (telefono_x)
 DOOR = (0.61, 0.31)           # Riccardo in the doorway (veglia)
 
 # (piece, picture or None = same as before, framing at the start, framing at the end[, effects]); framing = (x, y, zoom)
+OUT_TOP, OUT_BTN = "/home/claude/assets/sconosciuto/outro/top_2.png", "/home/claude/assets/sconosciuto/outro/button.png"
 SHOTS = {
     "hook": [(0, "compleanno", (0.50, 0.50, 1.04), (0.44, 0.47, 1.18)),
              (1, None, at(*GATE, 2.30, 600), at(*GATE, 2.65, 600))],                # «Guarda lo sfondo»
@@ -63,6 +64,13 @@ SHOTS = {
     "cta": [(0, "veglia", (0.50, 0.48, 1.04), at(0.59, 0.31, 1.40, 600)),
             (1, None, at(*DOOR, 2.10, 620), at(*DOOR, 2.35, 620)),
             (2, None, at(*DOOR, 3.10, 640), at(*DOOR, 3.60, 640), {"desat": 0.35})],
+    # 26/12: closing block. The picture keeps creeping in, darkens; «CONTINUA / PUNTATA 2» rises in, the follow
+    # button pops on «segui il profilo» (outro_card.py)
+    "outro": [(0, None, at(*DOOR, 3.60, 640), at(*DOOR, 3.75, 640),
+               {"desat0": 0.35, "desat": 0.50, "dim": 0.50, "cards": [(OUT_TOP, 540, 730, 0.05, False)]}),
+              (1, None, at(*DOOR, 3.75, 640), at(*DOOR, 3.86, 640),
+               {"desat0": 0.50, "desat": 0.50, "dim0": 0.50, "dim": 0.50,
+                "cards": [(OUT_TOP, 540, 730, -1.0, False), (OUT_BTN, 540, 935, 0.06, True)]})],
 }
 
 SHUTTER = [("t2", i, 0.0, "shutter", 0.42) for i in range(4)]
@@ -75,12 +83,16 @@ SPEC = dict(
     title=("", ""), accent="#ff4a3d",
     src="Lo sconosciuto nelle foto · 1", src_screen="Lo sconosciuto nelle foto · 1",
     set=PICS["compleanno"], pics=PICS, shots=SHOTS,
-    heartbeat_at=("t3", 0, 0.0), music_stop=("cta", 2, -0.08), last_hold=2.1,   # the cliffhanger line stays 2 s
+    heartbeat_at=("t3", 0, 0.0), music_stop=("cta", 2, -0.08), last_hold=2.0,   # the end card stays ~1 s
+    caps=CAPS_S1E01, gap_after={"cta": 1.0},            # 26/12: 1 s of silence after the cliffhanger
+    force={"hook": "s1e01__hook_p_take3.wav", "t1": "s1e01__t1_p_take3.wav", "t2": "s1e01__t2_p_take3.wav",
+           "t3": "s1e01__t3_v_take2.wav", "t4": "s1e01__t4_p_take3.wav", "cta": "s1e01__cta_v_take1.wav"},
     music_gain=0.22, duck=0.50, trans_sfx="whoosh_soft", trans_gain=0.20, punch_sfx=None,
     sfx=[("hook", 0, 0.0, "sting", 0.32), ("hook", 1, 0.0, "heart", 0.38), ("t1", 1, 0.0, "page", 0.35),
          ("t1", 3, 0.0, "swell_dark", 0.30)] + SHUTTER +
         [("t2", 4, "punch", "shutter", 0.45), ("t3", 2, "punch", "heart", 0.40), ("t4", 0, 0.05, "phone_buzz", 0.13),
-         ("cta", 2, "punch", "boom", 0.60)],
+         ("cta", 2, "punch", "boom", 0.60),
+         ("outro", 0, 0.0, "sting", 0.24), ("outro", 1, -0.04, "click", 0.22)],
     out_dir="/home/claude/serie/render", file="s1e01_sconosciuto",
 )
 

@@ -5,6 +5,21 @@ e alla scatola della bibbia; «per quando non ci sarò più» al posto di «per 
 | = pezzo di sottotitolo, ^ = parola chiave evidenziata."""
 
 # ^ at the start of a piece = key piece: its last word gets the red box (hf5.boxed)
+
+# 26/12/2026 (Emmanuele): every episode ends with the same closing block, so people know the story goes on and follow
+# the profile: a beat of silence after the cliffhanger (spec gap_after), then «Se vuoi sapere <domanda>, segui il profilo
+# per la puntata <N+1>.» over the end card «CONTINUA / PUNTATA N+1 / + Segui il profilo» (outro_card.py, render5 cards).
+# The number is spoken in words and shown as a digit (spec caps). Puntata 12 will need its own ending.
+NUM_IT = {2: "due", 3: "tre", 4: "quattro", 5: "cinque", 6: "sei", 7: "sette", 8: "otto", 9: "nove", 10: "dieci",
+          11: "undici", 12: "dodici"}
+
+
+def outro(question, nxt):
+    """(spoken line, caption line) of the closing block before puntata nxt"""
+    return (f"Se vuoi sapere {question}, | ^segui il profilo | per la puntata {NUM_IT[nxt]}.",
+            f"Se vuoi sapere {question}, | ^segui il profilo | per la puntata {nxt}.")
+
+
 S1E01 = {
     "hook": "^In ogni foto della mia vita c'è lo stesso sconosciuto. | ^Guarda lo sfondo.",
     "t1": "Mia madre se n'è andata due giorni fa. | Ci ha lasciato una scatola di foto. | Sopra, di suo pugno: | "
@@ -28,3 +43,8 @@ S1E02 = {
     "t4": "Stanotte ho svegliato mio padre e gli ho messo le foto davanti.",
     "cta": "Le ha guardate una per una. | Poi è diventato bianco. | ^«Buttale.»",
 }
+
+# closing blocks (26/12/2026): the question is the one the cliffhanger leaves open
+S1E01["outro"], _c1 = outro("chi è", 2)
+S1E02["outro"], _c2 = outro("perché", 3)
+CAPS_S1E01, CAPS_S1E02 = {"outro": _c1}, {"outro": _c2}

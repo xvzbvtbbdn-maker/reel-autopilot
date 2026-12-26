@@ -305,6 +305,35 @@ def shot_fx(S, sh, f, fr, t):
             draw_glint(fr, X, Y, size * (0.55 + 0.45 * a) * tw, a, rot=25 * t)
     if x.get("marks"):                           # drawn last: the marks keep their colour on a drained picture
         draw_marks(S, sh, f, fr, u)
+    if x.get("dim"):                             # 26/12/2026 series end card: the picture darkens under it
+        k0 = x.get("dim0", 0.0)
+        k = k0 + (x["dim"] - k0) * smooth(u / 0.45)
+        if k > 0:
+            cv2.addWeighted(fr, 1.0 - k, fr, 0.0, 0, dst=fr)
+    for path, cx, cy, t_on, pop in x.get("cards", []):     # (png, centre x, centre y, start s, pop): t_on < 0 = on
+        draw_card(fr, path, cx, cy, 99.0 if t_on < 0 else u - t_on, pop)
+
+
+@functools.lru_cache(maxsize=8)
+def card_img(path):
+    return Image.open(path).convert("RGBA")
+
+
+def draw_card(fr, path, cx, cy, v, pop=False):
+    """a piece of the end card (outro_card.py): it fades in rising 28 px, or pops in (the follow button)"""
+    if v < 0:
+        return
+    im = card_img(path)
+    dy = 0
+    if pop:
+        s = 0.80 + 0.20 * ease_back(v / 0.30)
+        al = smooth(v / 0.10)
+        if abs(s - 1.0) > 1e-3:
+            im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
+    else:
+        al = smooth(v / 0.40)
+        dy = int(round(28 * (1 - ease_out(v / 0.40))))
+    blend(fr, im, int(cx - im.width / 2), int(cy - im.height / 2 + dy), al)
 
 
 @functools.lru_cache(maxsize=24)

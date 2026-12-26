@@ -575,6 +575,7 @@ def build(spec_path, takes_dir, target=None):
         gap = GAP if key != keys[-1] else 0.12
         if S.get("pause_shape") and key != keys[-1]:     # the take is cut to its speech: the whole pause is here
             gap = S.get("pause_stop", 0.32) if re.search(r"[.?!…]\W*$", line.strip()) else S.get("pause_comma", 0.28)
+        gap = S.get("gap_after", {}).get(key, gap)   # 26/12: a beat of silence before a series' closing block
         track.append(np.zeros(int(gap * SR), np.float32))
         t += dur + gap
     v = np.concatenate(track)
