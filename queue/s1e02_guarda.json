@@ -32,5 +32,14 @@
     "series": "lo_sconosciuto_nelle_foto",
     "episode": 2,
     "method": "content-engine"
+  },
+  "status": {
+    "youtube": {
+      "id": "T2E0HfHrN6A",
+      "url": "https://www.youtube.com/shorts/T2E0HfHrN6A",
+      "scheduled_for": "2026-12-27T22:30:00Z",
+      "uploaded_at": "2026-12-26T01:36:51+00:00",
+      "published_at": "2026-12-27T23:30:00+01:00"
+    }
   }
 }
