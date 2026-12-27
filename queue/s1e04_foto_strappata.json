@@ -32,5 +32,14 @@
     "series": "lo_sconosciuto_nelle_foto",
     "episode": 4,
     "method": "storia-perfetta"
+  },
+  "status": {
+    "youtube": {
+      "id": "P-vxqviGhio",
+      "url": "https://www.youtube.com/shorts/P-vxqviGhio",
+      "scheduled_for": "2026-12-28T17:30:00Z",
+      "uploaded_at": "2026-12-27T21:01:24+00:00",
+      "published_at": "2026-12-28T18:30:00+01:00"
+    }
   }
 }
