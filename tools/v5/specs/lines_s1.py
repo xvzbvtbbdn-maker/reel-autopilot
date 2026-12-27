@@ -48,3 +48,12 @@ S1E02 = {
 S1E01["outro"], _c1 = outro("chi è", 2)
 S1E02["outro"], _c2 = outro("perché", 3)
 CAPS_S1E01, CAPS_S1E02 = {"outro": _c1}, {"outro": _c2}
+
+# 27/12/2026 (Emmanuele: «si deve capire che sono puntate, che sono collegate»): from puntata 2 on, the episode opens
+# with a reminder of the previous one, in the TV form «Nella puntata precedente: <una riga>», read over the last
+# picture of the previous episode in black and white (spec shots «recap»); the hook follows in colour.
+def recap(text):
+    return f"Nella puntata precedente: | {text}"
+
+
+S1E02 = {"recap": recap("lo stesso sconosciuto | in tutte le mie foto."), **S1E02}

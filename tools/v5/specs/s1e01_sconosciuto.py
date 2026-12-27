@@ -82,6 +82,7 @@ SPEC = dict(
     pause_comma=0.17, pause_stop=0.21,                  # the tighter pace asked on 24/12 20:39
     title=("", ""), accent="#ff4a3d",
     src="Lo sconosciuto nelle foto · 1", src_screen="Lo sconosciuto nelle foto · 1",
+    series=("Lo sconosciuto nelle foto", 1),          # 27/12: big «PUNTATA 1» badge (hf5)
     set=PICS["compleanno"], pics=PICS, shots=SHOTS,
     heartbeat_at=("t3", 0, 0.0), music_stop=("cta", 2, -0.08), last_hold=2.0,   # the end card stays ~1 s
     caps=CAPS_S1E01, gap_after={"cta": 1.0},            # 26/12: 1 s of silence after the cliffhanger

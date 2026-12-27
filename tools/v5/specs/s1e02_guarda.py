@@ -56,7 +56,15 @@ def line(a, b, col=RED, t_on=0.10, dur=0.45):
 
 ON = -1.0                                             # already on screen
 OUT_TOP, OUT_BTN = "/home/claude/assets/sconosciuto/outro/top_3.png", "/home/claude/assets/sconosciuto/outro/button.png"
+RIC = (0.61, 0.318)                                   # veglia: Riccardo in the doorway (the end of puntata 1)
 SHOTS = {
+    # 27/12: «Nella puntata precedente»: the last picture of puntata 1, same framing, pulling back in black and
+    # white; a ring on him, then the christening with the ring on the boy at the door. Colour comes back on the hook
+    "recap": [(0, "veglia", at(*RIC, 3.60, 640), at(*RIC, 2.70, 640), {"desat0": 0.90, "desat": 0.90}),
+              (1, None, at(*RIC, 2.70, 640), at(*RIC, 2.50, 640),
+               {"desat0": 0.90, "desat": 0.90, "marks": [ring(RIC, 0.032, t_on=0.05)]}),
+              (2, "battesimo", (0.50, 0.50, 1.00), (0.49, 0.50, 1.03),
+               {"desat0": 0.90, "desat": 0.90, "marks": [ring(BOY, 0.045, t_on=0.10)]})],
     "hook": [(0, "compleanno", (0.48, 0.50, 1.04), (0.47, 0.51, 1.07), {"marks": [ring(GATE, 0.05, t_on=0.25)]}),
              (1, None, (0.47, 0.51, 1.07), (0.48, 0.52, 1.09),                      # the line lands before «Guarda me»
               {"marks": [ring(GATE, 0.05, t_on=ON), line(GATE, KID6, t_on=1.55, dur=0.50)]}),
@@ -104,13 +112,15 @@ SPEC = dict(
     pause_comma=0.17, pause_stop=0.21,
     title=("", ""), accent="#ff4a3d",
     src="Lo sconosciuto nelle foto · 2", src_screen="Lo sconosciuto nelle foto · 2",
+    series=("Lo sconosciuto nelle foto", 2),          # 27/12: big «PUNTATA 2» badge (hf5)
     set=PICS["compleanno"], pics=PICS, shots=SHOTS,
     heartbeat_at=("t3", 0, 0.0), music_stop=("cta", 2, -0.08), last_hold=2.0,
-    caps=CAPS_S1E02, gap_after={"cta": 1.0},            # 26/12: 1 s of silence after «Buttale.»
+    caps=CAPS_S1E02, gap_after={"recap": 0.30, "cta": 1.0},            # 26/12: 1 s of silence after «Buttale.»
     force={"hook": "s1e02__hook_p_take3.wav", "t1": "s1e02__t1_v_take3.wav", "t2": "s1e02__t2_p_take1.wav",
            "t3": "s1e02__t3_p_take2.wav", "t4": "s1e02__t4_v_take3.wav", "cta": "s1e02__cta_p_take1.wav"},
     music_gain=0.22, duck=0.50, trans_sfx="whoosh_soft", trans_gain=0.20, punch_sfx=None,
-    sfx=[("hook", 0, 0.0, "sting", 0.32), ("hook", 0, 0.15, "click", 0.22), ("hook", 2, 0.0, "whoosh_soft", 0.20),
+    sfx=[("recap", 0, 0.0, "sting", 0.32), ("recap", 1, 0.0, "click", 0.18), ("recap", 2, 0.0, "shutter", 0.20),
+         ("hook", 0, 0.15, "click", 0.22), ("hook", 2, 0.0, "whoosh_soft", 0.20),
          ("hook", 2, "punch", "heart", 0.38),
          ("t1", 0, 0.0, "shutter", 0.42), ("t1", 1, 0.0, "shutter", 0.42), ("t1", 2, 0.0, "shutter", 0.42),
          ("t1", 3, "punch", "heart", 0.34),

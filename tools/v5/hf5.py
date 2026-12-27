@@ -378,6 +378,17 @@ def build(spec_path):
     title1, title2 = (html.escape(x) for x in S["title"])
     tsize = title_size(S["title"])
     src = html.escape(S.get("src_screen") or S["src"])
+    # 27/12/2026 (Emmanuele: «si deve capire che sono puntate, che sono collegate»): a series gets a big badge,
+    # red «PUNTATA N» + the series name, for the whole video; it pops in big at the start, then settles
+    series = S.get("series")
+    if series:
+        pill = (f'<div class="pill series"><span class="ep">PUNTATA {series[1]}</span>'
+                f'<span class="st">{html.escape(series[0].upper())}</span></div>')
+        js.insert(0, 'tl.fromTo(".pill.series", { opacity: 0, scale: 0.55 }, '
+                     '{ opacity: 1, scale: 1.12, duration: 0.45, ease: "back.out(2.2)" }, 0.06);\n'
+                     'tl.to(".pill.series", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 2.0);')
+    else:
+        pill = f'<div class="pill">{src}</div>'
     accent = S.get("accent", "#FFD23F")
     page = f'''<!doctype html>
 <html><head><meta charset="utf-8">
@@ -409,6 +420,13 @@ html, body {{ margin: 0; padding: 0; background: #000; }}
   opacity: var(--bo); transform: scaleX(var(--bx)); }}
 .w.serif {{ font-family: "SerifI"; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }}
 {THEMES[THEME]["css"] if THEME else ""}
+.pill.series {{ top: 262px; padding: 0; display: flex; align-items: stretch; max-width: none; overflow: hidden;
+  border: 0; border-radius: 10px; background: rgba(8, 10, 16, .80); transform-origin: 50% 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }}
+.pill.series .ep {{ background: #e0322f; color: #fff; font: 900 42px/1 "Inter", sans-serif; letter-spacing: .5px;
+  padding: 13px 18px 11px; }}
+.pill.series .st {{ display: flex; align-items: center; padding: 0 20px; color: #f2f2f2;
+  font: 800 24px/1 "Inter", sans-serif; letter-spacing: 2px; }}
 </style>
 <script src="assets/gsap.min.js"></script>
 </head>
@@ -416,7 +434,7 @@ html, body {{ margin: 0; padding: 0; background: #000; }}
 <div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="{dur}">
   <video id="base" class="clip" data-start="0" data-duration="{dur}" src="assets/base.mp4" muted playsinline></video>
   <audio id="mix" data-start="0" data-duration="{dur}" src="assets/mix.wav" data-volume="1"></audio>
-  <div class="pill">{src}</div>
+  {pill}
   <div id="title"><div class="t1">{title1}</div><div class="t2">{title2}</div></div>
   {"".join(caps_html)}
 </div>
