@@ -1,0 +1,36 @@
+{
+  "id": "s1e04_foto_strappata",
+  "video": "s1e04_foto_strappata.mp4",
+  "cover": "s1e04_foto_strappata.jpg",
+  "duration_s": 33.7,
+  "publish_at": "2026-12-28T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Il neonato in braccio a mia madre non sono io · Puntata 4",
+    "description": "Mio padre ha strappato una foto di mia madre e l'ha buttata. L'ho ripresa dal cestino e ricomposta: lei ha sedici anni, è in un letto d'ospedale e tiene in braccio un neonato. Dietro ci sono tre parole.\n\nLo sconosciuto nelle foto · puntata 4 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 4,
+    "method": "storia-perfetta"
+  }
+}

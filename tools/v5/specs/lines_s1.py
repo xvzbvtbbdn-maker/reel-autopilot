@@ -57,3 +57,82 @@ def recap(text):
 
 
 S1E02 = {"recap": recap("lo stesso sconosciuto | in tutte le mie foto."), **S1E02}
+
+
+# 27/12/2026 20:28 (Emmanuele: «un mini riassunto iniziale lascialo, giusto per far capire a chi guarda»): the recap
+# stays but shrinks to its one line, without the label «Nella puntata precedente» (the «PUNTATA N» badge already says
+# it is a continuation): under 2.5 s on the last picture of the previous episode in black and white, then the hook in
+# colour. Puntata 2 keeps its take, cut before «lo» (takes/s1e02/out_vivace/s1e02__recap_mini.wav).
+def mini_recap(text):
+    return text
+
+
+S1E02["recap"] = mini_recap("Lo stesso sconosciuto | in tutte le mie foto.")
+
+
+# 27/12/2026 sera: puntate 3-5 con lo schema «La storia perfetta» (contenuti/serie_nuova/storia_perfetta_pdf.py): mini
+# riassunto senza etichetta sull'ultima immagine della puntata prima, gancio = conseguenza del cliffhanger precedente,
+# una sola svolta, cliffhanger a schermo, chiusura fissa. Testi con content-engine + brand-voice (voce di Luca).
+# Critica di Gemini (ask_gemini, 27/12 ~20:40): logica ok, ganci reggono, mini riassunto chiaro; il neo nella 5 è
+# anticipato -> il cliffhanger della 5 diventa «gli stessi occhi» (il neo resta per la 6). Correzione alla bibbia: la
+# foto che il padre strappa nella 3 è quella che Luca ricompone nella 4. «R.» si dice «Erre» (sottotitolo «R.»).
+S1E03 = {
+    "recap": mini_recap("Ho mostrato le foto a mio padre: | «Buttale.»"),
+    "hook": "Non le ho buttate. | ^Allora lui ha strappato un'altra foto.",
+    "t1": "Era nell'album di mia madre. | Ha buttato i pezzi nel cestino | ed è uscito sbattendo la porta. | "
+          "^Lui sa chi è quell'uomo.",
+    "t2": "Quella notte ho aperto il cassetto | che lei chiudeva a chiave. | Dentro, decine di lettere mai spedite. | "
+          "Tutte per la stessa persona: | ^«Per Erre.»",
+    "t3": "La calligrafia è la sua. | Ognuna finisce allo stesso modo: | ^«Mi manchi ogni giorno.»",
+    "t4": "Poi trovo una data che conosco bene. | ^Il giorno in cui sono nato.",
+    "cta": "C'è scritto: «Oggi è nato tuo…» | ^Il resto è cancellato.",
+}
+S1E03["outro"], _c3 = outro("chi è Erre", 4)
+CAPS_S1E03 = {"t2": S1E03["t2"].replace("«Per Erre.»", "«Per R.»"), "outro": _c3.replace("Erre", "R.")}
+
+S1E04 = {
+    "recap": mini_recap("Una lettera di mia madre: | «Oggi è nato tuo…»"),
+    "hook": "La foto che mio padre ha strappato | l'ho ripresa dal cestino | ^e l'ho ricomposta.",
+    "t1": "Una ragazza di sedici anni | in un letto d'ospedale. | Ho pensato a un'amica di mia madre. | "
+          "Poi ho visto il foulard rosso. | ^È lei.",
+    "t2": "In braccio ha un neonato. | ^Non sono io. | La data sul bordo: | ^diciassette anni prima di me.",
+    "t3": "Mia madre non mi ha mai parlato | di un altro bambino. | Mio padre l'ha strappata davanti a me. | "
+          "^Quindi lui sapeva.",
+    "t4": "Poi l'ho girata.",
+    "cta": "Dietro, la sua calligrafia: | ^«Erre, tre giorni.»",
+}
+S1E04["outro"], _c4 = outro("dov'è adesso quel bambino", 5)
+CAPS_S1E04 = {"cta": "Dietro, la sua calligrafia: | ^«R., tre giorni.»", "outro": _c4}
+
+S1E05 = {
+    "recap": mini_recap("Dietro la foto strappata: | «Erre, tre giorni.»"),
+    "hook": "Nella foto del mio battesimo | lo sconosciuto non è un uomo. | ^È un ragazzino.",
+    "t1": "Fino a ieri avevo un sospetto. | Quel «tuo» nella lettera di mia madre. | "
+          "^Quell'uomo poteva essere il mio vero padre.",
+    "t2": "Ho messo in fila le sue foto. | Battesimo: niente barba. | Comunione: la prima barba. | "
+          "^Laurea: la barba grigia.",
+    "t3": "Al mio battesimo ha diciassette anni, non di più. | ^Non può essere mio padre.",
+    "t4": "Allora ho ingrandito il suo viso | fino alla grana della carta.",
+    "cta": "L'ho messo accanto a una foto di mia madre. | ^Hanno gli stessi occhi.",
+}
+S1E05["outro"], _c5 = outro("come si chiama", 6)
+CAPS_S1E05 = {"recap": "Dietro la foto strappata: | «R., tre giorni.»", "outro": _c5}
+
+# 27/12/2026 20:51 (Emmanuele: «la puntata 2 è praticamente uguale alla prima… e vale anche per gli episodi futuri»):
+# REGOLA FISSA: ogni puntata mostra solo immagini nuove e niente elenchi delle foto già viste; l'unica immagine ripresa
+# è l'ultima della puntata prima, nel mini riassunto in bianco e nero. Nella 2 è stato tolto t1 (battesimo-diploma-
+# laurea); nella 5 si toglie t2 (battesimo-comunione-laurea): dal sospetto si passa subito ai diciassette anni.
+del S1E05["t2"]
+
+# 27/12/2026 21:04 (Emmanuele: «il gancio non deve essere buono, deve essere perfetto»): ganci riscritti con la griglia
+# (ferma lo scroll in 1,5 s, fatto concreto nella prima immagine + un pezzo che manca, conseguenza del cliffhanger, al
+# massimo 12 parole, ultima parola = colpo) e messi alla prova con Gemini (ask_gemini 27/12 ~21:08): 3 = 9/10 (la sua
+# variante «davanti a noi» non regge: in cucina ci sono solo Luca e il padre), 4 = 10/10, 5 = 9/10 e «già» è la sua
+# correzione per arrivare a 10 (non l'ha rivotata). Voti di un'altra IA, non dati: decide la permanenza vera.
+S1E03["hook"] = "Non le ho buttate. | Lui ha strappato una foto di mia madre. | ^Davanti a me."
+S1E03["t1"] = "Ha buttato i pezzi nel cestino | ed è uscito sbattendo la porta. | ^Lui sa chi è quell'uomo."
+S1E04["hook"] = "In braccio a mia madre c'è un neonato. | ^Non sono io."
+S1E04["t1"] = "È la foto che mio padre ha strappato: | l'ho ripresa dal cestino e ricomposta. | ^Mia madre ha sedici anni."
+S1E04["t2"] = "In un letto d'ospedale, con il suo foulard rosso. | La data sul bordo: | ^diciassette anni prima di me."
+S1E05["hook"] = "Al mio battesimo, | ^lo sconosciuto ha già diciassette anni."
+S1E05["t3"] = "Diciassette anni. | ^Non può essere mio padre."

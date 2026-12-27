@@ -1,0 +1,36 @@
+{
+  "id": "s1e03_per_r",
+  "video": "s1e03_per_r.mp4",
+  "cover": "s1e03_per_r.jpg",
+  "duration_s": 35.73,
+  "publish_at": "2026-12-28T13:00:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Mio padre ha strappato una foto di mia madre davanti a me · Puntata 3",
+    "description": "Da ventidue anni lo stesso uomo è sullo sfondo delle mie foto di famiglia, e mio padre mi ha detto di buttarle. Non l'ho fatto. Nel cassetto di mia madre ho trovato decine di lettere mai spedite.\n\nLo sconosciuto nelle foto · puntata 3 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 3,
+    "method": "storia-perfetta"
+  }
+}

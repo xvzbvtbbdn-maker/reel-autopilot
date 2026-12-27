@@ -60,24 +60,18 @@ RIC = (0.61, 0.318)                                   # veglia: Riccardo in the 
 SHOTS = {
     # 27/12: «Nella puntata precedente»: the last picture of puntata 1, same framing, pulling back in black and
     # white; a ring on him, then the christening with the ring on the boy at the door. Colour comes back on the hook
+    # 27/12 20:50 (Emmanuele: «la puntata 2 è praticamente uguale alla prima»): the recap stays on the last picture of
+    # puntata 1 only; the hook opens on an extreme close-up of his face (not the wide shot of puntata 1), the gaze line
+    # is drawn while it pulls back, then the kid; the list battesimo-diploma-laurea (t1, the same photos as puntata 1)
+    # is cut, so the mother's look arrives at about 8 s.
     "recap": [(0, "veglia", at(*RIC, 3.60, 640), at(*RIC, 2.70, 640), {"desat0": 0.90, "desat": 0.90}),
-              (1, None, at(*RIC, 2.70, 640), at(*RIC, 2.50, 640),
-               {"desat0": 0.90, "desat": 0.90, "marks": [ring(RIC, 0.032, t_on=0.05)]}),
-              (2, "battesimo", (0.50, 0.50, 1.00), (0.49, 0.50, 1.03),
-               {"desat0": 0.90, "desat": 0.90, "marks": [ring(BOY, 0.045, t_on=0.10)]})],
-    "hook": [(0, "compleanno", (0.48, 0.50, 1.04), (0.47, 0.51, 1.07), {"marks": [ring(GATE, 0.05, t_on=0.25)]}),
-             (1, None, (0.47, 0.51, 1.07), (0.48, 0.52, 1.09),                      # the line lands before «Guarda me»
-              {"marks": [ring(GATE, 0.05, t_on=ON), line(GATE, KID6, t_on=1.55, dur=0.50)]}),
-             (2, None, (0.47, 0.53, 1.12), (0.42, 0.63, 1.35),
+              (1, None, at(*RIC, 2.70, 640), at(*RIC, 2.35, 640),
+               {"desat0": 0.90, "desat": 0.90, "marks": [ring(RIC, 0.032, t_on=0.05)]})],
+    "hook": [(0, "compleanno", at(*GATE, 3.40, 760), at(*GATE, 3.00, 760), {"marks": [ring(GATE, 0.05, t_on=0.30)]}),
+             (1, None, at(0.29, 0.45, 1.70, 900), at(0.30, 0.46, 1.55, 900),
+              {"marks": [ring(GATE, 0.05, t_on=ON), line(GATE, KID6, t_on=0.25, dur=0.60)]}),
+             (2, None, at(*KID6, 1.90, 820), at(*KID6, 2.25, 820),
               {"marks": [ring(GATE, 0.05, t_on=ON), line(GATE, KID6, t_on=ON), ring(KID6, 0.065, t_on=0.0)]})],
-    "t1": [(0, "battesimo", (0.50, 0.50, 1.00), (0.49, 0.50, 1.02),
-            {"marks": [ring(BOY, 0.045, t_on=0.12), line(BOY, BABY, t_on=0.30), ring(BABY, 0.06, t_on=0.75)]}),
-           (1, "diploma", (0.53, 0.53, 1.05), (0.54, 0.537, 1.08),
-            {"marks": [ring(LAMP, 0.045, t_on=0.12), line(LAMP, GRAD, t_on=0.30), ring(GRAD, 0.06, t_on=0.75)]}),
-           (2, "laurea", (0.45, 0.55, 1.12), (0.435, 0.565, 1.15),
-            {"marks": [ring(CAM, 0.04, t_on=0.12), line(CAM, LAUR, t_on=0.30), ring(LAUR, 0.06, t_on=0.75)]}),
-           (3, None, (0.40, 0.55, 1.40), (0.36, 0.54, 1.60),
-            {"marks": [ring(CAM, 0.04, t_on=ON), line(CAM, LAUR, t_on=ON), ring(LAUR, 0.06, t_on=ON)]})],
     "t2": [(0, "comunione", (0.50, 0.50, 1.04), (0.48, 0.52, 1.06), {"marks": [ring(TREE, 0.045, t_on=0.20)]}),
            (1, None, (0.47, 0.53, 1.07), (0.463, 0.537, 1.08),
             {"marks": [ring(TREE, 0.045, t_on=ON), line(TREE, KID8, t_on=0.10), ring(KID8, 0.06, t_on=0.55)]}),
@@ -106,24 +100,23 @@ SHOTS = {
 }
 
 SPEC = dict(
-    work="/home/claude/v5/work/s1e02", stem="s1e02", lines=S1E02,
+    work="/home/claude/v5/work/s1e02", stem="s1e02", lines={k: v for k, v in S1E02.items() if k != "t1"},
     voice="a3", voice_target=42.0, tempo_above=42.5,
+    tempo_tol=0.10,                  # 27/12 20:28: same natural pace as the approved voice, no stretch
     story=True, theme="moderno", xfade=0.20, glide=0.42, scene_pop=False,
     pause_comma=0.17, pause_stop=0.21,
     title=("", ""), accent="#ff4a3d",
     src="Lo sconosciuto nelle foto · 2", src_screen="Lo sconosciuto nelle foto · 2",
     series=("Lo sconosciuto nelle foto", 2),          # 27/12: big «PUNTATA 2» badge (hf5)
     set=PICS["compleanno"], pics=PICS, shots=SHOTS,
-    heartbeat_at=("t3", 0, 0.0), music_stop=("cta", 2, -0.08), last_hold=2.0,
-    caps=CAPS_S1E02, gap_after={"recap": 0.30, "cta": 1.0},            # 26/12: 1 s of silence after «Buttale.»
-    force={"hook": "s1e02__hook_p_take3.wav", "t1": "s1e02__t1_v_take3.wav", "t2": "s1e02__t2_p_take1.wav",
+    heartbeat_at=("t3", 0, 0.0), music_stop=("cta", 2, -0.08), last_hold=1.4,
+    caps=CAPS_S1E02, gap_after={"recap": 0.30, "cta": 0.5},   # 27/12 20:28: 0.5 s after «Buttale.» (was 1 s)
+    force={"recap": "s1e02__recap_mini.wav", "hook": "s1e02__hook_p_take3.wav", "t2": "s1e02__t2_p_take1.wav",
            "t3": "s1e02__t3_p_take2.wav", "t4": "s1e02__t4_v_take3.wav", "cta": "s1e02__cta_p_take1.wav"},
     music_gain=0.22, duck=0.50, trans_sfx="whoosh_soft", trans_gain=0.20, punch_sfx=None,
-    sfx=[("recap", 0, 0.0, "sting", 0.32), ("recap", 1, 0.0, "click", 0.18), ("recap", 2, 0.0, "shutter", 0.20),
+    sfx=[("recap", 0, 0.0, "sting", 0.32), ("recap", 1, 0.05, "click", 0.18),
          ("hook", 0, 0.15, "click", 0.22), ("hook", 2, 0.0, "whoosh_soft", 0.20),
          ("hook", 2, "punch", "heart", 0.38),
-         ("t1", 0, 0.0, "shutter", 0.42), ("t1", 1, 0.0, "shutter", 0.42), ("t1", 2, 0.0, "shutter", 0.42),
-         ("t1", 3, "punch", "heart", 0.34),
          ("t2", 0, 0.0, "shutter", 0.42), ("t2", 2, 0.45, "heart", 0.40), ("t2", 3, "punch", "swell_dark", 0.32),
          ("t3", 2, "punch", "heart", 0.38),
          ("cta", 0, 0.05, "page", 0.30), ("cta", 2, "punch", "boom", 0.60),

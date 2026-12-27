@@ -1,0 +1,36 @@
+{
+  "id": "s1e05_ragazzo",
+  "video": "s1e05_ragazzo.mp4",
+  "cover": "s1e05_ragazzo.jpg",
+  "duration_s": 26.73,
+  "publish_at": "2026-12-28T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Al mio battesimo lo sconosciuto aveva 17 anni · Puntata 5",
+    "description": "Pensavo che lo sconosciuto delle mie foto fosse il mio vero padre. Poi ho guardato bene la foto del mio battesimo: quel giorno era un ragazzo. L'ho ingrandito e l'ho messo accanto a una foto di mia madre.\n\nLo sconosciuto nelle foto · puntata 5 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 5,
+    "method": "storia-perfetta"
+  }
+}

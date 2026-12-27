@@ -158,6 +158,19 @@ def shot_cam(sh, t):
     return lerp_f(sh["f0"], sh["f1"], smooth((t - sh["t"]) / max(0.5, sh["t1"] - sh["t"])))
 
 
+def shot_pic(S, sh, f, t):
+    """the shot's picture at the framing f; with x["puzzle"] the torn photo that comes together or flies apart"""
+    path = S["pics"][sh["pic"]]
+    pz = sh["x"].get("puzzle")
+    if not pz:
+        return cam_frame(path, f)
+    from puzzle import ricompone
+    if pz["mode"] == "flip":                                                     # from the front (pz["front"]) to this pic
+        return ricompone.flip(f, t - sh["t"], pz, lambda ff: cam_frame(S["pics"][pz["front"]], ff),
+                              lambda ff: cam_frame(path, ff))
+    return ricompone.frame(f, t - sh["t"], pz, lambda ff: cam_frame(path, ff))
+
+
 def shots_frame(S, timing, t):
     shots = story_shots(S, timing)
     j = max([i for i, sh in enumerate(shots) if sh["t"] <= t] or [0])
@@ -166,12 +179,13 @@ def shots_frame(S, timing, t):
     prev = shots[j - 1] if j > 0 else None
     since = t - sh["t"]
     glide = S.get("glide", SHOT_GLIDE)
-    if prev is not None and prev["pic"] == sh["pic"] and since < glide:          # glide to the new framing
+    cut = sh["x"].get("cut", False)                                              # same picture, but no glide into it
+    if prev is not None and prev["pic"] == sh["pic"] and not cut and since < glide:          # glide to the new framing
         f = lerp_f(shot_cam(prev, sh["t"]), f, smooth(since / glide))
-    fr = cam_frame(S["pics"][sh["pic"]], f)
+    fr = shot_pic(S, sh, f, t)
     xf = S.get("xfade", 0.30)
-    if prev is not None and prev["pic"] != sh["pic"] and since < xf:            # a new picture cross-fades in
-        old = cam_frame(S["pics"][prev["pic"]], shot_cam(prev, sh["t"]))
+    if prev is not None and (prev["pic"] != sh["pic"] or cut) and since < xf:   # a new picture cross-fades in
+        old = shot_pic(S, prev, shot_cam(prev, sh["t"]), sh["t"])
         fr = cv2.addWeighted(old, 1 - since / xf, fr, since / xf, 0)
     return fr, sh, f
 
@@ -292,7 +306,7 @@ def shot_fx(S, sh, f, fr, t):
     x, u = sh["x"], t - sh["t"]
     if x.get("desat"):                           # «impallidisce»: the colour drains out (desat0: already drained)
         k0 = x.get("desat0", 0.0)
-        k = k0 + (x["desat"] - k0) * smooth(u / 0.5)
+        k = k0 + (x["desat"] - k0) * smooth((u - x.get("desat_on", 0.0)) / 0.5)
         g = cv2.cvtColor(cv2.cvtColor(fr, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB)
         g = cv2.add(g, np.full_like(g, 14))
         cv2.addWeighted(fr, 1 - k, g, k, 0, dst=fr)
