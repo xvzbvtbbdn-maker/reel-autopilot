@@ -1,6 +1,6 @@
 # Numeri dei reel
 
-Aggiornato: 2026-12-27 21:27 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2026-12-28 00:55 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
@@ -9,7 +9,7 @@ Aggiornato: 2026-12-27 21:27 (UTC). Si aggiorna da solo due volte al giorno.
 | [s1e05_ragazzo](https://www.youtube.com/shorts/xlS2l1h1c4A) | YouTube | 2026-12-28 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short |
 | [s1e04_foto_strappata](https://www.youtube.com/shorts/P-vxqviGhio) | YouTube | 2026-12-28 18:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short |
 | [s1e03_per_r](https://www.youtube.com/shorts/Jha5Y1h2ets) | YouTube | 2026-12-28 13:00 | 0 | – | – | – | – | 0 | 0 | – | – | A short |
-| [s1e02_guarda](https://www.youtube.com/shorts/T2E0HfHrN6A) | YouTube | 2026-12-27 23:30 | 1 | – | – | – | – | 0 | 0 | – | – | A short |
+| [s1e02_guarda](https://www.youtube.com/shorts/T2E0HfHrN6A) | YouTube | 2026-12-27 23:30 | 2 | – | – | – | – | 0 | 0 | – | – | A short |
 | [s1e01_sconosciuto](https://www.youtube.com/shorts/kfFYhnqITQE) | YouTube | 2026-12-27 18:30 | 3 | – | – | – | – | 0 | 0 | – | – | A short |
 | [d41_cinque_dollari](https://www.youtube.com/shorts/fFdiGg_C1wE) | YouTube | 2026-12-26 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short S6 |
 | [d40_regalo_riciclato](https://www.youtube.com/shorts/jc7jbjVANMs) | YouTube | 2026-12-26 18:30 | 3 | – | – | – | – | 0 | 0 | – | – | A short S6 |
@@ -40,4 +40,4 @@ Aggiornato: 2026-12-27 21:27 (UTC). Si aggiorna da solo due volte al giorno.
 | [d13_second_chocolate](https://www.youtube.com/shorts/DR6PRhhidjY) | YouTube | 2026-12-10 17:31 | 13 | 1 | 7.7% | 49.0 s | 101.0% | 1 | 0 | 0 | – | B standard S1 |
 | [d12_blockbuster_netflix](https://www.youtube.com/shorts/LsBqB9FUlD4) | YouTube | 2026-12-09 17:32 | 0 | 0 | – | 0.0 s | 0.0% | 0 | 0 | 0 | – | A standard S6 |
 
-**Attenzione, video non pubblici:** s1e05_ragazzo (private), s1e04_foto_strappata (private), s1e03_per_r (private), s1e02_guarda (private)
+**Attenzione, video non pubblici:** s1e05_ragazzo (private), s1e04_foto_strappata (private), s1e03_per_r (private)
