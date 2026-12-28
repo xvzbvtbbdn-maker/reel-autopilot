@@ -32,5 +32,14 @@
     "series": "lo_sconosciuto_nelle_foto",
     "episode": 7,
     "method": "storia-perfetta"
+  },
+  "status": {
+    "youtube": {
+      "id": "irjWvwW3ubc",
+      "url": "https://www.youtube.com/shorts/irjWvwW3ubc",
+      "scheduled_for": "2026-12-29T17:30:00Z",
+      "uploaded_at": "2026-12-28T09:45:27+00:00",
+      "published_at": "2026-12-29T18:30:00+01:00"
+    }
   }
 }
