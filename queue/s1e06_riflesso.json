@@ -1,0 +1,36 @@
+{
+  "id": "s1e06_riflesso",
+  "video": "s1e06_riflesso.mp4",
+  "cover": "s1e06_riflesso.jpg",
+  "duration_s": 36.13,
+  "publish_at": "2026-12-29T13:00:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Il nome dello sconosciuto era nel riflesso di una mia foto · Puntata 6",
+    "description": "Da ventidue anni lo stesso uomo è sullo sfondo delle mie foto di famiglia, e ha gli occhi di mia madre. In una sola foto non lo trovavo: era nel riflesso di una vetrina, accanto a un furgone. La scritta mi ha dato il suo nome.\n\nLo sconosciuto nelle foto · puntata 6 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 6,
+    "method": "storia-perfetta"
+  }
+}

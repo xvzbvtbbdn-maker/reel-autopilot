@@ -1,0 +1,36 @@
+{
+  "id": "s1e07_scappa",
+  "video": "s1e07_scappa.mp4",
+  "cover": "s1e07_scappa.jpg",
+  "duration_s": 32.63,
+  "publish_at": "2026-12-29T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "L'ho chiamato per nome ed è scappato · Puntata 7",
+    "description": "Lo sconosciuto delle mie foto ha una bottega a venti minuti da casa mia. L'ho aspettato tre ore, l'ho chiamato per nome ed è scappato. Nel portafoglio che ha perso c'è l'unica foto in cui non è sullo sfondo.\n\nLo sconosciuto nelle foto · puntata 7 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 7,
+    "method": "storia-perfetta"
+  }
+}

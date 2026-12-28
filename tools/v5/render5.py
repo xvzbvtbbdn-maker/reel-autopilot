@@ -243,6 +243,7 @@ def draw_marks(S, sh, f, fr, u):
     itself from one face to another. Picture coordinates, so they follow the camera. Each mark:
       ("ring", px, py, r, colour, t_on)                    r = radius as a fraction of the picture width
       ("line", px1, py1, px2, py2, colour, t_on, dur)      draws from 1 to 2 in dur seconds, then a small dot at 2
+      ("under", px1, py1, px2, py2, colour, t_on, dur)     a solid pen stroke under a word
     t_on is in seconds from the start of the shot; a negative t_on means «already there»."""
     path = S["pics"][sh["pic"]]
     for m in sh["x"].get("marks", ()):
@@ -261,6 +262,22 @@ def draw_marks(S, sh, f, fr, u):
                 cv2.circle(lay, c, rr, (10, 10, 12), 15, cv2.LINE_AA, 4)
                 cv2.circle(lay, c, rr, col, 8, cv2.LINE_AA, 4)
             _blend_layer(fr, ring, k)
+        elif m[0] == "under":                                                    # a pen stroke under a word (28/12/2026)
+            _, px1, py1, px2, py2, col, t_on, dur = m
+            e = smooth((u - t_on) / dur) if t_on >= 0 else 1.0
+            if e <= 0:
+                continue
+            A, B = np.float32(cam_point(path, f, px1, py1)), np.float32(cam_point(path, f, px2, py2))
+            n = 24
+            k = np.linspace(0, e, n)[:, None]
+            pts = A * (1 - k) + B * k
+            pts[:, 1] += 0.010 * np.linalg.norm(B - A) * np.sin(np.linspace(0, e, n) * math.pi)      # slightly bowed
+            pts = [np.int32(pts * 16)]
+
+            def under(lay, pts=pts, col=col):
+                cv2.polylines(lay, pts, False, (10, 10, 12), 16, cv2.LINE_AA, 4)
+                cv2.polylines(lay, pts, False, col, 9, cv2.LINE_AA, 4)
+            _blend_layer(fr, under, 1.0)
         elif m[0] == "line":
             _, px1, py1, px2, py2, col, t_on, dur = m
             e = smooth((u - t_on) / dur) if t_on >= 0 else 1.0
@@ -615,7 +632,7 @@ def mix(spec, work, timing):
     for k, i, off, name, g in spec.get("sfx", []):
         custom.setdefault((k, i), []).append((off, name, g))
     for i, b in enumerate(beats):
-        if i > 0:                                # transition: the whoosh peaks on the cut and is gone by the voice
+        if i > 0 and b["key"] not in spec.get("trans_off", ()):      # transition: the whoosh peaks on the cut and is gone by the voice
             name = spec.get("trans_sfx") or ("whoosh_low" if med else ("whoosh" if i % 2 else "swipe"))
             w = sfx(name).copy()
             pk_ = SFX_PEAK.get(name, float(np.argmax(np.abs(w)) / SR))

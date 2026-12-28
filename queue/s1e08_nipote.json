@@ -1,0 +1,36 @@
+{
+  "id": "s1e08_nipote",
+  "video": "s1e08_nipote.mp4",
+  "cover": "s1e08_nipote.jpg",
+  "duration_s": 33.1,
+  "publish_at": "2026-12-29T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Sul registro dell'ospedale ha firmato «nipote» · Puntata 8",
+    "description": "Mio padre mi ha giurato che l'ultimo giorno mia madre era sola. Sul registro dell'ospedale, però, c'è la firma dello sconosciuto delle mie foto, ogni giorno per due mesi. E c'è una lettera con il mio nome che non ho mai ricevuto.\n\nLo sconosciuto nelle foto · puntata 8 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 8,
+    "method": "storia-perfetta"
+  }
+}

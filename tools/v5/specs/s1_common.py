@@ -30,6 +30,10 @@ def line(a, b, col=RED, t_on=0.10, dur=0.45):
     return ("line", a[0], a[1], b[0], b[1], col, t_on, dur)
 
 
+def under(a, b, col=RED, t_on=0.10, dur=0.40):
+    return ("under", a[0], a[1], b[0], b[1], col, t_on, dur)
+
+
 def outro_shots(name, f, n_next):
     """closing block over the last picture: dimmed, «CONTINUA / PUNTATA N» then the button (outro_card.py)"""
     top = f"/home/claude/assets/sconosciuto/outro/top_{n_next}.png"
