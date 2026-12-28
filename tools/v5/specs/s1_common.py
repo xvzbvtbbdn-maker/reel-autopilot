@@ -1,8 +1,8 @@
 """Shared helpers for «Lo sconosciuto nelle foto» puntate 3+ (27/12/2026): pictures, framing, marks, closing block."""
 import os
 
-HI = "/home/claude/assets/sconosciuto/hi/"
-LO = "/home/claude/assets/sconosciuto/"
+LO = os.environ.get("S1_DIR", "/home/claude/assets/sconosciuto/")      # S1_DIR: dry run on placeholder pictures
+HI = LO + "hi/"
 RED, LIGHT = (232, 46, 40), (255, 238, 186)
 ON = -1.0                                             # already on screen
 
@@ -12,6 +12,8 @@ def pic(name):
     for p in (HI + name + "_x.jpg", HI + name + ".jpg", LO + name + ".jpg"):
         if os.path.exists(p):
             return p
+    if os.environ.get("S1_NOPICS"):                   # voice built before the pictures arrive (28/12/2026)
+        return LO + name + ".jpg"
     raise FileNotFoundError(name)
 
 

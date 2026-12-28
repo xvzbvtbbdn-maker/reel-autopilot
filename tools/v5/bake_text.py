@@ -11,7 +11,9 @@ import random
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-FONTS = {"400": "/home/claude/assets/fonts/Caveat-400.ttf", "600": "/home/claude/assets/fonts/Caveat-600.ttf"}
+FONTS = {"400": "/home/claude/assets/fonts/Caveat-400.ttf", "600": "/home/claude/assets/fonts/Caveat-600.ttf",      # Elena
+         "ric": "/home/claude/assets/fonts/covered-by-your-grace-400.ttf",      # Riccardo: sign, photo back, register
+         "insegna": "/home/claude/assets/fonts/playfair-display-sc-700.ttf"}      # painted signs
 INK = (28, 46, 110)          # blue-black fountain pen
 
 
@@ -31,6 +33,8 @@ def _layer(size, item):
     rnd = random.Random(item.get("seed", 7))
     for i, ln in enumerate(lines):
         x0, y0 = pad, pad + i * lh
+        if item.get("align") == "center":
+            x0 = (tw - font.getbbox(ln)[2]) // 2
         # a hand never writes on a ruler: tiny drift per line
         d.text((x0 + rnd.randint(-2, 2), y0 + rnd.randint(-1, 1)), ln, font=font, fill=col + (a,))
         if item.get("scribble"):
@@ -42,7 +46,15 @@ def _layer(size, item):
                 pts.append((x0 + w * k / n, ymid + (font.size * 0.22) * math.sin(k * 2.3) + rnd.uniform(-2, 2)))
             for off in (-font.size * 0.12, 0, font.size * 0.12):
                 d.line([(px, py + off) for px, py in pts], fill=col + (min(255, a + 20),), width=max(2, font.size // 9))
-    layer = layer.filter(ImageFilter.GaussianBlur(0.6))          # ink soaks into paper a little
+    if item.get("worn"):                                         # painted sign: small chips where the paint is gone
+        px = layer.load()
+        n = int(tw * th * 0.0016 * item["worn"])
+        dd = ImageDraw.Draw(layer)
+        for _ in range(n):
+            x, y, r = rnd.randrange(tw), rnd.randrange(th), rnd.uniform(0.6, 2.6)
+            if px[x, y][3]:
+                dd.ellipse((x - r, y - r, x + r, y + r), fill=(0, 0, 0, 0))
+    layer = layer.filter(ImageFilter.GaussianBlur(item.get("soft", 0.6)))          # ink soaks into paper a little
     return layer.rotate(item.get("angle", 0.0), resample=Image.BICUBIC, expand=True)
 
 

@@ -165,6 +165,12 @@ def shot_pic(S, sh, f, t):
     if not pz:
         return cam_frame(path, f)
     from puzzle import ricompone
+    if pz["mode"] == "turn":                                                     # from pz["front"] (mirrored) to this pic
+        return ricompone.turn(f, t - sh["t"], pz,
+                              lambda ff: cam_frame(S["pics"][pz["front"]], (1 - ff[0], ff[1], ff[2])), lambda ff: cam_frame(path, ff))
+    if pz["mode"] in ("flip2", "dissolve"):                                      # any print that turns / melts into this pic
+        return getattr(ricompone, pz["mode"])(f, t - sh["t"], pz, lambda ff: cam_frame(S["pics"][pz["front"]], ff),
+                                              lambda ff: cam_frame(path, ff))
     if pz["mode"] == "flip":                                                     # from the front (pz["front"]) to this pic
         return ricompone.flip(f, t - sh["t"], pz, lambda ff: cam_frame(S["pics"][pz["front"]], ff),
                               lambda ff: cam_frame(path, ff))

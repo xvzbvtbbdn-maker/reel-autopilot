@@ -136,3 +136,62 @@ S1E04["t1"] = "È la foto che mio padre ha strappato: | l'ho ripresa dal cestino
 S1E04["t2"] = "In un letto d'ospedale, con il suo foulard rosso. | La data sul bordo: | ^diciassette anni prima di me."
 S1E05["hook"] = "Al mio battesimo, | ^lo sconosciuto ha già diciassette anni."
 S1E05["t3"] = "Diciassette anni. | ^Non può essere mio padre."
+
+
+# 28/12/2026 01:10 — puntate 6-8 (29/12). content-engine + brand-voice, prova del gancio (5 domande), tre giri con Gemini
+# (ask_gemini). Da lui: la bugia del padre scoperta nella 7 e il peso del padre in questa fase; ganci definitivi 9/8/10,
+# poi nella 7 «Mi guarda» → «Quest'uomo mi guarda» (voce che indica il viso a schermo; non rivotato). Scelte di logica:
+# - 6: lui c'è anche nella foto del liceo (la 1 dice «in ogni foto»), ma nel riflesso della vetrina, accanto al furgone:
+#   è così che il furgone è suo; il sito con la sua foto lo conferma.
+# - 7: «Mio padre mi ha giurato che quel giorno era sola» (bugia scoperta: nella foto lei lo tiene stretto).
+# - 8: le visite si leggono sul registro (non è l'infermiera a raccontare i fatti altrui); «non aveva fratelli» e non «non
+#   aveva nipoti», perché nella 1 c'è una cugina (dalla parte del padre).
+S1E06 = {
+    "recap": mini_recap("L'uomo delle mie foto | ha gli occhi di mia madre."),
+    "hook": "Il suo nome è in una mia foto da tredici anni. | ^Scritto al contrario.",
+    "t1": "Il mio primo giorno di liceo. | È l'unica foto in cui non lo trovavo. | Era nel riflesso della vetrina, | "
+          "^accanto al suo furgone.",
+    "t2": "L'ho girata: | ^«Restauri Fabbri.»",
+    "t3": "Sul sito c'è la foto del proprietario. | È lui. | La Erre delle lettere di mia madre: | ^Riccardo.",
+    "t4": "Ventidue anni sullo sfondo, | ^e stava a venti minuti da casa mia.",
+    "cta": "Ci sono andato subito. | Sulla porta c'è un cartello: | «Chiuso per lutto.» | Sotto, una foto. | ^È mia madre.",
+}
+S1E06["outro"], _c6 = outro("cosa fa quando mi vede", 7)
+CAPS_S1E06 = {"t3": S1E06["t3"].replace("La Erre delle", "La R. delle"), "outro": _c6}
+
+S1E07 = {
+    "recap": mini_recap("Lo sconosciuto delle mie foto | ha chiuso per lutto: per mia madre."),
+    "hook": "Quest'uomo mi guarda da ventidue anni. | Gli ho detto il suo nome, | ^ed è scappato.",
+    "t1": "L'avevo aspettato tre ore | davanti al laboratorio. | ^Correndo ha perso il portafoglio.",
+    "t2": "Dentro, qualche spicciolo, | una tessera scaduta | ^e una foto.",
+    "t3": "È l'unica in cui non è sullo sfondo. | È seduto sul letto di mia madre, | in ospedale. | ^E lei lo tiene stretto.",
+    "t4": "Dietro c'è scritto: «L'ultima volta.» | La data è il giorno | ^in cui lei se n'è andata.",
+    "cta": "Mio padre mi ha giurato | ^che quel giorno era sola.",
+}
+S1E07["outro"], _c7 = outro("cosa mi nasconde", 8)
+CAPS_S1E07 = {"outro": _c7}
+
+S1E08 = {
+    "recap": mini_recap("Mio padre mi ha giurato | che quel giorno lei era sola."),
+    "hook": "Sul registro dell'ospedale c'è un nipote. | ^Mia madre non aveva fratelli.",
+    "t1": "La firma è la sua: Riccardo. | Ogni giorno, per due mesi, | ^quando io ero al lavoro.",
+    "t2": "L'infermiera dice che con lui rideva. | L'ultimo giorno mia madre l'ha salutato | ^e ha chiesto carta e penna.",
+    "t3": "Ha scritto per un'ora. | Sulla busta: | ^«Per Luca. Dopo.»",
+    "t4": "Luca sono io. | ^Quella lettera non l'ho mai vista.",
+    "cta": "L'infermiera ha smesso di sorridere. | ^«L'ha già ritirata suo padre.»",
+}
+S1E08["outro"], _c8 = outro("cosa c'era scritto", 9)
+CAPS_S1E08 = {"outro": _c8}
+
+# 28/12/2026 01:45: riassunti della 7 e della 8 accorciati (3,3 e 3,0 s erano troppi: il gancio deve arrivare entro 2,5 s)
+S1E07["recap"] = mini_recap("Lo sconosciuto delle mie foto | è in lutto per mia madre.")
+S1E08["recap"] = mini_recap("Mio padre giura | che mia madre era sola.")
+
+# 28/12/2026 01:45: lettura di un revisore esterno (ecc:marketing-agent, che non conosce la serie), quattro correzioni:
+# - 6, gancio: «Il nome dello sconosciuto» (con «Il suo nome» il gancio stava in piedi solo grazie al riassunto);
+# - 7, gancio: «L'ho chiamato per nome» (italiano più naturale di «Gli ho detto il suo nome»); t2 senza l'inventario;
+# - 8, t1: «dell'uomo delle mie foto» (chi arriva qui non sa chi è Riccardo; il nome si legge sul registro).
+S1E06["hook"] = "Il nome dello sconosciuto è in una mia foto da tredici anni. | ^Scritto al contrario."
+S1E07["hook"] = "Quest'uomo mi guarda da ventidue anni. | L'ho chiamato per nome | ^ed è scappato."
+S1E07["t2"] = "Dentro, quasi niente. | ^Solo una foto."
+S1E08["t1"] = "La firma è dell'uomo delle mie foto. | Ogni giorno, per due mesi, | ^quando io ero al lavoro."
