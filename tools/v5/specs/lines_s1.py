@@ -195,3 +195,48 @@ S1E06["hook"] = "Il nome dello sconosciuto è in una mia foto da tredici anni. |
 S1E07["hook"] = "Quest'uomo mi guarda da ventidue anni. | L'ho chiamato per nome | ^ed è scappato."
 S1E07["t2"] = "Dentro, quasi niente. | ^Solo una foto."
 S1E08["t1"] = "La firma è dell'uomo delle mie foto. | Ogni giorno, per due mesi, | ^quando io ero al lavoro."
+
+
+# 28/12/2026 11:00 — puntate 9-11 (30/12). content-engine + brand-voice, prova del gancio. Due giri con Gemini (il terzo non
+# è arrivato: servizio sovraccarico) e un revisore esterno che non conosce la serie. Da Gemini: «fratello» a metà della 11 e
+# non nel gancio. Dal revisore: pronomi chiari all'ascolto (mia madre, mio padre, Riccardo), «ce l'ho messo io» con «nelle tue
+# foto», via «dietro la macchina» (sembra un'auto). Scelte di logica:
+# - 9: paga «cosa c'era scritto» (chiusura della 8) con l'unica riga salvata; il padre toglie il resto dal fuoco (si vede
+#   nella 11, si spiega nella 12); il nome urlato di notte = la lite del 2010, quando Luca aveva undici anni.
+# - 10: le foto le teneva la madre e le annotava per Riccardo («E tu c'eri»); lui sa dove abita Luca: lo segue da sempre.
+# - 11: la ninna nanna (melodia nostra) come gancio; «tre giorni» paga il retro della foto della 4, la parola cancellata paga
+#   la lettera della 3. La parola «fratello» arriva qui per la prima volta, letta in controluce.
+S1E09 = {
+    "recap": mini_recap("L'ultimo giorno mia madre | mi ha scritto una lettera."),
+    "hook": "Mio padre ha bruciato l'ultima lettera di mia madre. | ^Era per me.",
+    "t1": "L'ho trovato davanti al camino. | Non si è nemmeno girato. | ^«Di quell'uomo non dovevi sapere.»",
+    "t2": "L'uomo che c'è in tutte le mie foto: | Riccardo. | Quel nome lo conoscevo già. | A undici anni, di notte, | "
+          "^mio padre lo urlava a mia madre.",
+    "t3": "Poi mio padre è uscito. | Nella cenere è rimasto un pezzo di carta. | ^Si legge ancora qualcosa.",
+    "cta": "La calligrafia di mia madre: | ^«Quell'uomo, nelle tue foto, ce l'ho messo io.»",
+}
+S1E09["outro"], _c9 = outro("perché", 10)
+CAPS_S1E09 = {"outro": _c9}
+
+S1E10 = {
+    "recap": mini_recap("Lo sconosciuto delle mie foto | ce l'ha messo mia madre."),
+    "hook": "Qualcuno mi fotografa da quando sono nato. | ^Stamattina le foto erano sul mio zerbino.",
+    "t1": "Ventisette foto, una all'anno. | L'asilo. | La prima bicicletta. | Stavolta lo sconosciuto non c'è: | ^le ha scattate lui.",
+    "t2": "Le ho girate. | Dietro ognuna c'è la calligrafia di mia madre: | «Sei anni. Oggi ha nuotato da solo. | ^E tu c'eri.»",
+    "t3": "Ogni anno lui scattava | ^e mia madre scriveva.",
+    "cta": "Dietro l'ultima, però, ha scritto lui: | «Domani all'alba, al pontile. | ^Ti dico chi sono.»",
+}
+S1E10["outro"], _c10 = outro("chi è", 11)
+CAPS_S1E10 = {"outro": _c10}
+
+S1E11 = {
+    "recap": mini_recap("«Domani all'alba, al pontile. | Ti dico chi sono.»"),
+    "hook": "Lo sconosciuto delle mie foto | ^canta la ninna nanna di mia madre.",
+    "t1": "Mia madre la cantava a lui, appena nato. | Per tre giorni. | ^Poi gliel'hanno portato via.",
+    "t2": "Il giorno in cui sono nato gli ha scritto una lettera. | Una parola è cancellata. | In controluce si legge: | "
+          "^«Oggi è nato tuo fratello.»",
+    "t3": "Mio padre non doveva saperlo. | Così lei ha chiesto a Riccardo una cosa sola: | esserci nei giorni importanti. | ^Da lontano.",
+    "cta": "Poi sento dei passi. | È mio padre. | ^In mano ha la lettera bruciata.",
+}
+S1E11["outro"], _c11 = outro("cosa c'è scritto", 12)
+CAPS_S1E11 = {"outro": _c11}
