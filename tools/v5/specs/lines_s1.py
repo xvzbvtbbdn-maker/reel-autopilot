@@ -240,3 +240,26 @@ S1E11 = {
 }
 S1E11["outro"], _c11 = outro("cosa c'è scritto", 12)
 CAPS_S1E11 = {"outro": _c11}
+
+
+# 28/12/2026 11:50 — voti di Gemini sui ganci definitivi: 9 = 9/10, 10 = 9/10, 11 = 8/10, 12 = 10/10 (pareri di un'altra IA,
+# non dati). La 11 è riscritta: il fatto che non torna diventa esplicito («solo a me» / «anche a lui»).
+S1E11["hook"] = "Lo sconosciuto canta la ninna nanna | ^che mia madre cantava solo a me."
+S1E11["t1"] = "Mia madre la cantava anche a lui, appena nato. | Per tre giorni. | ^Poi gliel'hanno portato via."
+
+# Puntata 12, l'ultima (31/12 13:00). Paga: cosa c'è scritto nella lettera (11), la scatola «per quando non ci sarò più» (1, si
+# legge sul coperchio nel gancio), l'uomo sempre sulle porte (1-2: «Dovevo farti entrare»), lo sfondo (1: «Guarda lo sfondo»).
+# Revisore esterno: «dove c'è lui» (parlato), «si è bruciato per salvare la lettera», chiusura senza «puntata uno» (confonde),
+# un secondo di silenzio sulla foto prima della chiusura.
+S1E12 = {
+    "recap": mini_recap("Mio padre è al pontile | con la lettera bruciata."),
+    "hook": "Mia madre mi ha lasciato un fratello | ^in una scatola di foto.",
+    "t1": "Nella lettera c'è scritto: | «Nella scatola ho messo | solo le foto dove c'è lui. | ^Sapevo che lo avresti trovato.»",
+    "t2": "Mio padre ha una mano fasciata. | Si è bruciato | ^per salvare la lettera.",
+    "t3": "Poi ha guardato Riccardo. | Gli ha detto una cosa sola: | ^«Dovevo farti entrare.»",
+    "t4": "Ho messo l'autoscatto. | Riccardo è andato di lato, come sempre. | Mio padre l'ha preso per un braccio | "
+          "^e l'ha messo in mezzo.",
+    "cta": "È la prima foto della mia vita | in cui mio fratello | ^non è sullo sfondo.",
+    "outro": "La prossima storia comincia tra poco. | ^Segui il profilo | per non perderla.",
+}
+CAPS_S1E12 = {}

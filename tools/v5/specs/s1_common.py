@@ -46,6 +46,16 @@ def outro_shots(name, f, n_next):
               "cards": [(top, 540, 730, ON, False), (btn, 540, 935, 0.06, True)]})]
 
 
+def outro_fine(f):
+    """the end of a series: the last picture stays, a little darker, «FINE», then the follow button"""
+    top = "/home/claude/assets/sconosciuto/outro/top_fine.png"
+    btn = "/home/claude/assets/sconosciuto/outro/button.png"
+    x, y, Z = f
+    return [(0, None, (x, y, Z), (x, y, Z * 1.03), {"dim": 0.42, "cards": [(top, 540, 730, 0.10, False)]}),
+            (1, None, (x, y, Z * 1.03), (x, y, Z * 1.05), {"dim0": 0.42, "dim": 0.42, "cards": [(top, 540, 730, ON, False), (btn, 540, 935, 0.06, True)]}),
+            (2, None, (x, y, Z * 1.05), (x, y, Z * 1.07), {"dim0": 0.42, "dim": 0.42, "cards": [(top, 540, 730, ON, False), (btn, 540, 935, ON, True)]})]
+
+
 BASE = dict(voice="a3", voice_target=36.0, tempo_above=45.0, tempo_tol=0.10, story=True, theme="moderno", xfade=0.20,
             glide=0.42, scene_pop=False, pause_comma=0.17, pause_stop=0.21, title=("", ""), accent="#ff4a3d",
             last_hold=1.4, music_gain=0.22, duck=0.50, trans_sfx="whoosh_soft", trans_gain=0.20, punch_sfx=None,

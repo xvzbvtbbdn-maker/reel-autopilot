@@ -53,6 +53,16 @@ def top(n):
     return shadow(im, 16, 0.60, 6)
 
 
+def fine(title="LO SCONOSCIUTO NELLE FOTO"):
+    """the end of a series: its title, the red dash, «FINE»"""
+    W, H = 1080, 330
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    spaced(d, W / 2, 70, title, font(36, "Bold"), (255, 255, 255, 225), 7)
+    d.rounded_rectangle((W / 2 - 30, 98, W / 2 + 30, 105), radius=3, fill=RED + (255,))
+    d.text((W / 2, 268), "FINE", font=font(158, "Black"), fill=(255, 255, 255, 255), anchor="ms")
+    return shadow(im, 16, 0.60, 6)
+
+
 def button():
     S = 4                                        # drawn 4x and scaled down: smooth edges on the pill
     label = "+ Segui il profilo"
@@ -70,7 +80,9 @@ def button():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for n in sys.argv[1:]:
+    if "fine" in sys.argv:
+        fine().save(os.path.join(OUT, "top_fine.png"))
+    for n in [a for a in sys.argv[1:] if a != "fine"]:
         top(n).save(os.path.join(OUT, f"top_{n}.png"))
     button().save(os.path.join(OUT, "button.png"))
     print(sorted(os.listdir(OUT)))
