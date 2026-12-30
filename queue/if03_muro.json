@@ -1,0 +1,36 @@
+{
+  "id": "if03_muro",
+  "video": "if03_muro.mp4",
+  "cover": "if03_muro.jpg",
+  "duration_s": 62.81,
+  "publish_at": "2027-01-01T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Busso al muro della mia cella, e qualcuno risponde · Puntata 3",
+    "description": "Scavo con un cucchiaio di stagno, un granello alla volta. Quando la pietra cede, dall'altra parte c'è un vecchio che voleva arrivare al mare e ha sbagliato i calcoli. Ascolta la mia storia e capisce chi mi ha mandato qui.\n\nIl prigioniero del Castello d'If · puntata 3 di 9.\n\nLiberamente ispirata a «Il conte di Montecristo» di Alexandre Dumas. Voce narrante e immagini generate con l'IA.\n\n#ilcontedimontecristo #booktokitalia #classici #storie #mistero",
+    "tags": [
+      "ilcontedimontecristo",
+      "booktokitalia",
+      "classici",
+      "storie",
+      "mistero"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "castello_if",
+    "episode": 3,
+    "method": "classici-prima-persona"
+  }
+}
