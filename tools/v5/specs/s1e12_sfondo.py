@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lines_s1 import CAPS_S1E12, S1E12  # noqa: E402
 from s1_common import BASE, LIGHT, at, outro_fine, pic, ring, under  # noqa: E402,F401
 
-PICS = {"giorgio": pic("ep11_s8_giorgio"), "scatola": pic("ep12_s1_scatola"), "lettera": pic("ep12_s2_lettera"), "mano": pic("ep12_s3_mano"),
+PICS = {"giorgio": pic("ep11_s8_giorgio"), "scatola": pic("ep12_s1_scatola"), "lettera_r": pic("ep12_s2_lettera_r"), "lettera_a": pic("ep12_s2_lettera_a"), "lettera": pic("ep12_s2_lettera"), "mano": pic("ep12_s3_mano"),
         "entrare": pic("ep12_s4_entrare"), "scatto": pic("ep12_s5_autoscatto"), "inmezzo": pic("ep12_s6_inmezzo"), "foto": pic("ep12_s7_foto")}
 from pos_s1e09_11 import P11, P12 as P  # noqa: E402
 
@@ -20,17 +20,19 @@ SHOTS = {
     # first frame: the lid of the box of puntata 1 with her handwriting, «per quando non ci sarò più»
     "hook": [(0, "scatola", at(*P["etichetta"], 1.45, 700), at(*P["etichetta"], 1.60, 700)),
              (1, None, (0.50, 0.46, 1.08), (0.50, 0.47, 1.02))],
-    "t1": [(0, "lettera", (0.50, 0.50, 1.00), at(*P["lettera"], 1.12, 700)),
-           (1, None, at(*P["riga1"], 1.40, 700), at(*P["riga1"], 1.48, 700)),
+    "t1": [(0, "lettera_r", (0.50, 0.50, 1.00), at(*P["lettera"], 1.12, 700)),
+           (1, "lettera_a", at(*P["riga1"], 1.36, 700), at(*P["riga1"], 1.44, 700),
+            {"puzzle": {"mode": "dissolve", "front": "lettera_r", "t_go": 0.0, "dur": 0.45}}),
            (2, None, at(*P["riga1"], 1.60, 720), at(*P["riga1"], 1.72, 720)),
-           (3, None, at(*P["riga2"], 1.60, 740), at(*P["riga2"], 1.80, 740))],
+           (3, "lettera", at(*P["riga2"], 1.60, 740), at(*P["riga2"], 1.80, 740),
+            {"puzzle": {"mode": "dissolve", "front": "lettera_a", "t_go": 0.0, "dur": 0.45}})],
     "t2": [(0, "mano", (0.50, 0.50, 1.02), at(*P["mano"], 1.14, 720)),
            (1, None, at(*P["mano"], 1.50, 720), at(*P["mano"], 1.60, 720)),
            (2, None, at(*P["mano"], 1.60, 720), at(*P["mano"], 1.72, 720))],
     "t3": [(0, "entrare", (0.50, 0.50, 1.02), (0.50, 0.48, 1.08)),
            (1, None, at(*P["visi"], 1.35, 660), at(*P["visi"], 1.45, 660)),
            (2, None, at(*P["visi"], 1.75, 660), at(*P["visi"], 1.98, 660))],
-    "t4": [(0, "scatto", (0.50, 0.50, 1.02), (0.50, 0.48, 1.08)),
+    "t4": [(0, "scatto", at(0.46, P["macchina"][1], 1.12, 985), at(0.44, P["macchina"][1], 1.20, 1000)),
            (1, None, at(*P["tre"], 1.60, 700), at(*P["ric_lato"], 1.80, 700)),
            (2, "inmezzo", (0.50, 0.50, 1.02), at(*P["presa"], 1.15, 660)),
            (3, None, at(*P["presa"], 1.45, 660), at(*P["presa"], 1.62, 660))],

@@ -1,0 +1,36 @@
+{
+  "id": "s1e10_ventisette",
+  "video": "s1e10_ventisette.mp4",
+  "cover": "s1e10_ventisette.jpg",
+  "duration_s": 34.41,
+  "publish_at": "2026-12-30T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Ventisette foto di me sul mio zerbino · Puntata 10",
+    "description": "Una foto per ogni anno della mia vita, tutte scattate da lontano dallo sconosciuto. Dietro ognuna mia madre ha scritto qualcosa. Dietro l'ultima ha scritto lui: domani all'alba, al pontile.\n\nLo sconosciuto nelle foto · puntata 10 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 10,
+    "method": "storia-perfetta"
+  }
+}

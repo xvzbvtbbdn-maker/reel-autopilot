@@ -15,7 +15,9 @@ HI = LO + "hi/"
 
 def ep9(P):
     bake(HI + "ep09_s1_fuoco.jpg", HI + "ep09_s1_fuoco_x.jpg", P["fuoco"])
-    bake(HI + "ep09_s6_pezzo.jpg", HI + "ep09_s6_pezzo_x.jpg", P["pezzo"])
+    im = corsivo(cv2.imread(HI + "ep09_s6_pezzo.jpg"), P["pezzo_righe"], (52, 66, 116), 0.62)      # what is left of the lines around
+    cv2.imwrite("/tmp/pezzo_a.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 97])
+    bake("/tmp/pezzo_a.jpg", HI + "ep09_s6_pezzo_x.jpg", P["pezzo"])
 
 
 def ep10(P):
@@ -23,7 +25,19 @@ def ep10(P):
     bake(HI + "ep10_s8_ultima.jpg", HI + "ep10_s8_ultima_x.jpg", P["ultima"])
 
 
+def ep12(P):
+    bake(HI + "ep12_s1_scatola.jpg", HI + "ep12_s1_scatola_x.jpg", P["scatola"])
+    # the words come out as they are read: unreadable lines (as in his father's hands), then the first two lines, then all
+    im = corsivo(cv2.imread(HI + "ep12_s2_lettera.jpg"), [(236 / 756, 522 / 756, y / 1344, -0.012) for y in (362, 404, 446, 488, 530, 572)]
+                 + [(236 / 756, 400 / 756, 612 / 1344, -0.012)], (46, 60, 112), 0.62, seed=9)
+    cv2.imwrite(HI + "ep12_s2_lettera_r.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 95])
+    bake(HI + "ep12_s2_lettera.jpg", HI + "ep12_s2_lettera_a.jpg", P["lettera"][:2])
+    bake(HI + "ep12_s2_lettera.jpg", HI + "ep12_s2_lettera_x.jpg", P["lettera"])
+
+
 def ep11(P):
+    im = corsivo(cv2.imread(HI + "ep11_s8_giorgio.jpg"), P["giorgio_righe"], (46, 60, 112), 0.70, seed=9)   # written, not readable yet
+    cv2.imwrite(HI + "ep11_s8_giorgio_x.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 95])
     controluce(P["lettera"], P["parola"], P["righe"])
 
 
@@ -105,5 +119,5 @@ def controluce(items, word, righe):
 if __name__ == "__main__":
     from specs.pos_s1e09_11 import POS
     for n in (sys.argv[1:] or ["9", "10", "11"]):
-        {"9": ep9, "10": ep10, "11": ep11}[n](POS[int(n)])
+        {"9": ep9, "10": ep10, "11": ep11, "12": ep12}[n](POS[int(n)])
         print("puntata", n, "ok")

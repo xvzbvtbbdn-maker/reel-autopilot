@@ -18,8 +18,8 @@ SHOTS = {
     "recap": [(0, "giorgio8", (0.50, 0.505, 1.05), (0.50, 0.50, 1.10), {"desat0": 0.90, "desat": 0.90}),
               (1, None, (0.50, 0.50, 1.10), (0.50, 0.49, 1.16), {"desat0": 0.90, "desat": 0.90})],
     # first frame: the envelope with his name, already burning
-    "hook": [(0, "fuoco", at(*P["busta"], 1.12, 700), at(*P["busta"], 1.30, 700)),
-             (1, None, at(*P["scritta"], 1.75, 700), at(*P["scritta"], 1.98, 700))],
+    "hook": [(0, "fuoco", at(*P["busta"], 1.38, 720), at(*P["busta"], 1.56, 720)),
+             (1, None, at(*P["scritta"], 2.05, 700), at(*P["scritta"], 2.35, 700))],
     "t1": [(0, "giorgio", (0.50, 0.50, 1.00), (0.50, 0.49, 1.06)),
            (1, None, at(*P["viso"], 1.40, 680), at(*P["viso"], 1.50, 680)),
            (2, None, at(*P["viso"], 1.90, 680), at(*P["viso"], 2.12, 680))],
@@ -31,9 +31,9 @@ SHOTS = {
     "t3": [(0, "cenere", (0.50, 0.50, 1.00), (0.50, 0.49, 1.05)),
            (1, None, at(*P["pezzo"], 1.40, 720), at(*P["pezzo"], 1.55, 720)),
            (2, None, at(*P["pezzo"], 1.90, 720), at(*P["pezzo"], 2.05, 720))],
-    "cta": [(0, "pezzo", (0.50, 0.47, 1.04), (0.50, 0.46, 1.10)),
-            (1, None, at(*P["riga"], 1.18, 700), at(*P["riga"], 1.34, 700))],
-    "outro": outro_shots(None, at(*P["riga"], 1.10, 430), 10),
+    "cta": [(0, "pezzo", (0.50, 0.44, 1.10), (0.49, 0.43, 1.18)),
+            (1, None, at(*P["riga"], 1.45, 720), at(*P["riga"], 1.72, 720))],
+    "outro": outro_shots(None, at(*P["riga"], 1.12, 430), 10),
 }
 
 SPEC = dict(BASE,
