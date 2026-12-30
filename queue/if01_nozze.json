@@ -1,0 +1,36 @@
+{
+  "id": "if01_nozze",
+  "video": "if01_nozze.mp4",
+  "cover": "if01_nozze.jpg",
+  "duration_s": 65.2,
+  "publish_at": "2027-01-01T13:00:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Mi arrestano il giorno del mio matrimonio · Puntata 1",
+    "description": "Marsiglia, 1815. Ho diciannove anni, sto sposando Mercédès e da ieri sono capitano. Poi entrano tre gendarmi e mi portano via dalla festa. Nessuno mi dice chi mi accusa.\n\nIl prigioniero del Castello d'If · puntata 1 di 9.\n\nLiberamente ispirata a «Il conte di Montecristo» di Alexandre Dumas. Voce narrante e immagini generate con l'IA.\n\n#ilcontedimontecristo #booktokitalia #classici #storie #mistero",
+    "tags": [
+      "ilcontedimontecristo",
+      "booktokitalia",
+      "classici",
+      "storie",
+      "mistero"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "castello_if",
+    "episode": 1,
+    "method": "classici-prima-persona"
+  }
+}
