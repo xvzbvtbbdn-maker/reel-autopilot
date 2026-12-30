@@ -32,5 +32,14 @@
     "series": "lo_sconosciuto_nelle_foto",
     "episode": 11,
     "method": "storia-perfetta"
+  },
+  "status": {
+    "youtube": {
+      "id": "rY-jqgFScws",
+      "url": "https://www.youtube.com/shorts/rY-jqgFScws",
+      "scheduled_for": "2026-12-31T12:00:00Z",
+      "uploaded_at": "2026-12-30T16:23:26+00:00",
+      "published_at": "2026-12-31T13:00:00+01:00"
+    }
   }
 }
