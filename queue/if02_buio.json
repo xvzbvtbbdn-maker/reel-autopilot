@@ -1,0 +1,36 @@
+{
+  "id": "if02_buio",
+  "video": "if02_buio.mp4",
+  "cover": "if02_buio.jpg",
+  "duration_s": 63.23,
+  "publish_at": "2027-01-01T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Dopo quattordici anni di cella, una pietra si muove · Puntata 2",
+    "description": "Sono chiuso nel Castello d'If da quattordici anni e nessuno mi ha detto perché. Ho smesso di contare i giorni e di sperare. Poi, una notte, appoggio la mano al muro e sento un colpo.\n\nIl prigioniero del Castello d'If · puntata 2 di 9.\n\nLiberamente ispirata a «Il conte di Montecristo» di Alexandre Dumas. Voce narrante e immagini generate con l'IA.\n\n#ilcontedimontecristo #booktokitalia #classici #storie #mistero",
+    "tags": [
+      "ilcontedimontecristo",
+      "booktokitalia",
+      "classici",
+      "storie",
+      "mistero"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "castello_if",
+    "episode": 2,
+    "method": "classici-prima-persona"
+  }
+}
