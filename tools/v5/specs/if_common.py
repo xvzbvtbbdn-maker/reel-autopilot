@@ -38,13 +38,14 @@ def outro_shots(f, n_next, fine=False):
               "cards": [(top, 540, 730, ON, False), (btn, 540, 935, 0.06, True)]})]
 
 
-BASE = dict(_BASE, voice_target=62.0, tempo_above=72.0)
+# a little more air between sentences than in the 30 s stories (0.17/0.21); the final video stays just above the minute
+BASE = dict(_BASE, voice_target=64.0, tempo_above=74.0, pause_comma=0.20, pause_stop=0.26)
 
 
 def spec(n, lines, caps, file, **kw):
     """the part of SPEC that is the same in every episode"""
     d = dict(BASE, work=f"/home/claude/v5/work/if{n:02d}", stem=f"if{n:02d}", lines=lines, caps=caps,
              src=f"{SERIE} · {n}", src_screen=f"{SERIE} · {n}", series=(SERIE, n), file=file, sfx=[],
-             gap_after={"recap": 0.30, "cta": 0.6})
+             gap_after=dict({"recap": 0.30, "cta": 0.6}, **kw.pop("gaps", {})))
     d.update(kw)
     return d

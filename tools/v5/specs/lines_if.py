@@ -11,6 +11,7 @@ Cosa cambia rispetto alla bozza di Gemini, e perche':
 - quattro svolte prese dal romanzo che mancavano: il cunicolo sbagliato di Faria, la mano sinistra, il nome sulla busta
   (il padre del magistrato), Mercedes moglie del pescatore; e l'anello della puntata 1 torna nell'ultima.
 
+Voti di Gemini ai ganci (30/12, pareri di un'altra IA): 9 8 8 9 8 9 9 7 8; l'8 e il 9 riscritti dopo il voto.
 Dopo la lettura critica (ecc:marketing-agent, 30/12): un solo nome a voce, Mercedes; gli altri sono «il contabile», «il
 pescatore», «il magistrato», «il vecchio», cosi' chi arriva a meta' serie capisce; il coltello, l'isola e l'anello hanno un perche'.
 
@@ -27,7 +28,7 @@ def outro(cosa, n):
 IF01 = {
     "hook": "È il giorno del mio matrimonio. | ^Tra un minuto mi arrestano.",
     "t1": "Marsiglia, milleottocentoquindici. | Ho diciannove anni, | e da ieri sono il capitano | ^della nave più bella del porto.",
-    "t2": "Lei si chiama Mersedès. | Mi guarda come se nella sala | ^ci fossimo solo noi due.",
+    "t2": "Lei si chiama Mersedès. | Mi guarda come se al mondo | ^ci fossimo solo noi due.",
     "t3": "Ma in fondo al cortile | due invitati stanno in disparte: | il contabile della mia nave | e un pescatore, vecchio amico di lei. | Parlano piano, | ^e guardano me.",
     "t4": "Poi la porta si spalanca. | Entrano tre gendarmi. | Il primo non chiede chi sono: | ^mi punta il dito contro.",
     "t5": "Sento il ferro freddo sui polsi. | Chiedo che cosa ho fatto. | Chiedo almeno chi mi accusa. | ^Nessuno mi risponde.",
@@ -148,7 +149,7 @@ IF07 = {
 
 IF08 = {
     "recap": "Ho trovato un tesoro, | e nessuno sa che sono vivo.",
-    "hook": "Stringo la mano all'uomo che mi ha rovinato. | ^Lui non mi riconosce.",
+    "hook": "Stringo la mano all'uomo che mi ha fatto sparire. | ^Non ha idea di chi sono.",
     "t1": "Il ragazzo di Marsiglia non c'è più. | Nello specchio vedo un uomo vestito di nero, | "
           "che sorride senza allegria. | Mi faccio chiamare | ^il Conte di Montecristo.",
     "t2": "Stasera, a Parigi, | i tre che mi hanno tradito | sono in questa sala. | "
@@ -164,7 +165,7 @@ IF08 = {
 
 IF09 = {
     "recap": "Nessuno mi ha riconosciuto. | Tranne Mersedès.",
-    "hook": "Ho rovinato i tre uomini che mi hanno tradito | ^senza toccarli con un dito.",
+    "hook": "Tre uomini mi hanno tradito. | ^Li ho rovinati senza toccarli con un dito.",
     "t1": "Mi è bastata la verità. | Tre segreti, | ^uno per ciascuno.",
     "t2": "Il banchiere rischiava i soldi degli altri. | L'ho solo lasciato fare. | In un mese | ^la sua cassaforte era vuota.",
     "t3": "Il procuratore faceva sparire la gente. | In tribunale, davanti a tutti, | è venuto fuori il suo segreto. | "

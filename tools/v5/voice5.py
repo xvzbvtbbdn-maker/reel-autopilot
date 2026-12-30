@@ -424,6 +424,23 @@ VOICE_A3 = dict(
 )
 
 
+def measured(path, y, sim_ref):
+    """words, liveliness, pitch and likeness of a take; kept on disk (30/12/2026), so changing a pause or a choice does not
+    cost ten minutes again"""
+    import hashlib
+    st = os.stat(path)
+    ck = f"/home/claude/v5/cache/takes/{hashlib.sha1(f'{path}|{st.st_mtime}|{st.st_size}|{sim_ref}'.encode()).hexdigest()}.json"
+    if os.path.exists(ck):
+        d = json.load(open(ck))
+        return [tuple(w) for w in d["ws"]], d["lv"], d["hz"], d["sim"]
+    ws = asr_words(y)
+    lv, hz = pitch_traits(y)
+    sim = a_likeness(y, sim_ref) if sim_ref else 0.0
+    os.makedirs(os.path.dirname(ck), exist_ok=True)
+    json.dump(dict(ws=[[w, float(a), float(b)] for w, a, b in ws], lv=float(lv), hz=float(hz or 0.0), sim=float(sim)), open(ck, "w"))
+    return ws, lv, hz, sim
+
+
 def build(spec_path, takes_dir, target=None):
     sp = importlib.util.spec_from_file_location("spec", spec_path)
     m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
@@ -447,17 +464,15 @@ def build(spec_path, takes_dir, target=None):
             x = load(os.path.join(takes_dir, f))
             y, off = trim(x)
             y = compress_pauses(y)
-            ws = asr_words(y)
+            ws, lv, hz, sim = measured(os.path.join(takes_dir, f), y, S.get("sim_ref"))
             hyp = norm_words(" ".join(w for w, _, _ in ws))
             e, _ = wer(ref, hyp)
             ok = 1.0 if squash(ref) == squash(hyp) else round(1 - e, 2)
-            lv, hz = pitch_traits(y)
             st = 12 * np.log2(hz / S["ref_hz"]) if S.get("ref_hz") and hz else 0.0
             report.append(f"{key:5s} {f:40s} {len(y)/SR:5.2f}s  corretto {ok:4.0%}  vivacità {lv:4.1f} st  "
                           f"altezza {hz:5.1f} Hz ({st:+.1f} st) | {' '.join(w for w,_,_ in ws)}")
             heard = " ".join(w for w, _, _ in ws)
             q = -max(0, line.count("?") - heard.count("?"))   # a «?» the recogniser did not hear = flat question
-            sim = a_likeness(y, S["sim_ref"]) if S.get("sim_ref") else 0.0
             if S.get("sim_ref"):
                 report[-1] += f"  somiglianza A {sim:.3f}"
             opts.append(dict(f=f, y=y, ws=ws, ok=ok, lv=lv, dur=len(y) / SR, q=q, hz=hz, st=st,
