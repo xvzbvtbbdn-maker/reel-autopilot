@@ -1,5 +1,5 @@
-"""«Il prigioniero del Castello d'If» · Puntata 4 «Il nome sulla busta» (2/1/2027 13:00). Testo: lines_if.IF04. I punti in P sono provvisori finché
-non arrivano i disegni (R25): si misurano su 756x1344 e si controllano con anteprima.py."""
+"""«Il prigioniero del Castello d'If» · Puntata 4 «Il nome sulla busta» (2/1/2027 13:00). Testo: lines_if.IF04. Punti in P misurati sui disegni di
+Gemini (756x1344, senza la cornice di carta). Scritte sulla busta e sulla lettera: contenuti/castello_if/ritocchi/scritte4.py."""
 import os
 import sys
 
@@ -12,45 +12,47 @@ PICS = {"dito": pic("ep03_s9_sguardo_verita"), "busta": pic("ep04_s1_busta"), "d
         "contabile": pic("ep04_s3_contabile"), "pescatore": pic("ep04_s4_pescatore"), "mano": pic("ep04_s5_mano_sinistra"),
         "magistrato": pic("ep04_s6_magistrato"), "occhi": pic("ep04_s7_occhi_chiusi"), "cenere": pic("ep04_s8_cenere"),
         "pugni": pic("ep04_s9_pugni")}
-P = dict(viso9=g(381, 396), nome=g(378, 470), fiamma=g(420, 640), viso=g(380, 400), dita=g(300, 420), sorriso=g(380, 330), lui=g(420, 300),
-         lei=g(330, 400), penna=g(380, 520), foglio=g(380, 600), giudice=g(380, 340), busta=g(330, 560), chiusi=g(380, 420), cenere=g(380, 520),
-         pugni=g(378, 640), vecchio=g(380, 300))
+P = dict(viso9=g(381, 396), nome=g(236, 345), viso=g(430, 430), dita=g(250, 520), sorriso=g(362, 320), lui=g(515, 330),
+         lei=g(210, 430), presa=g(525, 720), penna=g(300, 540), foglio=g(325, 330), giudice=g(370, 350), busta=g(350, 640), chiusi=g(380, 440),
+         carta=g(345, 470), sigillo=g(375, 705), pugni=g(380, 905), pugno=g(507, 905), vecchio=g(400, 390))
 
 SHOTS = {
     "recap": [(0, "dito", at(*P["viso9"], 1.25, 640), at(*P["viso9"], 1.32, 640), {"desat0": 0.90, "desat": 0.90}),
               (1, None, at(*P["viso9"], 1.55, 650), at(*P["viso9"], 1.65, 650), {"desat0": 0.90, "desat": 0.90})],
     # first frame: the name on the envelope, the flame already at its corner
-    "hook": [(0, "busta", at(*P["nome"], 1.30, 680), at(*P["nome"], 1.45, 680)),
-             (1, None, at(*P["nome"], 1.90, 680), at(*P["nome"], 2.15, 680))],
+    "hook": [(0, "busta", at(*P["nome"], 1.28, 640), at(*P["nome"], 1.42, 680)),
+             (1, None, at(*P["nome"], 1.80, 740), at(*P["nome"], 2.02, 740))],
     "t1": [(0, "due", (0.50, 0.46, 1.04), at(*P["viso"], 1.14, 620)),
-           (2, None, at(*P["dita"], 1.60, 680), at(*P["dita"], 1.70, 680)),
+           (2, None, at(*P["dita"], 1.55, 720), at(*P["dita"], 1.66, 720)),
            (4, None, at(*P["viso"], 1.90, 660), at(*P["viso"], 2.10, 660))],
     "t2": [(0, "contabile", (0.50, 0.46, 1.04), at(*P["sorriso"], 1.14, 600)),
-           (1, None, at(*P["sorriso"], 1.90, 650), at(*P["sorriso"], 2.05, 650)),
+           (1, None, at(*P["sorriso"], 1.95, 660), at(*P["sorriso"], 2.10, 660)),
            (3, None, at(*P["sorriso"], 1.35, 620), at(*P["sorriso"], 1.50, 620), {"desat": 0.25})],
-    "t3": [(0, "due", at(*P["dita"], 1.80, 680), at(*P["dita"], 1.92, 680)),
+    # «e non la lasciava»: his hand on her shoulder
+    "t3": [(0, "due", at(*P["dita"], 1.72, 720), at(*P["dita"], 1.82, 720)),
            (2, "pescatore", at(*P["lui"], 1.70, 640), at(*P["lui"], 1.82, 640)),
            (3, None, (0.50, 0.46, 1.04), at(*P["lei"], 1.16, 640)),
-           (4, None, at(*P["lui"], 1.95, 650), at(*P["lui"], 2.20, 650))],
-    "t4": [(0, "mano", (0.50, 0.46, 1.06), at(*P["foglio"], 1.16, 760)),
-           (1, None, at(*P["foglio"], 1.60, 760), at(*P["foglio"], 1.70, 760)),
+           (4, None, at(*P["presa"], 1.75, 700), at(*P["presa"], 2.00, 700))],
+    "t4": [(0, "mano", (0.50, 0.46, 1.06), at(*P["foglio"], 1.20, 640)),
+           (1, None, at(*P["foglio"], 1.58, 680), at(*P["foglio"], 1.66, 680)),
            (2, None, at(*P["penna"], 1.90, 700), at(*P["penna"], 2.05, 700)),
            (3, None, at(*P["penna"], 1.40, 700), at(*P["penna"], 1.30, 700))],
-    "t5": [(0, "mano", at(*P["foglio"], 1.25, 760), at(*P["foglio"], 1.18, 760), {"dim": 0.20}),
-           (2, "magistrato", at(*P["busta"], 1.60, 740), at(*P["busta"], 1.50, 740)),
+    # the third man: first the envelope in his hand, no eyes, then the face
+    "t5": [(0, "mano", at(*P["foglio"], 1.25, 700), at(*P["foglio"], 1.18, 700), {"dim": 0.20}),
+           (2, "magistrato", at(*P["busta"], 1.70, 590), at(*P["busta"], 1.60, 590)),
            (3, None, at(*P["giudice"], 1.60, 640), at(*P["giudice"], 1.90, 640))],
     "t6": [(0, "due", at(*P["viso"], 1.60, 640), at(*P["viso"], 1.72, 640)),
-           (2, "busta", at(*P["nome"], 1.75, 680), at(*P["nome"], 1.90, 680)),
-           (3, "occhi", at(*P["chiusi"], 1.15, 640), at(*P["chiusi"], 1.25, 640)),
-           (4, None, at(*P["chiusi"], 1.75, 660), at(*P["chiusi"], 2.00, 660))],
-    "t7": [(0, "cenere", (0.50, 0.46, 1.04), at(*P["cenere"], 1.16, 680)),
-           (1, None, at(*P["cenere"], 1.70, 700), at(*P["cenere"], 1.85, 700)),
-           (2, None, at(*P["cenere"], 2.20, 700), at(*P["cenere"], 2.45, 700), {"desat": 0.25})],
-    "cta": [(0, "pugni", at(*P["pugni"], 1.70, 780), at(*P["pugni"], 1.82, 780)),
-            (1, None, at(*P["vecchio"], 1.50, 600), at(*P["vecchio"], 1.65, 600)),
+           (2, "busta", at(*P["nome"], 1.72, 740), at(*P["nome"], 1.86, 740)),
+           (3, "occhi", at(*P["chiusi"], 1.12, 640), at(*P["chiusi"], 1.22, 640)),
+           (4, None, at(*P["chiusi"], 1.70, 660), at(*P["chiusi"], 1.95, 660))],
+    "t7": [(0, "cenere", (0.50, 0.46, 1.04), at(*P["sigillo"], 1.16, 860)),
+           (1, None, at(*P["carta"], 1.70, 680), at(*P["carta"], 1.85, 680)),
+           (2, None, at(*P["sigillo"], 2.15, 700), at(*P["sigillo"], 2.45, 700), {"desat": 0.25})],
+    "cta": [(0, "pugni", at(*P["pugni"], 1.62, 760), at(*P["pugni"], 1.74, 760)),
+            (1, None, at(*P["vecchio"], 1.50, 620), at(*P["vecchio"], 1.65, 620)),
             (3, None, at(*P["vecchio"], 1.95, 640), at(*P["vecchio"], 2.10, 640)),
-            (5, None, at(*P["pugni"], 1.30, 860), at(*P["pugni"], 1.55, 860), {"desat": 0.25})],
-    "outro": outro_shots(at(*P["pugni"], 1.20, 760), 5),
+            (5, None, at(*P["pugno"], 2.05, 700), at(*P["pugno"], 2.40, 700), {"desat": 0.25})],
+    "outro": outro_shots(at(*P["pugni"], 1.20, 1180), 5),
 }
 
 SPEC = spec(4, EPS[4], caps(4), "if04_busta", set=PICS["busta"], pics=PICS, shots=SHOTS,
