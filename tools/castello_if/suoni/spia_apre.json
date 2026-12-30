@@ -1,0 +1,5 @@
+{"name":"spia_apre","says":"the iron shutter of a prison door's spy hole pulled open","space":"room",
+ "layers":[
+  {"sound":"lock/latch","pitch":-6,"at":0.0,"gain":-1},
+  {"sound":"door/creak","pitch":5,"cut":[0.35,0.85],"at":0.10,"gain":-10},
+  {"sound":"gate/metal","pitch":4,"cut":[0,0.6],"at":0.42,"gain":-3,"fade_out":0.25}]}

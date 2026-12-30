@@ -1,0 +1,4 @@
+{"name":"sabbia","says":"dust and crumbs of mortar falling along a wall","space":"dry",
+ "layers":[
+  {"sound":"step/gravel","pitch":7,"highpass":1800,"gain":0,"scatter":{"rate":14,"dur":1.5,"pitch":3,"gain":9}},
+  {"source":"noise","color":"white","dur":1.6,"highpass":3500,"gain":-20,"fade_in":0.2,"decay":1.2}]}

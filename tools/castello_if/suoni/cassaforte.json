@@ -1,0 +1,1 @@
+{"name": "cassaforte", "says": "the heavy door of an old safe", "space": "hall", "layers": [{"sound": "gate/metal", "pitch": -7, "at": 0.0, "cut": [0, 1.6], "gain": 0, "fade_out": 0.6}, {"sound": "lock/latch", "pitch": -9, "at": 0.05, "gain": -4}]}

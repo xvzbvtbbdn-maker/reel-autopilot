@@ -1,0 +1,1 @@
+{"name": "legno", "says": "a pick hitting a buried wooden chest", "space": "room", "layers": [{"sound": "step/gravel", "at": 0.0, "pitch": -3, "gain": -5}, {"sound": "door/knock", "pitch": -9, "at": 0.42, "gain": 0}, {"sound": "step/wood", "pitch": -7, "at": 0.42, "gain": -4}]}

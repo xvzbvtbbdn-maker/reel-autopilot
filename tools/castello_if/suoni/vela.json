@@ -1,0 +1,1 @@
+{"name": "vela", "says": "a sail filling with wind", "space": "dry", "layers": [{"sound": "cloth/flag", "pitch": -8, "at": 0.0}, {"sound": "cloth/flag", "seed": 1, "pitch": -7, "at": 0.9, "gain": -4}, {"sound": "waves/sand", "dur": 5.0, "gain": -9, "fade_in": 0.3, "fade_out": 1.5}, {"sound": "door/creak", "pitch": -8, "at": 1.4, "cut": [0.2, 1.2], "gain": -13, "fade_out": 0.4}]}

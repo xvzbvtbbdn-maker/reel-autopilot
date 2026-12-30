@@ -1,0 +1,1 @@
+{"name": "bufera", "says": "wind and sea at night on a rock", "space": "dry", "layers": [{"sound": "wind/mountain", "dur": 9, "gain": -2}, {"sound": "waves/rocks", "dur": 9, "lowpass": 2600, "gain": -3}]}

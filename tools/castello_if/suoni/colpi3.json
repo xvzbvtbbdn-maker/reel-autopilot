@@ -1,0 +1,5 @@
+{"name":"colpi3","says":"three knocks of a fist on a stone wall, close","space":"room",
+ "layers":[
+  {"sound":"door/knock","pitch":-9,"lowpass":1400,"at":0.02,"gain":0},{"sound":"step/stone","pitch":-7,"lowpass":3200,"at":0.02,"gain":-7},
+  {"sound":"door/knock","seed":1,"pitch":-9,"lowpass":1400,"at":0.40,"gain":-1},{"sound":"step/stone","seed":1,"pitch":-7,"lowpass":3200,"at":0.40,"gain":-8},
+  {"sound":"door/knock","seed":2,"pitch":-9.5,"lowpass":1400,"at":0.80,"gain":0},{"sound":"step/stone","seed":2,"pitch":-7,"lowpass":3200,"at":0.80,"gain":-7}]}

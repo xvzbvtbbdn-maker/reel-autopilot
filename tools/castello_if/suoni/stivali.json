@@ -1,0 +1,6 @@
+{"name":"stivali","says":"a guard's heavy boots coming closer along a stone corridor","space":"hall",
+ "layers":[
+  {"sound":"step/concrete","pitch":-5,"at":0.0,"lowpass":1500,"gain":-9},{"sound":"step/concrete","seed":1,"pitch":-5.5,"at":0.62,"lowpass":1800,"gain":-7},
+  {"sound":"step/concrete","seed":2,"pitch":-5,"at":1.22,"lowpass":2200,"gain":-4.5},{"sound":"step/concrete","seed":3,"pitch":-5.5,"at":1.84,"lowpass":2800,"gain":-2.5},
+  {"sound":"step/concrete","seed":4,"pitch":-5,"at":2.44,"lowpass":3600,"gain":0},
+  {"sound":"keys/jingle","at":1.86,"lowpass":4200,"gain":-20},{"sound":"keys/jingle","seed":1,"at":2.46,"lowpass":5000,"gain":-18}]}

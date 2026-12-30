@@ -1,0 +1,1 @@
+{"name": "caduta", "says": "falling through the wind", "space": "dry", "layers": [{"sound": "wind/mountain", "dur": 2.4, "pitch": 4, "swell": 2.0, "gain": 0}, {"sound": "cloth/flag", "pitch": -2, "at": 0.5, "gain": -8}, {"sound": "cloth/flag", "seed": 1, "pitch": -1, "at": 1.3, "gain": -6}]}

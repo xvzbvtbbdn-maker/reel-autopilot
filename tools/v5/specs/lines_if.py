@@ -15,6 +15,8 @@ Voti di Gemini ai ganci (30/12, pareri di un'altra IA): 9 8 8 9 8 9 9 7 8; l'8 e
 Dopo la lettura critica (ecc:marketing-agent, 30/12): un solo nome a voce, Mercedes; gli altri sono «il contabile», «il
 pescatore», «il magistrato», «il vecchio», cosi' chi arriva a meta' serie capisce; il coltello, l'isola e l'anello hanno un perche'.
 
+«Cunicolo» il riconoscitore lo sente sempre «cicolo» (16 letture su 16): al suo posto «dentro il muro» e «il buco nel muro».
+
 | separa i sottotitoli, ^ e' la parola/frase con l'accento. I nomi francesi sono scritti come si pronunciano (TTS) e
 CAPS_IF li rimette giusti sullo schermo."""
 
@@ -98,7 +100,7 @@ IF04 = {
 IF05 = {
     "recap": "So chi mi ha tradito, | ma sono chiuso in una cella.",
     "hook": "Un vecchio prigioniero mi ha regalato un tesoro. | ^Ma siamo in cella tutti e due.",
-    "t1": "Ogni notte striscio nel cunicolo fino a lui. | Mi insegna quattro lingue, | la matematica, la storia, | "
+    "t1": "Ogni notte passo dentro il muro, | fino alla sua cella. | Mi insegna quattro lingue, | la matematica, la storia, | "
           "^e come si sta in mezzo ai potenti.",
     "t2": "Sono entrato qui che ero un ragazzo. | Adesso, quando parlo, | ^non mi riconosco.",
     "t3": "Poi una sera il vecchio cade. | Lo sdraio sulla paglia. | Respira sempre più piano, | ma vuole dirmi una cosa.",
@@ -107,7 +109,7 @@ IF05 = {
           "^Montecristo.",
     "t6": "«Se esci di qui, è tua.» | Mi stringe la mano. | Poi, piano piano, | ^la lascia andare.",
     "t7": "La mattina le guardie lo cuciono | in un sacco di tela | e lo lasciano lì. | ^Stanotte lo porteranno fuori.",
-    "cta": "Fuori. | Aspetto quella parola da quattordici anni. | Guardo il sacco. | Guardo il cunicolo. | "
+    "cta": "Fuori. | Aspetto quella parola da quattordici anni. | Guardo il sacco. | Guardo il buco nel muro. | "
            "^E capisco come si esce da qui.",
     "outro": outro("se funziona", "sei"),
 }
@@ -154,9 +156,9 @@ IF08 = {
           "che sorride senza allegria. | Mi faccio chiamare | ^il Conte di Montecristo.",
     "t2": "Stasera, a Parigi, | i tre che mi hanno tradito | sono in questa sala. | "
           "Il contabile adesso è un banchiere. | ^Uno dei più ricchi della città.",
-    "t3": "Il magistrato è il procuratore del re. | È lui che decide | ^chi finisce in prigione.",
+    "t3": "Il magistrato è il procuratore del re. | È lui che decide | chi finisce in prigione. | ^Con me ci ha messo cinque minuti.",
     "t4": "E il pescatore è un generale, | pieno di medaglie. | ^«Le presento mia moglie», mi dice.",
-    "t5": "Lei si volta. | ^È Mersedès.",
+    "t5": "Lei si volta. | Ha ancora la croce d'oro al collo. | ^È Mersedès.",
     "t6": "Loro tre ridono con me, | mi invitano a cena, | mi chiamano amico. | ^E nessuno mi guarda davvero.",
     "t7": "Lei sì. | Il ventaglio le cade di mano. | Non dice una parola. | ^Le tremano solo le labbra.",
     "cta": "È l'unica al mondo che mi ha riconosciuto. | E domani comincia la mia vendetta: | ^contro suo marito.",

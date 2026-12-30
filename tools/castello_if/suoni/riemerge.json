@@ -1,0 +1,1 @@
+{"name": "riemerge", "says": "a man breaking the surface and breathing in", "space": "dry", "layers": [{"sound": "splash/small", "pitch": -3, "at": 0.0}, {"sound": "splash/plunge", "pitch": -4, "at": 0.08, "gain": -3}, {"sound": "gasp/breath", "pitch": -4, "at": 0.3, "gain": -2}, {"sound": "waves/rocks", "dur": 3.0, "at": 0.2, "gain": -12, "fade_in": 0.4, "fade_out": 1.2}]}

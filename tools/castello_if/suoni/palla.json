@@ -1,0 +1,1 @@
+{"name": "palla", "says": "an iron ball and its chain dropped on rock", "space": "hall", "layers": [{"sound": "chain/rattle", "pitch": -5, "at": 0.0, "gain": -3}, {"sound": "metal/drop", "pitch": -9, "at": 0.62, "gain": 0}, {"sound": "step/stone", "pitch": -10, "at": 0.62, "gain": -2}]}

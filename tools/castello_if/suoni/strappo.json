@@ -1,0 +1,1 @@
+{"name": "strappo", "says": "a knife tearing sackcloth", "space": "booth", "layers": [{"sound": "cloth/tear", "pitch": -4, "at": 0.0}, {"sound": "cloth/tear", "seed": 1, "pitch": -2, "at": 0.75, "gain": -3}]}

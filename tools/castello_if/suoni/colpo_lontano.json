@@ -1,0 +1,2 @@
+{"name":"colpo_lontano","says":"one knock heard through a thick stone wall","space":"hall",
+ "layers":[{"sound":"door/knock","pitch":-11,"lowpass":1100,"at":0.02,"gain":0},{"sound":"step/stone","pitch":-9,"lowpass":1700,"at":0.02,"gain":-9}]}

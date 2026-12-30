@@ -1,0 +1,1 @@
+{"name": "paglia", "says": "a body laid down on straw", "space": "room", "layers": [{"sound": "step/leaves", "pitch": -3, "at": 0.0, "gain": -2}, {"sound": "cloth/rustle", "pitch": -3, "at": 0.05, "gain": -4}, {"sound": "thump/soft", "pitch": -3, "at": 0.22, "gain": 0}, {"sound": "step/leaves", "seed": 1, "pitch": -2, "at": 0.42, "gain": -7}]}

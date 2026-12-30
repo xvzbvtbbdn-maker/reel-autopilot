@@ -1,0 +1,1 @@
+{"name": "pergamena", "says": "an old parchment unrolled", "space": "room", "layers": [{"sound": "paper/page", "pitch": -3, "at": 0.0}, {"sound": "paper/crumple", "pitch": -2, "at": 0.25, "cut": [0, 0.55], "gain": -9, "fade_out": 0.2}]}

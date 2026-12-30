@@ -1,0 +1,1 @@
+{"name": "oro", "says": "two hands full of old coins", "space": "hall", "layers": [{"sound": "coins/handful", "pitch": -2, "at": 0.0}, {"sound": "coins/floor", "pitch": -2, "at": 0.55, "gain": -4}, {"sound": "coin/drop", "pitch": -1, "at": 1.0, "gain": -10}]}

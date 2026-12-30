@@ -1,0 +1,1 @@
+{"name": "barca", "says": "a small wooden boat on a calm sea", "space": "dry", "layers": [{"sound": "waves/sand", "dur": 6.0, "gain": -4, "fade_out": 1.2}, {"sound": "door/creak", "pitch": -7, "at": 0.6, "cut": [0.2, 1.4], "gain": -10, "fade_out": 0.4}, {"sound": "door/creak", "seed": 1, "pitch": -8, "at": 3.0, "cut": [0.2, 1.3], "gain": -11, "fade_out": 0.4}]}

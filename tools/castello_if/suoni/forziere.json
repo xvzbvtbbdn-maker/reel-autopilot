@@ -1,0 +1,1 @@
+{"name": "forziere", "says": "a rusty lock broken and a heavy lid lifted", "space": "hall", "layers": [{"sound": "metal/drop", "pitch": -3, "at": 0.0, "cut": [0, 0.5], "gain": -2, "fade_out": 0.2}, {"sound": "lock/latch", "pitch": -7, "at": 0.1, "gain": -3}, {"sound": "door/creak", "pitch": -5, "at": 0.62, "cut": [0.1, 1.5], "gain": -3, "fade_out": 0.3}]}

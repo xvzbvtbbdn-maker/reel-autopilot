@@ -1,0 +1,5 @@
+{"name":"graffio","says":"a metal spoon scraping dry mortar, three strokes","space":"dry",
+ "layers":[
+  {"sound":"cabasa/hit","pitch":-7,"at":0.00,"stretch":2,"gain":0},{"sound":"step/gravel","pitch":3,"at":0.03,"gain":-5},
+  {"sound":"cabasa/hit","seed":1,"pitch":-8,"at":0.42,"stretch":2,"gain":-1},{"sound":"step/gravel","seed":1,"pitch":4,"at":0.45,"gain":-6},
+  {"sound":"cabasa/hit","seed":2,"pitch":-7,"at":0.86,"stretch":2,"gain":0},{"sound":"step/gravel","seed":2,"pitch":3,"at":0.89,"gain":-5}]}

@@ -1,0 +1,5 @@
+{"name":"spia_chiude","says":"the iron shutter slammed shut","space":"room",
+ "layers":[
+  {"sound":"gate/metal","pitch":2,"cut":[0,0.9],"at":0.0,"gain":0,"fade_out":0.4},
+  {"sound":"lock/latch","pitch":-6,"at":0.16,"gain":-4},
+  {"sound":"step/metal","pitch":-8,"at":0.0,"gain":-6}]}

@@ -1,0 +1,5 @@
+{"name":"pietra","says":"a heavy block of stone dragged out of a wall","space":"room",
+ "layers":[
+  {"sound":"break/rock","pitch":-9,"at":0.0,"lowpass":2200,"gain":0},{"sound":"break/rock","seed":1,"pitch":-12,"at":0.55,"lowpass":1500,"gain":-2},
+  {"source":"noise","color":"brown","dur":1.5,"at":0.0,"lowpass":420,"gain":-7,"fade_in":0.12,"decay":1.1,"spin":{"rate":17,"depth":0.6}},
+  {"sound":"step/gravel","at":1.1,"pitch":2,"gain":-12}]}

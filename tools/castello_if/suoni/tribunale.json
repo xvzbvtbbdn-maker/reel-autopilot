@@ -1,0 +1,1 @@
+{"name": "tribunale", "says": "a gavel in a crowded courtroom", "space": "hall", "layers": [{"sound": "cafe/busy", "dur": 4.0, "lowpass": 1700, "gain": -9, "fade_in": 0.2, "fade_out": 1.5}, {"sound": "gavel/strike", "pitch": -3, "at": 0.15}, {"sound": "gavel/strike", "seed": 1, "pitch": -3, "at": 0.62, "gain": -1}, {"sound": "gavel/strike", "seed": 2, "pitch": -3, "at": 1.1}]}

@@ -1,0 +1,1 @@
+{"name": "tela", "says": "coarse sackcloth moving close to the ear", "space": "booth", "layers": [{"sound": "cloth/rustle", "pitch": -4, "at": 0.0}, {"sound": "cloth/rustle", "seed": 1, "pitch": -5, "at": 0.55, "gain": -3}, {"sound": "cloth/rustle", "seed": 2, "pitch": -4, "at": 1.15, "gain": -6}]}

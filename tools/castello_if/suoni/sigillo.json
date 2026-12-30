@@ -1,0 +1,1 @@
+{"name": "sigillo", "says": "a seal pressed on wax", "space": "room", "layers": [{"sound": "stamp/press", "pitch": -6, "at": 0.0}, {"sound": "thump/soft", "pitch": -2, "at": 0.03, "gain": -3}]}

@@ -472,7 +472,7 @@ def build(spec_path, takes_dir, target=None):
             report.append(f"{key:5s} {f:40s} {len(y)/SR:5.2f}s  corretto {ok:4.0%}  vivacità {lv:4.1f} st  "
                           f"altezza {hz:5.1f} Hz ({st:+.1f} st) | {' '.join(w for w,_,_ in ws)}")
             heard = " ".join(w for w, _, _ in ws)
-            q = -max(0, line.count("?") - heard.count("?"))   # a «?» the recogniser did not hear = flat question
+            q = -abs(line.count("?") - heard.count("?"))   # a «?» not heard = flat question; one too many = an answer that sounds like a question (30/12)
             if S.get("sim_ref"):
                 report[-1] += f"  somiglianza A {sim:.3f}"
             opts.append(dict(f=f, y=y, ws=ws, ok=ok, lv=lv, dur=len(y) / SR, q=q, hz=hz, st=st,

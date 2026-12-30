@@ -1,0 +1,5 @@
+{"name":"pugni","says":"fists banging on a heavy wooden door","space":"studio",
+ "layers":[
+  {"sound":"door/knock","pitch":-6,"at":0.00,"gain":0},{"sound":"door/knock","seed":1,"pitch":-7,"at":0.21,"gain":-1},{"sound":"door/knock","seed":2,"pitch":-6,"at":0.43,"gain":0},
+  {"sound":"door/knock","seed":3,"pitch":-7,"at":0.66,"gain":-1},{"sound":"door/knock","seed":4,"pitch":-6.5,"at":0.87,"gain":0},
+  {"sound":"thump/soft","at":0.00,"gain":-6},{"sound":"thump/soft","at":0.43,"gain":-6},{"sound":"thump/soft","at":0.87,"gain":-6}]}

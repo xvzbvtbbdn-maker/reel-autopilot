@@ -1,0 +1,1 @@
+{"name": "sottacqua", "says": "under water, bubbles going up", "space": "dry", "layers": [{"sound": "underwater/deep", "dur": 6.0, "gain": -2, "fade_out": 1.0}, {"sound": "bubble/rise", "at": 0.4, "pitch": -3, "gain": -6}, {"sound": "bubble/rise", "seed": 1, "at": 1.7, "pitch": -5, "gain": -7}, {"sound": "bubble/rise", "seed": 2, "at": 3.1, "pitch": -2, "gain": -8}]}

@@ -1,0 +1,1 @@
+{"name": "ventaglio", "says": "a folding fan falling on marble", "space": "hall", "layers": [{"sound": "cloth/flag", "pitch": 5, "at": 0.0, "cut": [0, 0.35], "gain": -12, "fade_out": 0.2}, {"sound": "paper/card", "pitch": -2, "at": 0.34, "gain": 0}, {"sound": "tock/wood", "pitch": 2, "at": 0.36, "gain": -2}, {"sound": "tock/wood", "seed": 1, "pitch": 4, "at": 0.52, "gain": -8}]}
