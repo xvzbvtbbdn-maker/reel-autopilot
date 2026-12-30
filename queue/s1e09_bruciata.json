@@ -1,0 +1,36 @@
+{
+  "id": "s1e09_bruciata",
+  "video": "s1e09_bruciata.mp4",
+  "cover": "s1e09_bruciata.jpg",
+  "duration_s": 32.13,
+  "publish_at": "2026-12-30T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Mio padre ha bruciato l'ultima lettera di mia madre · Puntata 9",
+    "description": "L'ultimo giorno mia madre mi ha scritto una lettera, ma l'ha ritirata mio padre. L'ho trovato davanti al camino. Nella cenere è rimasta una riga sull'uomo che da sempre è sullo sfondo delle mie foto.\n\nLo sconosciuto nelle foto · puntata 9 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 9,
+    "method": "storia-perfetta"
+  }
+}
