@@ -1,0 +1,36 @@
+{
+  "id": "s1e11_pontile",
+  "video": "s1e11_pontile.mp4",
+  "cover": "s1e11_pontile.jpg",
+  "duration_s": 34.3,
+  "publish_at": "2026-12-31T13:00:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Lo sconosciuto canta la ninna nanna di mia madre · Puntata 11",
+    "description": "L'uomo che c'è in tutte le mie foto mi ha dato appuntamento all'alba, su un pontile. Cantava la ninna nanna che mia madre cantava a me. In controluce ho letto la parola che lei aveva cancellato, e ho capito chi è.\n\nLo sconosciuto nelle foto · puntata 11 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 11,
+    "method": "storia-perfetta"
+  }
+}
