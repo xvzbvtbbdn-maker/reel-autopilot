@@ -1,0 +1,36 @@
+{
+  "id": "if04_busta",
+  "video": "if04_busta.mp4",
+  "cover": "if04_busta.jpg",
+  "duration_s": 62.55,
+  "publish_at": "2027-01-02T13:00:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "In prigione da quattordici anni per un nome su una busta · Puntata 4",
+    "description": "Il vecchio prigioniero ragiona come un giudice. Mi fa due domande sulla mia festa di nozze, poi una sulla lettera che il magistrato ha bruciato. Alla fine so chi mi ha fatto sparire, e perché.\n\nIl prigioniero del Castello d'If · puntata 4 di 9.\n\nLiberamente ispirata a «Il conte di Montecristo» di Alexandre Dumas. Voce narrante e immagini generate con l'IA.\n\n#ilcontedimontecristo #booktokitalia #classici #storie #mistero",
+    "tags": [
+      "ilcontedimontecristo",
+      "booktokitalia",
+      "classici",
+      "storie",
+      "mistero"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "castello_if",
+    "episode": 4,
+    "method": "classici-prima-persona"
+  }
+}
