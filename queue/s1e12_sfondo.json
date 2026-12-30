@@ -1,0 +1,36 @@
+{
+  "id": "s1e12_sfondo",
+  "video": "s1e12_sfondo.mp4",
+  "cover": "s1e12_sfondo.jpg",
+  "duration_s": 36.96,
+  "publish_at": "2026-12-31T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "La scatola che mia madre aveva preparato per me · Ultima puntata",
+    "description": "Mio padre è arrivato al pontile con la lettera che aveva bruciato. Dentro c'è scritto perché mia madre mi aveva lasciato una scatola di foto, e chi voleva che io trovassi. Ultima puntata della serie.\n\nLo sconosciuto nelle foto · puntata 12 di 12.\n\nSerie di fantasia: personaggi e fatti sono inventati. Voce narrante e immagini generate con l'IA.\n\n#mistero #storia #serie #famiglia #segreti",
+    "tags": [
+      "mistero",
+      "storia",
+      "serie",
+      "famiglia",
+      "segreti"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "lo_sconosciuto_nelle_foto",
+    "episode": 12,
+    "method": "storia-perfetta"
+  }
+}
