@@ -1,12 +1,12 @@
 # Numeri dei reel
 
-Aggiornato: 2026-12-29 22:43 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2026-12-30 12:53 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
 | Reel | Dove | Pubblicato | Visualizz. | Coinvolte | % coinvolte | Visione media | % visto | Like | Commenti | Condiv. | Salvati | Prova |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| [s1e08_nipote](https://www.youtube.com/shorts/8mqdT0JETwE) | YouTube | 2026-12-29 23:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short |
+| [s1e08_nipote](https://www.youtube.com/shorts/8mqdT0JETwE) | YouTube | 2026-12-29 23:30 | 1 | – | – | – | – | 0 | 0 | – | – | A short |
 | [s1e07_scappa](https://www.youtube.com/shorts/irjWvwW3ubc) | YouTube | 2026-12-29 18:30 | 0 | – | – | – | – | 0 | 0 | – | – | A short |
 | [s1e06_riflesso](https://www.youtube.com/shorts/oikQ0K9v0BA) | YouTube | 2026-12-29 13:00 | 0 | – | – | – | – | 0 | 0 | – | – | A short |
 | [s1e05_ragazzo](https://www.youtube.com/shorts/xlS2l1h1c4A) | YouTube | 2026-12-28 23:30 | 1 | – | – | – | – | 0 | 0 | – | – | A short |
