@@ -50,7 +50,7 @@ SHOTS = {
 }
 
 SPEC = spec(8, EPS[8], caps(8), "if08_ritorno", set=PICS["stretta"], pics=PICS, shots=SHOTS,
-            heartbeat_at=("t7", 0, 0.0), music_stop=("t5", 0, -0.08), gaps={"t4": 0.60, "t5": 0.80, "t7": 0.60},
+            heartbeat_at=("t7", 0, 0.0), music_stop=("t5", 0, -0.08), gaps={"hook": 0.50, "t1": 0.45, "t3": 0.50, "t4": 0.65, "t5": 0.90, "t6": 0.60, "t7": 0.80, "cta": 0.80},
             sfx=[("recap", 0, 0.0, "oro", 0.26), ("hook", 0, 0.0, "salone", 0.30), ("hook", 1, "punch", "heart", 0.42),
                  ("t1", 0, 0.0, "whoosh_low", 0.18), ("t1", 4, "punch", "boom", 0.32), ("t2", 0, 0.0, "salone", 0.30),
                  ("t3", 3, "punch", "boom", 0.30), ("t4", 0, 0.0, "salone", 0.24), ("t5", 2, "punch", "boom", 0.52),
