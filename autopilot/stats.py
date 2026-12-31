@@ -56,7 +56,7 @@ def instagram_rows(cfg):
     if not os.environ.get("IG_TOKEN", "").strip():
         return []
     try:
-        reels = [m for m in instagram.recent(cfg) if m.get("media_product_type") == "REELS"]
+        reels = [m for m in instagram.recent(cfg, pages=8) if m.get("media_product_type") == "REELS"]
     except Exception as e:  # noqa: BLE001 - keep YouTube numbers even if Instagram fails
         log(f"Instagram statistiche: {scrub(e)}")
         return []

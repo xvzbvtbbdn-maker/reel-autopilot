@@ -390,6 +390,15 @@ class ApiTests(unittest.TestCase):
         res = self.m.instagram.publish(self.m.common.config(), "u", "Storia · Puntata 2", poll_s=0)
         self.assertEqual(res, {"id": "M1", "url": "https://ig/m1/"})
 
+    def test_instagram_recent_reads_more_pages(self):
+        def page(method, url, kw):
+            n = {"": 1, "p2": 2}[kw["params"].get("after", "")]
+            return FakeResponse(200, {"data": [{"id": f"m{n}"}], "paging": {"cursors": {"after": "p2"}, **({"next": "u"} if n == 1 else {})}})
+        self.route([("GET", "/1789/media", page)])
+        cfg = self.m.common.config()
+        self.assertEqual([x["id"] for x in self.m.instagram.recent(cfg)], ["m1"])
+        self.assertEqual([x["id"] for x in self.m.instagram.recent(cfg, pages=5)], ["m1", "m2"])
+
     def test_instagram_token_info(self):
         body = {"data": {"is_valid": True, "expires_at": 0, "scopes": ["instagram_basic", "instagram_content_publish"]}}
         self.route([("GET", "/debug_token", FakeResponse(200, body))])
@@ -561,7 +570,7 @@ class OrarioTests(unittest.TestCase):
         with mock.patch.object(self.o.instagram, "prepare", prepare), mock.patch.object(self.o.instagram, "release", release):
             self.assertEqual(self.o.main(["pubblica"]), 0)
         noon = dt.datetime(2026, 12, 8, 12, 0, tzinfo=dt.timezone.utc)
-        self.assertEqual(seen, {"prepared": noon - dt.timedelta(minutes=6), "released": noon})
+        self.assertEqual(seen, {"prepared": noon - dt.timedelta(minutes=10), "released": noon})
         self.assertEqual(self.read("b")["status"]["instagram"]["id"], "M1")
         self.assertEqual(self.o.plan(self.now)[0], "niente")
 
@@ -596,12 +605,45 @@ class OrarioTests(unittest.TestCase):
     def test_a_reel_moved_while_waiting_is_not_published(self):
         self.put("a", "2026-12-08T11:30:00+01:00")
 
-        def moved():
+        def moved(sure=False):
             self.put("a", "2026-12-08T18:30:00+01:00")
         with mock.patch.object(self.o, "_fresh", moved), \
                 mock.patch.object(self.o.instagram, "prepare", side_effect=AssertionError("troppo presto")):
             self.assertEqual(self.o.main(["pubblica"]), 0)
         self.assertNotIn("status", self.read("a"))
+
+    def test_a_reel_added_before_is_noticed_within_minutes(self):
+        self.put("a", "2026-12-08T14:30:00+01:00")                       # 3.5 hours left: the job sleeps
+        start = self.now
+
+        def fresh(sure=False):
+            if self.now >= start + dt.timedelta(minutes=20):
+                self.put("b", "2026-12-08T12:00:00+01:00")               # pushed meanwhile, due before «a»
+        with mock.patch.object(self.o, "_fresh", fresh), \
+                mock.patch.object(self.o.instagram, "prepare", side_effect=AssertionError("tocca prima all'altro")):
+            self.assertEqual(self.o.main(["pubblica"]), 0)
+        self.assertLessEqual(self.now - start, dt.timedelta(minutes=25))
+        self.assertEqual(self.o.plan(self.now)[0], "pubblica")
+        self.assertEqual(self.o.waiting()[0][2]["id"], "b")
+
+    def test_stopped_at_the_last_minute(self):
+        self.put("a", "2026-12-08T11:30:00+01:00")
+        due = dt.datetime(2026, 12, 8, 10, 30, tzinfo=dt.timezone.utc)
+
+        def fresh(sure=False):
+            if self.now >= due - dt.timedelta(minutes=3):
+                self.put("a", "2026-12-08T11:30:00+01:00", hold=True)
+        with mock.patch.object(self.o, "_fresh", fresh), mock.patch.object(self.o.instagram, "prepare", return_value="C1"), \
+                mock.patch.object(self.o.instagram, "release", side_effect=AssertionError("era fermo")):
+            self.assertEqual(self.o.main(["pubblica"]), 0)
+        self.assertNotIn("status", self.read("a"))
+
+    def test_very_late_or_wrong_files_never_block_the_others(self):
+        self.put("vecchio", "2026-12-07T18:30:00+01:00")                 # yesterday
+        self.put("senza_fuso", "2026-12-08T11:00:00")
+        self.put("tardi", "2026-12-08T05:00:00+01:00")                   # 6 hours late: still goes out
+        self.put("dopo", "2026-12-08T13:00:00+01:00")
+        self.assertEqual([x[2]["id"] for x in self.o.waiting()], ["tardi", "dopo"])
 
     def test_environment_without_timer_waits_here(self):
         self.put("a", "2026-12-08T18:30:00+01:00")                       # 7.5 hours left
@@ -619,6 +661,31 @@ class OrarioTests(unittest.TestCase):
         self.put("a", "2020-12-08T18:30:00+01:00", status={"youtube": {"id": "x", "url": "u"}})
         with mock.patch.object(self.m.publish, "publish_one", side_effect=AssertionError("non tocca a lui")):
             self.assertEqual(self.m.publish.main(), 0)
+
+
+class GitTests(unittest.TestCase):
+    """Two jobs write the same queue file at the same moment: both results stay."""
+
+    def test_update_item_keeps_both_results(self):
+        import subprocess
+        base = Path(tempfile.mkdtemp())
+        git = lambda *a, cwd=base: subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@example.com", *a], cwd=cwd, check=True, capture_output=True)
+        git("init", "-q", "--bare", "-b", "main", "remote.git")
+        git("clone", "-q", "remote.git", "uno")
+        (base / "uno" / "queue").mkdir()
+        (base / "uno" / "queue" / "a.json").write_text(json.dumps(item("a"), indent=2))
+        git("add", ".", cwd=base / "uno"), git("commit", "-q", "-m", "x", cwd=base / "uno"), git("push", "-q", "origin", "HEAD:main", cwd=base / "uno")
+        git("clone", "-q", "remote.git", "due")
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+            for name, platform in (("uno", "youtube"), ("due", "instagram")):       # «due» still has the old copy
+                m = fresh_env(base / name)
+                os.environ["GITHUB_ACTIONS"] = "true"
+                with mock.patch.object(m.common.time, "sleep"):
+                    out = m.common.update_item(base / name / "queue" / "a.json",
+                                               lambda it: it.setdefault("status", {}).__setitem__(platform, {"id": platform}), f"pubblicato {platform}")
+        self.assertEqual(set(out["status"]), {"youtube", "instagram"})
+        git("clone", "-q", "remote.git", "tre")
+        self.assertEqual(set(json.loads((base / "tre" / "queue" / "a.json").read_text())["status"]), {"youtube", "instagram"})
 
 
 class CheckPendingTests(unittest.TestCase):

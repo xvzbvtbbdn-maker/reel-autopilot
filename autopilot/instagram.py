@@ -62,12 +62,20 @@ def publishing_limit(cfg, tok, ig_id):
     return rows[0].get("quota_usage"), (rows[0].get("config") or {}).get("quota_total")
 
 
-def recent(cfg, tok=None, limit=50):
+def recent(cfg, tok=None, limit=50, pages=1):
     """The last posts of the profile, whoever published them (this program, Buffer or the phone)."""
-    return api_json(request("GET", _url(cfg, f"{account_id(cfg)}/media"),
-                            params={"fields": "id,caption,permalink,timestamp,media_product_type", "limit": limit,
-                                    "access_token": tok or token()}),
-                    "Instagram: ultimi post").get("data") or []
+    out, after = [], None
+    for _ in range(pages):
+        params = {"fields": "id,caption,permalink,timestamp,media_product_type", "limit": limit, "access_token": tok or token()}
+        if after:
+            params["after"] = after
+        data = api_json(request("GET", _url(cfg, f"{account_id(cfg)}/media"), params=params), "Instagram: ultimi post")
+        out += data.get("data") or []
+        paging = data.get("paging") or {}
+        after = (paging.get("cursors") or {}).get("after")
+        if not after or not paging.get("next"):
+            break
+    return out
 
 
 def first_line(caption):
@@ -81,7 +89,8 @@ def _when(text):
 
 def already_out(cfg, caption, tok=None, days=14):
     """The same reel (same first line of the caption, for example «... · Puntata 2 di 9») already on the profile, or None.
-    This is what keeps an episode from going out twice while Buffer is still connected, or after a crash."""
+    It covers a crash after publishing and a reel that Buffer has already put out. It cannot see a Buffer post set for the same
+    minute: that one must be deleted from Buffer before the reel gets "instagram" in its platforms."""
     want = first_line(caption)
     since = now_utc() - dt.timedelta(days=days)
     for m in recent(cfg, tok) if want else []:

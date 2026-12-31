@@ -14,7 +14,7 @@ Gira gratis su GitHub Actions; le chiavi stanno solo nei Secrets del progetto.
 Automatismi (scheda **Actions**):
 
 - **Pubblica reel (YouTube)** — carica i reel in anticipo, privati, e YouTube li rende pubblici da solo all'orario.
-- **Instagram all'orario** — l'API di Instagram pubblica subito e non accetta un orario: il lavoro prepara il video qualche minuto prima, aspetta l'ora esatta e pubblica. Tocca solo ai reel con `"instagram"` in `"platforms"`; se lo stesso reel è già sul profilo non lo ripubblica. Con `"dry_run": true` fa tutto tranne l'ultimo passo.
+- **Instagram all'orario** — l'API di Instagram pubblica subito e non accetta un orario: il lavoro prepara il video qualche minuto prima, aspetta l'ora esatta e pubblica. Tocca solo ai reel con `"instagram"` in `"platforms"`; se lo stesso reel è già sul profilo non lo ripubblica. Prima di aggiungere `"instagram"` a un reel va tolto il suo post da Buffer: due uscite nello stesso minuto non si vedono tra loro. Un reel in ritardo di oltre 8 ore non esce da solo. Con `"dry_run": true` fa tutto tranne l'ultimo passo.
 - **Numeri dei reel** — due volte al giorno salva i numeri di YouTube e di tutti i reel del profilo Instagram.
 - **Controllo collegamenti** — su richiesta: verifica YouTube e Instagram senza pubblicare niente; l'esito va in [`stats/controllo.md`](stats/controllo.md).
 

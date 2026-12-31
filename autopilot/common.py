@@ -131,6 +131,32 @@ def commit(message, paths):
     raise ApiError("push su GitHub non riuscito")
 
 
+def update_item(path, change, message):
+    """Change one queue file and push it. Two jobs (YouTube, Instagram) may write the same file at the same moment: if the push
+    is refused the change is made again on the newest version, so neither result is lost. Returns the item as saved."""
+    for i in range(6):
+        item = json.loads(Path(path).read_text(encoding="utf-8"))
+        change(item)
+        save_json(path, item)
+        if not os.environ.get("GITHUB_ACTIONS"):
+            log(f"[locale] commit saltato: {message}")
+            return item
+        _git("config", "user.name", "github-actions[bot]")
+        _git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+        _git("add", str(path))
+        if _git("diff", "--cached", "--quiet", check=False).returncode == 0:
+            return item
+        _git("commit", "-q", "-m", message)
+        if _git("push", "-q", check=False).returncode == 0:
+            return item
+        time.sleep(3 * (i + 1))
+        if _git("fetch", "-q", "origin", "main", check=False).returncode == 0:
+            _git("reset", "-q", "--hard", "FETCH_HEAD")
+        else:
+            _git("reset", "-q", "--hard", "HEAD~1", check=False)
+    raise ApiError("push su GitHub non riuscito")
+
+
 def media_url(cfg, name):
     """Public URL of a file on the `media` branch: GitHub Pages if active (served as video/mp4), else raw."""
     repo = os.environ.get("GITHUB_REPOSITORY") or cfg.get("repository", "")

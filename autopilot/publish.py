@@ -13,8 +13,8 @@ import tempfile
 from pathlib import Path
 
 from . import instagram, youtube
-from .common import (commit, config, download, load_items, log, media_url, now_utc, parse_time,
-                     save_json, scrub)
+from .common import (config, download, load_items, log, media_url, now_utc, parse_time, scrub,
+                     update_item)
 
 MAX_TRIES = 3
 AUTOMATIC = {"youtube", "instagram"}
@@ -47,6 +47,12 @@ def due_items(cfg, now, automatic=AUTOMATIC):
     return sorted(out, key=lambda x: parse_time(x[1]["publish_at"]))      # the episodes of a story go out in order
 
 
+def _record(path, item, change, message):
+    new = update_item(path, change, message)
+    item.clear()
+    item.update(new)
+
+
 def publish_one(cfg, path, item, todo, now=None):
     failures = 0
     now = now or now_utc()
@@ -70,18 +76,14 @@ def publish_one(cfg, path, item, todo, now=None):
                 result["published_at"] = when.isoformat(timespec="seconds")
             else:
                 result["published_at"] = result.get("already_out") or now_utc().isoformat(timespec="seconds")
-            item.setdefault("status", {})[platform] = result
-            save_json(path, item)
             verb = (f"programmato per {result['scheduled_for']}" if result.get("scheduled_for") else
                     "era già uscito, non ripubblicato" if result.get("already_out") else "pubblicato")
-            commit(f"{verb}: {item['id']} su {platform}", [path])
+            _record(path, item, lambda it: it.setdefault("status", {}).__setitem__(platform, result), f"{verb}: {item['id']} su {platform}")
             log(f"  {platform}: OK ({verb}) {result['url']}")
         except Exception as e:  # noqa: BLE001 - every failure is recorded, then the next platform is tried
             failures += 1
-            item.setdefault("errors", []).append(
-                {"platform": platform, "at": now_utc().isoformat(timespec="seconds"), "error": scrub(e)[:400]})
-            save_json(path, item)
-            commit(f"errore {item['id']} su {platform}", [path])
+            row = {"platform": platform, "at": now_utc().isoformat(timespec="seconds"), "error": scrub(e)[:400]}
+            _record(path, item, lambda it: it.setdefault("errors", []).append(row), f"errore {item['id']} su {platform}")
             log(f"  {platform}: ERRORE {scrub(e)}")
     return failures
 
