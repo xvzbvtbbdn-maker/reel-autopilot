@@ -1,6 +1,6 @@
 # Reel autopilot
 
-Pubblica da solo i reel di «Test d'istinto» su **YouTube Shorts** e **Instagram Reels** e ne raccoglie i numeri.
+Pubblica da solo i reel di «Vito Spiega» su **YouTube Shorts** e **Instagram Reels** e ne raccoglie i numeri.
 Gira gratis su GitHub Actions; le chiavi stanno solo nei Secrets del progetto.
 
 | Cosa | Dove |
@@ -13,11 +13,15 @@ Gira gratis su GitHub Actions; le chiavi stanno solo nei Secrets del progetto.
 
 Automatismi (scheda **Actions**):
 
-- **Pubblica reel** — ogni 30 minuti pubblica i reel arrivati al loro orario (tranne quelli fermati con `"hold": true`).
-- **Numeri dei reel** — alle 06:20 e alle 18:20 salva i numeri di YouTube e Instagram.
-- **Rinnovo token Instagram** — ogni notte controlla il token (dura 60 giorni): lo rinnova ogni 6 giorni e lo conserva cifrato in `state/`.
-- **Controllo collegamenti** — su richiesta: verifica YouTube, Instagram e la chiave senza pubblicare niente; l'esito va in [`stats/controllo.md`](stats/controllo.md).
+- **Pubblica reel (YouTube)** — carica i reel in anticipo, privati, e YouTube li rende pubblici da solo all'orario.
+- **Instagram all'orario** — l'API di Instagram pubblica subito e non accetta un orario: il lavoro prepara il video qualche minuto prima, aspetta l'ora esatta e pubblica. Tocca solo ai reel con `"instagram"` in `"platforms"`; se lo stesso reel è già sul profilo non lo ripubblica. Con `"dry_run": true` fa tutto tranne l'ultimo passo.
+- **Numeri dei reel** — due volte al giorno salva i numeri di YouTube e di tutti i reel del profilo Instagram.
+- **Controllo collegamenti** — su richiesta: verifica YouTube e Instagram senza pubblicare niente; l'esito va in [`stats/controllo.md`](stats/controllo.md).
 
-Secrets richiesti: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, `IG_TOKEN`, `STATE_KEY`.
+Secrets richiesti: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, `IG_TOKEN`.
 
-TikTok si pubblica a mano dal telefono: con un'app non approvata da TikTok l'API pubblica solo in privato.
+`IG_TOKEN` è il token di Meta «API setup with Unified login» (comincia per `EAA`, non scade e non va rinnovato). Il numero dell'account Instagram sta in `autopilot.json` e non è un segreto.
+
+Le attese lunghe stanno in due ambienti di GitHub (*Settings › Environments*): `attesa-12-ore` con *Wait timer* 720 e `attesa-4-ore` con *Wait timer* 240. Senza timer il lavoro aspetta da solo.
+
+TikTok passa da Buffer: con un'app non approvata da TikTok l'API pubblica solo in privato.

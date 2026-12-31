@@ -3,6 +3,9 @@
 In "approval" mode (default) a reel goes out only if its queue file says "approved": true.
 In "auto" mode every reel goes out at its time, unless its file says "hold": true (Emmanuele wrote «stop»). Each platform is committed as soon as it succeeds,
 so a reel is never posted twice; a platform that fails 3 times is left alone until fixed.
+
+This job uploads to YouTube, which then publishes by itself at the right time. Instagram has no scheduling in its API: it is
+handled by orario.py, which waits for the exact time.
 """
 import datetime as dt
 import sys
@@ -11,7 +14,7 @@ from pathlib import Path
 
 from . import instagram, youtube
 from .common import (commit, config, download, load_items, log, media_url, now_utc, parse_time,
-                     save_json)
+                     save_json, scrub)
 
 MAX_TRIES = 3
 AUTOMATIC = {"youtube", "instagram"}
@@ -21,7 +24,7 @@ AUTOMATIC = {"youtube", "instagram"}
 MIN_AHEAD = dt.timedelta(minutes=15)
 
 
-def due_items(cfg, now):
+def due_items(cfg, now, automatic=AUTOMATIC):
     out = []
     for path, item in load_items():
         if not item.get("publish_at") or item.get("hold"):
@@ -38,10 +41,10 @@ def due_items(cfg, now):
         for e in item.get("errors", []):
             tries[e["platform"]] = tries.get(e["platform"], 0) + 1
         todo = [p for p in item.get("platforms", cfg.get("platforms", []))
-                if p in AUTOMATIC and p not in done and tries.get(p, 0) < MAX_TRIES and (p == "youtube" or not early)]
+                if p in automatic and p not in done and tries.get(p, 0) < MAX_TRIES and (p == "youtube" or not early)]
         if todo:
             out.append((path, item, todo))
-    return out
+    return sorted(out, key=lambda x: parse_time(x[1]["publish_at"]))      # the episodes of a story go out in order
 
 
 def publish_one(cfg, path, item, todo, now=None):
@@ -66,25 +69,26 @@ def publish_one(cfg, path, item, todo, now=None):
                 result["uploaded_at"] = now_utc().isoformat(timespec="seconds")
                 result["published_at"] = when.isoformat(timespec="seconds")
             else:
-                result["published_at"] = now_utc().isoformat(timespec="seconds")
+                result["published_at"] = result.get("already_out") or now_utc().isoformat(timespec="seconds")
             item.setdefault("status", {})[platform] = result
             save_json(path, item)
-            verb = f"programmato per {result['scheduled_for']}" if result.get("scheduled_for") else "pubblicato"
+            verb = (f"programmato per {result['scheduled_for']}" if result.get("scheduled_for") else
+                    "era già uscito, non ripubblicato" if result.get("already_out") else "pubblicato")
             commit(f"{verb}: {item['id']} su {platform}", [path])
             log(f"  {platform}: OK ({verb}) {result['url']}")
         except Exception as e:  # noqa: BLE001 - every failure is recorded, then the next platform is tried
             failures += 1
             item.setdefault("errors", []).append(
-                {"platform": platform, "at": now_utc().isoformat(timespec="seconds"), "error": str(e)[:400]})
+                {"platform": platform, "at": now_utc().isoformat(timespec="seconds"), "error": scrub(e)[:400]})
             save_json(path, item)
             commit(f"errore {item['id']} su {platform}", [path])
-            log(f"  {platform}: ERRORE {e}")
+            log(f"  {platform}: ERRORE {scrub(e)}")
     return failures
 
 
 def main():
     cfg = config()
-    due = due_items(cfg, now_utc())
+    due = due_items(cfg, now_utc(), {"youtube"})
     if not due:
         log("Niente da pubblicare adesso.")
         return 0

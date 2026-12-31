@@ -43,6 +43,10 @@ class Router:
         raise AssertionError(f"chiamata inattesa {method} {url}")
 
 
+def no_network(*args, **kw):
+    raise AssertionError(f"una prova ha cercato una connessione vera: {args}")
+
+
 def fresh_env(tmp):
     """Point the package at a temporary repository and reload every module."""
     os.environ["AUTOPILOT_ROOT"] = str(tmp)
@@ -51,8 +55,9 @@ def fresh_env(tmp):
         del sys.modules[name]
     sys.path.insert(0, str(HERE))
     mods = types.SimpleNamespace()
-    for name in ("common", "state", "youtube", "instagram", "publish", "stats", "check"):
+    for name in ("common", "youtube", "instagram", "publish", "stats", "check", "orario"):
         setattr(mods, name, importlib.import_module(f"autopilot.{name}"))
+    mods.common.requests.request = mods.common.requests.head = no_network
     return mods
 
 
@@ -60,9 +65,8 @@ def make_repo(cfg=None):
     tmp = Path(tempfile.mkdtemp())
     (tmp / "queue").mkdir()
     (tmp / "stats").mkdir()
-    (tmp / "state").mkdir()
     base = {"mode": "approval", "timezone": "Europe/Rome", "platforms": ["youtube", "instagram"],
-            "media_base_url": "https://media.example/x", "instagram_api_version": "v25.0"}
+            "media_base_url": "https://media.example/x", "instagram_api_version": "v26.0", "instagram_account_id": "1789"}
     base.update(cfg or {})
     (tmp / "autopilot.json").write_text(json.dumps(base))
     return tmp
@@ -78,7 +82,7 @@ def item(id_="d99_test", when="2026-12-08T18:30:00+01:00", approved=False, **ext
 
 
 SECRETS = {"YT_CLIENT_ID": "cid", "YT_CLIENT_SECRET": "csecret", "YT_REFRESH_TOKEN": "rtoken",
-           "IG_TOKEN": "igtoken", "STATE_KEY": "una frase lunga e segreta per la prova"}
+           "IG_TOKEN": "EAAtokendiprova"}
 
 
 class QueueTests(unittest.TestCase):
@@ -312,55 +316,86 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(out["abc"]["avg_view_s"], 20.0)
         self.assertNotIn("engaged_views", out["abc"])
 
-    def test_instagram_publish(self):
-        polls = iter([{"status_code": "IN_PROGRESS"}, {"status_code": "FINISHED"}])
-        router = self.route([
-            ("GET", "/me", FakeResponse(200, {"user_id": "1789", "username": "testdistinto"})),
+    def ig_routes(self, extra=(), posts=(), status=("FINISHED",)):
+        """The account (1789) with its last posts, a container C1 and the reel M1."""
+        polls = iter([{"status_code": x} for x in status])
+        return self.route(list(extra) + [
             ("POST", "/1789/media_publish", FakeResponse(200, {"id": "M1"})),
             ("POST", "/1789/media", FakeResponse(200, {"id": "C1"})),
-            ("GET", "/C1", lambda m, u, kw: FakeResponse(200, next(polls))),
-            ("GET", "/M1", FakeResponse(200, {"permalink": "https://www.instagram.com/reel/abc/"})),
-        ])
-        res = self.m.instagram.publish(self.m.common.config(), "https://media.example/x/v.mp4", "cap",
-                                       cover_url="https://media.example/x/c.jpg", poll_s=0)
-        self.assertEqual(res, {"id": "M1", "url": "https://www.instagram.com/reel/abc/"})
-        create = [c for c in router.calls if c[1].endswith("/1789/media")][0][2]["data"]
-        self.assertEqual(create["media_type"], "REELS")
-        self.assertEqual(create["video_url"], "https://media.example/x/v.mp4")
-        self.assertEqual(create["cover_url"], "https://media.example/x/c.jpg")
-
-    def test_instagram_publish_ai_label(self):
-        polls = iter([{"status_code": "FINISHED"}])
-        router = self.route([
-            ("GET", "/me", FakeResponse(200, {"user_id": "1789", "username": "testdistinto"})),
-            ("POST", "/1789/media_publish", FakeResponse(200, {"id": "M1"})),
-            ("POST", "/1789/media", FakeResponse(200, {"id": "C1"})),
+            ("GET", "/1789/media", FakeResponse(200, {"data": list(posts)})),
             ("GET", "/C1", lambda m, u, kw: FakeResponse(200, next(polls))),
             ("GET", "/M1", FakeResponse(200, {"permalink": "https://www.instagram.com/reel/abc/", "is_ai_generated": True})),
         ])
+
+    def test_instagram_publish(self):
+        router = self.ig_routes(status=("IN_PROGRESS", "FINISHED"))
+        res = self.m.instagram.publish(self.m.common.config(), "https://media.example/x/v.mp4", "cap",
+                                       cover_url="https://media.example/x/c.jpg", poll_s=0)
+        self.assertEqual(res, {"id": "M1", "url": "https://www.instagram.com/reel/abc/"})
+        create = [c for c in router.calls if c[0] == "POST" and c[1].endswith("/1789/media")][0][2]["data"]
+        self.assertEqual(create["media_type"], "REELS")
+        self.assertEqual(create["video_url"], "https://media.example/x/v.mp4")
+        self.assertEqual(create["cover_url"], "https://media.example/x/c.jpg")
+        for _, url, _ in router.calls:      # Unified login: this host, and the account by its number, never /me
+            self.assertTrue(url.startswith("https://graph.facebook.com/v26.0/"), url)
+            self.assertNotIn("/me", url.replace("/media", ""))
+
+    def test_instagram_publish_ai_label(self):
+        router = self.ig_routes()
         res = self.m.instagram.publish(self.m.common.config(), "https://media.example/x/v.mp4", "cap", poll_s=0,
                                        synthetic=True)
-        create = [c for c in router.calls if c[1].endswith("/1789/media")][0][2]["data"]
+        create = [c for c in router.calls if c[0] == "POST" and c[1].endswith("/1789/media")][0][2]["data"]
         self.assertEqual(create["is_ai_generated"], "true")
         self.assertEqual(res["ai_label"], True)
 
     def test_instagram_label_refused_publishes_nothing(self):
-        router = self.route([
-            ("GET", "/me", FakeResponse(200, {"user_id": "1789"})),
-            ("POST", "/1789/media", FakeResponse(400, {"error": {"message": "Unsupported parameter is_ai_generated"}})),
-        ])
+        router = self.ig_routes([
+            ("POST", "/1789/media", FakeResponse(400, {"error": {"message": "Unsupported parameter is_ai_generated"}}))])
         with self.assertRaises(self.m.common.ApiError):
             self.m.instagram.publish(self.m.common.config(), "u", "c", poll_s=0, synthetic=True)
         self.assertFalse([c for c in router.calls if c[1].endswith("/media_publish")])
 
     def test_instagram_rejected_video(self):
-        self.route([
-            ("GET", "/me", FakeResponse(200, {"user_id": "1789"})),
-            ("POST", "/1789/media", FakeResponse(200, {"id": "C1"})),
-            ("GET", "/C1", FakeResponse(200, {"status_code": "ERROR", "status": "formato non valido"})),
-        ])
+        self.ig_routes([("GET", "/C1", FakeResponse(200, {"status_code": "ERROR", "status": "formato non valido"}))])
         with self.assertRaises(self.m.common.ApiError):
             self.m.instagram.publish(self.m.common.config(), "u", "c", poll_s=0)
+
+    def test_instagram_old_token_is_refused_with_a_clear_message(self):
+        with mock.patch.dict(os.environ, {"IG_TOKEN": "IGAAvecchio"}):
+            with self.assertRaisesRegex(self.m.common.ApiError, "Unified login"):
+                self.m.instagram.token()
+
+    def test_instagram_never_the_same_reel_twice(self):
+        today = self.m.common.now_utc().strftime("%Y-%m-%dT%H:%M:%S+0000")
+        posts = [{"id": "B7", "caption": "Storia ·  Puntata 2 di 9\n\nUscita con Buffer", "timestamp": today,
+                  "permalink": "https://www.instagram.com/reel/b7/", "media_product_type": "REELS"}]
+        router = self.ig_routes(posts=posts, status=("FINISHED", "FINISHED"))
+        cfg = self.m.common.config()
+        res = self.m.instagram.publish(cfg, "u", "Storia · Puntata 2 di 9\nTesto di Meta", poll_s=0)
+        self.assertEqual((res["id"], res["already_out"]), ("B7", today))
+        self.assertFalse([c for c in router.calls if c[1].endswith("/media_publish")])
+        res = self.m.instagram.publish(cfg, "u", "Storia · Puntata 3 di 9\nTesto di Meta", poll_s=0)
+        self.assertEqual(res["id"], "M1")       # another episode goes out
+
+    def test_instagram_answer_lost_after_publishing(self):
+        today = self.m.common.now_utc().strftime("%Y-%m-%dT%H:%M:%S+0000")
+        posts = []
+
+        def lost(method, url, kw):
+            posts.append({"id": "M1", "caption": "Storia · Puntata 2", "timestamp": today, "permalink": "https://ig/m1/"})
+            return FakeResponse(400, {"error": {"message": "Media già pubblicato"}})
+        self.ig_routes([("POST", "/media_publish", lost),
+                        ("GET", "/1789/media", lambda m, u, kw: FakeResponse(200, {"data": list(posts)}))],
+                       status=("FINISHED", "PUBLISHED"))
+        res = self.m.instagram.publish(self.m.common.config(), "u", "Storia · Puntata 2", poll_s=0)
+        self.assertEqual(res, {"id": "M1", "url": "https://ig/m1/"})
+
+    def test_instagram_token_info(self):
+        body = {"data": {"is_valid": True, "expires_at": 0, "scopes": ["instagram_basic", "instagram_content_publish"]}}
+        self.route([("GET", "/debug_token", FakeResponse(200, body))])
+        info = self.m.instagram.token_info(self.m.common.config())
+        self.assertTrue(info["never_expires"])
+        self.assertEqual(info["missing"], ["instagram_manage_insights"])
 
     def test_instagram_insights_skips_unknown_metric(self):
         def answer(method, url, kw):
@@ -370,21 +405,15 @@ class ApiTests(unittest.TestCase):
             if metric == "ig_reels_video_view_total_time":
                 return FakeResponse(400, {"error": {"message": "metric not supported"}})
             value = {"views": 2000, "reach": 1500, "likes": 120, "comments": 9, "shares": 30, "saved": 41,
-                     "total_interactions": 200, "ig_reels_avg_watch_time": 21500}[metric]
+                     "total_interactions": 200, "ig_reels_avg_watch_time": 21500, "reels_skip_rate": 38.24}[metric]
             return FakeResponse(200, {"data": [{"name": metric, "values": [{"value": value}]}]})
         self.route([("GET", "/insights", answer)])
         out = self.m.instagram.insights(self.m.common.config(), "M1")
         self.assertEqual(out["views"], 2000)
         self.assertEqual(out["saves"], 41)
         self.assertEqual(out["avg_view_s"], 21.5)
+        self.assertEqual(out["skip_pct"], 38.2)
         self.assertNotIn("minutes_watched", out)
-
-    def test_state_roundtrip_and_wrong_key(self):
-        self.m.state.save("ig_token", "nuovo-token")
-        self.assertEqual(self.m.state.load("ig_token"), "nuovo-token")
-        self.assertNotIn(b"nuovo-token", (self.repo / "state" / "ig_token.enc").read_bytes())
-        with mock.patch.dict(os.environ, {"STATE_KEY": "chiave diversa"}):
-            self.assertIsNone(self.m.state.load("ig_token"))
 
     def test_stats_table(self):
         it = item(approved=True, status={
@@ -392,11 +421,18 @@ class ApiTests(unittest.TestCase):
             "instagram": {"id": "M1", "url": "https://www.instagram.com/reel/abc/", "published_at": "2026-12-08T17:39:00+00:00"}})
         self.m.common.save_json(self.repo / "queue" / "d99_test.json", it)
         with mock.patch.object(self.m.stats.youtube, "stats", return_value={"abc": {"views": 1500, "avg_view_s": 30.0, "avg_view_pct": 49.2}}), \
+                mock.patch.object(self.m.stats.instagram, "recent", return_value=[
+                    {"id": "M1", "caption": "qualcosa", "timestamp": "2026-12-08T17:39:00+0000", "permalink": "https://www.instagram.com/reel/abc/",
+                     "media_product_type": "REELS"},
+                    {"id": "B2", "caption": "Storia · Puntata 1 di 9 (le altre sono sul profilo)\nx", "timestamp": "2026-12-09T12:01:00+0000",
+                     "permalink": "https://ig/b2/", "media_product_type": "REELS"},
+                    {"id": "F3", "caption": "una foto", "timestamp": "2026-12-09T12:01:00+0000", "media_product_type": "FEED"}]), \
                 mock.patch.object(self.m.stats.instagram, "insights", return_value={"views": 2000, "avg_view_s": 21.5, "saves": 41}):
             rows = self.m.stats.collect(self.m.common.config())
             self.m.stats.write(rows, "2026-12-09 05:20")
-        ig = [r for r in rows if r["platform"] == "instagram"][0]
-        self.assertEqual(ig["avg_view_pct"], 35.8)  # 21.5 s of a 60 s reel
+        ig = {r["reel"]: r for r in rows if r["platform"] == "instagram"}
+        self.assertEqual(set(ig), {"d99_test", "Storia · Puntata 1 di 9"})   # also the reel that Buffer published
+        self.assertEqual(ig["d99_test"]["avg_view_pct"], 35.8)  # 21.5 s of a 60 s reel
         table = (self.repo / "stats" / "README.md").read_text()
         self.assertIn("| [d99_test](https://www.youtube.com/shorts/abc) | YouTube |", table)
         self.assertIn("1.500", table)
@@ -411,7 +447,8 @@ class ApiTests(unittest.TestCase):
         it["platforms"] = ["youtube"]
         self.m.common.save_json(self.repo / "queue" / "d99_test.json", it)
         with mock.patch.object(self.m.stats.youtube, "stats", return_value={
-                "abc": {"views": 1500, "engaged_views": 900, "engaged_pct": 64.3, "avg_view_s": 30.0}}):
+                "abc": {"views": 1500, "engaged_views": 900, "engaged_pct": 64.3, "avg_view_s": 30.0}}), \
+                mock.patch.object(self.m.stats.instagram, "recent", return_value=[]):
             rows = self.m.stats.collect(self.m.common.config())
             self.m.stats.write(rows, "2026-12-13 05:20")
         hist = (self.repo / "stats" / "history.csv").read_text().splitlines()
@@ -441,7 +478,6 @@ class JobTests(unittest.TestCase):
     def setUp(self):
         self.repo = make_repo()
         self.m = fresh_env(self.repo)
-        self.refresh = importlib.import_module("autopilot.refresh")
         for name in SECRETS:
             os.environ.pop(name, None)
 
@@ -454,39 +490,13 @@ class JobTests(unittest.TestCase):
         self.assertEqual(self.m.stats.main(), 0)
         self.assertFalse((self.repo / "stats" / "history.csv").exists())
 
-    def test_refresh_waits_for_keys(self):
-        self.assertEqual(self.refresh.main(), 0)
-        self.assertFalse(self.refresh.META.exists())
-
-    def test_refresh_success_then_skip_for_six_days(self):
-        with mock.patch.dict(os.environ, SECRETS), \
-                mock.patch.object(self.refresh.instagram, "refresh",
-                                  return_value=(self.repo / "state" / "ig_token.enc", 5184000)) as ref:
-            self.assertEqual(self.refresh.main(), 0)
-            self.assertEqual(json.loads(self.refresh.META.read_text())["valid_days"], 60)
-            self.assertEqual(self.refresh.main(), 0)
-        self.assertEqual(ref.call_count, 1)  # the second run (same day) does not renew again
-
-    def test_refresh_failure_tolerated_while_token_works(self):
-        with mock.patch.dict(os.environ, SECRETS), \
-                mock.patch.object(self.refresh.instagram, "refresh", side_effect=RuntimeError("token troppo nuovo")), \
-                mock.patch.object(self.refresh.instagram, "me", return_value={"username": "x"}):
-            self.assertEqual(self.refresh.main(), 0)
-            self.assertEqual(self.refresh.main(), 0)
-            self.assertEqual(self.refresh.main(), 1)  # third failure in a row is reported
-        self.assertEqual(json.loads(self.refresh.META.read_text())["fails"], 3)
-
-    def test_refresh_failure_with_broken_token_is_reported(self):
-        with mock.patch.dict(os.environ, SECRETS), \
-                mock.patch.object(self.refresh.instagram, "refresh", side_effect=RuntimeError("scaduto")), \
-                mock.patch.object(self.refresh.instagram, "me", side_effect=RuntimeError("scaduto")):
-            self.assertEqual(self.refresh.main(), 1)
-
     def test_check_report_hides_secrets(self):
         with mock.patch.dict(os.environ, SECRETS), \
                 mock.patch.object(self.m.check.youtube, "channel", side_effect=RuntimeError("errore csecret rtoken")), \
-                mock.patch.object(self.m.check.instagram, "me", return_value={"username": "testdistinto", "user_id": "1"}), \
+                mock.patch.object(self.m.check.instagram, "me", return_value={"username": "testdistinto", "id": "1789"}), \
+                mock.patch.object(self.m.check.instagram, "token_info", side_effect=RuntimeError("no EAAtokendiprova")), \
                 mock.patch.object(self.m.check.instagram, "publishing_limit", return_value=(0, 100)), \
+                mock.patch.object(self.m.check.instagram, "recent", return_value=[]), \
                 mock.patch.object(self.m.check.requests, "head", return_value=FakeResponse(404)):
             self.assertEqual(self.m.check.main(), 1)
         report = (self.repo / "stats" / "controllo.md").read_text()
@@ -497,6 +507,118 @@ class JobTests(unittest.TestCase):
         for value in SECRETS.values():
             if len(value) >= 6:
                 self.assertNotIn(value, report)
+
+
+class OrarioTests(unittest.TestCase):
+    """Instagram goes out at the minute, once, and a failure never blocks the next episodes."""
+
+    def setUp(self):
+        self.repo = make_repo({"mode": "auto"})
+        self.m = fresh_env(self.repo)
+        self.o = self.m.orario
+        self.now = dt.datetime(2026, 12, 8, 10, 0, tzinfo=dt.timezone.utc)
+        self.slept = []
+
+        def sleep(s):
+            self.slept.append(s)
+            self.now += dt.timedelta(seconds=s)
+        for target in (mock.patch.object(self.o, "now_utc", side_effect=lambda: self.now), mock.patch.object(self.o.time, "sleep", sleep),
+                       mock.patch.dict(os.environ, SECRETS)):
+            target.start()
+            self.addCleanup(target.stop)
+
+    def put(self, id_, when, **extra):
+        it = item(id_, when, **extra)
+        self.m.common.save_json(self.repo / "queue" / f"{id_}.json", it)
+
+    def read(self, id_):
+        return json.loads((self.repo / "queue" / f"{id_}.json").read_text())
+
+    def test_plan(self):
+        at = lambda h, m=0: dt.datetime(2026, 12, 8, h, m, tzinfo=dt.timezone.utc)
+        self.assertEqual(self.o.plan(at(10))[0], "niente")
+        self.put("a", "2026-12-08T18:30:00+01:00", platforms=["youtube"])       # still with Buffer
+        self.assertEqual(self.o.plan(at(10))[0], "niente")
+        self.put("b", "2026-12-08T18:30:00+01:00", platforms=["youtube", "instagram"])
+        self.assertEqual(self.o.plan(at(12)), ("aspetta", "attesa-4-ore", 240))          # 5.5 hours left
+        self.assertEqual(self.o.plan(at(4)), ("aspetta", "attesa-12-ore", 720))          # 13.5 hours left
+        self.assertEqual(self.o.plan(at(16))[0], "pubblica")                             # 1.5 hours left
+        self.assertEqual(self.o.plan(at(14))[0], "pubblica")                             # 3.5 hours: waits by itself
+        self.assertEqual(self.o.plan(at(20))[0], "pubblica")                             # late: at once
+
+    def test_publishes_at_the_minute(self):
+        self.put("b", "2026-12-08T13:00:00+01:00")
+        seen = {}
+
+        def prepare(cfg, *a, **k):
+            seen["prepared"] = self.now
+            self.now += dt.timedelta(minutes=2)
+            return "C1"
+
+        def release(cfg, box, caption, synthetic=False):
+            seen["released"] = self.now
+            return {"id": "M1", "url": "https://ig/m1/"}
+        with mock.patch.object(self.o.instagram, "prepare", prepare), mock.patch.object(self.o.instagram, "release", release):
+            self.assertEqual(self.o.main(["pubblica"]), 0)
+        noon = dt.datetime(2026, 12, 8, 12, 0, tzinfo=dt.timezone.utc)
+        self.assertEqual(seen, {"prepared": noon - dt.timedelta(minutes=6), "released": noon})
+        self.assertEqual(self.read("b")["status"]["instagram"]["id"], "M1")
+        self.assertEqual(self.o.plan(self.now)[0], "niente")
+
+    def test_dry_run_publishes_nothing(self):
+        self.put("p", "2026-12-08T11:10:00+01:00", dry_run=True)
+        with mock.patch.object(self.o.instagram, "prepare", return_value="C1") as pre, \
+                mock.patch.object(self.o.instagram, "release", side_effect=AssertionError("non deve pubblicare")):
+            self.assertEqual(self.o.main(["pubblica"]), 0)
+        self.assertEqual(pre.call_count, 1)
+        self.assertTrue(self.read("p")["status"]["instagram"]["dry_run"])
+
+    def test_three_failures_then_the_next_episode(self):
+        self.put("a", "2026-12-08T11:00:00+01:00")
+        self.put("b", "2026-12-08T11:30:00+01:00")
+        out = self.repo / "out.txt"
+        with mock.patch.object(self.o.instagram, "prepare", side_effect=RuntimeError("video rifiutato")), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(out)}):
+            self.assertEqual(self.o.main(["pubblica"]), 1)
+        self.assertEqual(len(self.read("a")["errors"]), 3)
+        self.assertNotIn("errors", self.read("b"))
+        self.assertIn("avanti=si", out.read_text())
+        self.assertEqual(self.o.waiting()[0][2]["id"], "b")
+
+    def test_an_error_never_writes_the_token(self):
+        self.put("a", "2026-12-08T11:00:00+01:00")
+        with mock.patch.object(self.o.instagram, "prepare", side_effect=RuntimeError("Malformed access token EAAtokendiprova")):
+            self.o.main(["pubblica"])
+        text = (self.repo / "queue" / "a.json").read_text()
+        self.assertIn("Malformed access token ***", text)
+        self.assertNotIn("EAAtokendiprova", text)
+
+    def test_a_reel_moved_while_waiting_is_not_published(self):
+        self.put("a", "2026-12-08T11:30:00+01:00")
+
+        def moved():
+            self.put("a", "2026-12-08T18:30:00+01:00")
+        with mock.patch.object(self.o, "_fresh", moved), \
+                mock.patch.object(self.o.instagram, "prepare", side_effect=AssertionError("troppo presto")):
+            self.assertEqual(self.o.main(["pubblica"]), 0)
+        self.assertNotIn("status", self.read("a"))
+
+    def test_environment_without_timer_waits_here(self):
+        self.put("a", "2026-12-08T18:30:00+01:00")                       # 7.5 hours left
+        start = self.now
+        env = {"DALLE": self.now.isoformat(), "MINUTI": "240"}
+        with mock.patch.dict(os.environ, env):
+            self.assertEqual(self.o.main(["attesa"]), 0)
+        self.assertEqual(self.now - start, self.o.LONGEST)
+        self.slept.clear()
+        with mock.patch.dict(os.environ, {"DALLE": (self.now - dt.timedelta(minutes=241)).isoformat(), "MINUTI": "240"}):
+            self.o.main(["attesa"])
+        self.assertEqual(self.slept, [])                                 # GitHub waited already
+
+    def test_the_youtube_job_leaves_instagram_alone(self):
+        self.put("a", "2020-12-08T18:30:00+01:00", status={"youtube": {"id": "x", "url": "u"}})
+        with mock.patch.object(self.m.publish, "publish_one", side_effect=AssertionError("non tocca a lui")):
+            self.assertEqual(self.m.publish.main(), 0)
 
 
 class CheckPendingTests(unittest.TestCase):
@@ -512,6 +634,7 @@ class CheckPendingTests(unittest.TestCase):
                 mock.patch.object(m.check.requests, "head", return_value=FakeResponse(200)):
             self.assertEqual(m.check.main(), 0)
         report = (repo / "stats" / "controllo.md").read_text()
+        self.assertNotIn("STATE_KEY", report)
         self.assertIn("manca ancora qualcosa", report)
         self.assertIn("YouTube OK: canale «Test d'istinto», 12 iscritti", report)
         self.assertIn("Instagram: non ancora collegato", report)

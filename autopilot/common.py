@@ -14,7 +14,6 @@ import requests
 ROOT = Path(os.environ.get("AUTOPILOT_ROOT", Path(__file__).resolve().parents[1]))
 QUEUE = ROOT / "queue"
 STATS = ROOT / "stats"
-STATE = ROOT / "state"
 
 
 class ApiError(RuntimeError):
@@ -60,6 +59,18 @@ def secret(name, required=True):
         raise ApiError(f"manca il segreto {name} (GitHub > Settings > Secrets and variables > Actions)")
     mask(value)
     return value
+
+
+SECRET_NAMES = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "IG_TOKEN")
+
+
+def scrub(text, seen=()):
+    """The repository is public: blank out any secret that a platform might echo back in an error."""
+    text = str(text)
+    for value in [os.environ.get(n, "").strip() for n in SECRET_NAMES] + list(seen):
+        if value and len(value) >= 6:
+            text = text.replace(value, "***")
+    return text
 
 
 def request(method, url, *, tries=4, **kw):

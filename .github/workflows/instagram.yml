@@ -1,0 +1,80 @@
+name: Instagram all'orario
+
+on:
+  schedule:
+    - cron: "22 * * * *"     # GitHub starts these hours late: they only restart the chain if it ever stops
+  push:
+    branches: [main]
+    paths: ["queue/**"]      # a new or changed reel: plan again
+  workflow_dispatch:         # every run starts the next one, until the queue is empty
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  piano:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      fare: ${{ steps.p.outputs.fare }}
+      ambiente: ${{ steps.p.outputs.ambiente }}
+      minuti: ${{ steps.p.outputs.minuti }}
+      dalle: ${{ steps.p.outputs.dalle }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepara Python
+        run: python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+      - id: p
+        name: Guarda quando tocca al prossimo reel
+        run: .venv/bin/python -m autopilot.orario piano
+
+  aspetta:
+    needs: piano
+    if: needs.piano.outputs.fare == 'aspetta'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: ${{ needs.piano.outputs.ambiente }}
+    concurrency:
+      group: instagram-attesa
+      cancel-in-progress: true     # a newer plan takes the place of the old wait
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepara Python
+        run: python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+      - name: Aspetta
+        run: .venv/bin/python -m autopilot.orario attesa
+        env:
+          DALLE: ${{ needs.piano.outputs.dalle }}
+          MINUTI: ${{ needs.piano.outputs.minuti }}
+      - name: Nuovo giro
+        run: gh workflow run instagram.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+  pubblica:
+    needs: piano
+    if: needs.piano.outputs.fare == 'pubblica'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: instagram-pubblica
+      cancel-in-progress: false    # never stopped halfway
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Prepara Python
+        run: python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+      - id: u
+        name: Aspetta l'orario e pubblica
+        run: .venv/bin/python -m autopilot.orario pubblica
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: Nuovo giro
+        if: always() && steps.u.outputs.avanti == 'si'
+        run: gh workflow run instagram.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

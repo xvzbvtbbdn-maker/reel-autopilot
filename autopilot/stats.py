@@ -1,12 +1,13 @@
 """Collect the numbers of every published reel into stats/ (history.csv, latest.csv, README.md)."""
 import csv
+import os
 import sys
 
 from . import instagram, youtube
-from .common import STATS, commit, config, load_items, log, now_utc
+from .common import STATS, commit, config, load_items, log, now_utc, scrub
 
 FIELDS = ["reel", "platform", "published", "views", "engaged_views", "engaged_pct", "reach", "avg_view_s", "avg_view_pct",
-          "minutes_watched", "likes", "comments", "shares", "saves", "subs_gained", "cover", "format", "title_scheme",
+          "minutes_watched", "skip_pct", "likes", "comments", "shares", "saves", "subs_gained", "cover", "format", "title_scheme",
           "privacy", "url"]
 LABELS = {"youtube": "YouTube", "instagram": "Instagram"}
 
@@ -25,7 +26,7 @@ def collect(cfg):
             yt = youtube.stats(yt_list)
         except Exception as e:  # noqa: BLE001 - keep Instagram numbers even if YouTube fails
             yt = None
-            log(f"YouTube statistiche: {e}")
+            log(f"YouTube statistiche: {scrub(e)}")
     rows = []
     for it in items:
         duration = it.get("duration_s")
@@ -34,12 +35,6 @@ def collect(cfg):
                 if yt is None:
                     continue  # no empty rows when YouTube did not answer
                 m = dict(yt.get(st["id"], {}))
-            elif platform == "instagram":
-                try:
-                    m = instagram.insights(cfg, st["id"])
-                except Exception as e:  # noqa: BLE001
-                    log(f"Instagram {it['id']}: {e}")
-                    continue
             else:
                 continue
             if duration and m.get("avg_view_s") is not None and "avg_view_pct" not in m:
@@ -50,7 +45,43 @@ def collect(cfg):
                    "cover": v.get("cover", ""), "format": v.get("format", ""), "title_scheme": v.get("title_scheme", "")}
             row.update({k: v for k, v in m.items() if k in FIELDS})
             rows.append(row)
+    rows += instagram_rows(cfg)
     rows.sort(key=lambda r: (r["published"], r["platform"]), reverse=True)
+    return rows
+
+
+def instagram_rows(cfg):
+    """Every reel on the Instagram profile, whoever published it. The queue file is found by the id or by the first line of
+    the caption, and gives the name and the length."""
+    if not os.environ.get("IG_TOKEN", "").strip():
+        return []
+    try:
+        reels = [m for m in instagram.recent(cfg) if m.get("media_product_type") == "REELS"]
+    except Exception as e:  # noqa: BLE001 - keep YouTube numbers even if Instagram fails
+        log(f"Instagram statistiche: {scrub(e)}")
+        return []
+    by_id, by_line = {}, {}
+    for _, it in load_items():
+        by_id[((it.get("status") or {}).get("instagram") or {}).get("id")] = it
+        by_line[instagram.first_line((it.get("instagram") or {}).get("caption"))] = it
+    rows = []
+    for m in reels:
+        line = instagram.first_line(m.get("caption"))
+        it = by_id.get(m["id"]) or (by_line.get(line) if line else None) or {}
+        try:
+            n = instagram.insights(cfg, m["id"])
+        except Exception as e:  # noqa: BLE001
+            log(f"Instagram {m['id']}: {scrub(e)}")
+            continue
+        if it.get("duration_s") and n.get("avg_view_s") is not None:
+            n["avg_view_pct"] = round(100 * n["avg_view_s"] / it["duration_s"], 1)
+        v = it.get("variant") or {}
+        name = it.get("id") or (m.get("caption") or m["id"]).splitlines()[0].split(" (")[0][:60]
+        row = {"reel": name, "platform": "instagram", "published": m["timestamp"][:16].replace("T", " "),
+               "url": m.get("permalink", ""), "cover": v.get("cover", ""), "format": v.get("format", ""),
+               "title_scheme": v.get("title_scheme", "")}
+        row.update({k: x for k, x in n.items() if k in FIELDS})
+        rows.append(row)
     return rows
 
 
@@ -92,21 +123,22 @@ def write(rows, stamp):
         "# Numeri dei reel", "",
         f"Aggiornato: {stamp} (UTC). Si aggiorna da solo due volte al giorno.", "",
         "«Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per "
-        "il Programma partner. «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.", "",
-        "| Reel | Dove | Pubblicato | Visualizz. | Coinvolte | % coinvolte | Visione media | % visto | Like | Commenti "
-        "| Condiv. | Salvati | Prova |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        "il Programma partner. «% via in 3 s» = chi ha saltato il reel nei primi 3 secondi (lo dice solo Instagram). «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.", "",
+        "| Reel | Dove | Pubblicato | Visualizz. | Coinvolte | % coinvolte | Visione media | % visto | % via in 3 s | Like "
+        "| Commenti | Condiv. | Salvati | Prova |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for r in rows:
         name = f"[{r['reel']}]({r['url']})" if r.get("url") else r["reel"]
         lines.append(" | ".join([
             f"| {name}", LABELS.get(r["platform"], r["platform"]), r["published"], _fmt(r.get("views")),
             _fmt(r.get("engaged_views")), _fmt(r.get("engaged_pct"), "%"),
-            _fmt(r.get("avg_view_s"), " s"), _fmt(r.get("avg_view_pct"), "%"), _fmt(r.get("likes")),
+            _fmt(r.get("avg_view_s"), " s"), _fmt(r.get("avg_view_pct"), "%"), _fmt(r.get("skip_pct"), "%"),
+            _fmt(r.get("likes")),
             _fmt(r.get("comments")), _fmt(r.get("shares")), _fmt(r.get("saves")),
             " ".join(x for x in (r.get("cover"), r.get("format"), r.get("title_scheme")) if x) or "–"]) + " |")
     if not rows:
-        lines.append("| ancora nessun reel pubblicato | | | | | | | | | | | | |")
+        lines.append("| ancora nessun reel pubblicato | | | | | | | | | | | | | |")
     hidden = [r for r in rows if r.get("privacy") and r["privacy"] != "public"]
     if hidden:
         lines += ["", "**Attenzione, video non pubblici:** " + ", ".join(f"{r['reel']} ({r['privacy']})" for r in hidden)]

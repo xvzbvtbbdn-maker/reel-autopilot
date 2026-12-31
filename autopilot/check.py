@@ -7,10 +7,8 @@ import sys
 
 import requests
 
-from . import instagram, state, youtube
-from .common import STATE, STATS, commit, config, log, now_utc
-
-SECRET_NAMES = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "IG_TOKEN", "STATE_KEY")
+from . import instagram, youtube
+from .common import STATS, commit, config, load_items, log, media_url, now_utc, scrub
 
 
 def _has(*names):
@@ -32,35 +30,55 @@ def run_checks(cfg, seen):
         except Exception as e:  # noqa: BLE001
             ok = False
             lines.append(f"YouTube NON OK: {e}")
-    if "instagram" in platforms and not (_has("IG_TOKEN") or (STATE / "ig_token.enc").exists()):
+    if not _has("IG_TOKEN"):
         pending = True
         lines.append("Instagram: non ancora collegato (manca IG_TOKEN)")
-    elif "instagram" in platforms:
-        try:
-            tok = instagram.token()
-            seen.append(tok)
-            who = instagram.me(cfg, tok)
-            lines.append(f"Instagram OK: @{who.get('username')} (account {who.get('account_type', '?')})")
-            used, total = instagram.publishing_limit(cfg, tok, instagram.account_id(who))
-            lines.append(f"Instagram: pubblicazioni via API nelle ultime 24 ore: {used} su {total}")
-        except Exception as e:  # noqa: BLE001
-            ok = False
-            lines.append(f"Instagram NON OK: {e}")
+    else:
+        ig_ok, ig_lines = instagram_lines(cfg, seen)
+        ok = ok and ig_ok
+        lines += ig_lines
     pages_ok, line = pages(cfg)
     ok = ok and pages_ok
     lines.append(line)
-    if not _has("STATE_KEY"):
-        pending = True
-        lines.append("STATE_KEY: non ancora aggiunta")
-    else:
-        try:
-            state._fernet()
-            lines.append("STATE_KEY OK")
-        except Exception as e:  # noqa: BLE001
-            ok = False
-            lines.append(f"STATE_KEY NON OK: {e}")
     lines.append(f"Modalità: {cfg.get('mode', 'approval')} · piattaforme automatiche: {', '.join(platforms)}")
     return ok, pending, lines
+
+
+def instagram_lines(cfg, seen):
+    """Account, token and permissions, last posts and numbers; with PROVA=<reel id> also a video made ready on Instagram and
+    then left there: it is not published and disappears by itself after 24 hours."""
+    lines = []
+    try:
+        tok = instagram.token()
+        seen.append(tok)
+        who = instagram.me(cfg, tok)
+        lines.append(f"Instagram OK: @{who.get('username')}, {who.get('followers_count', '?')} follower, "
+                     f"{who.get('media_count', '?')} post")
+        try:
+            info = instagram.token_info(cfg, tok)
+        except Exception as e:  # noqa: BLE001 - only a description of the token: the calls below say if it works
+            lines.append(f"Instagram: dati del token non letti ({e})")
+        else:
+            if info["missing"]:
+                return False, lines + [f"Instagram NON OK: al token mancano i permessi {', '.join(info['missing'])}"]
+            lines.append("Instagram: il token " + ("non scade" if info["never_expires"] else f"scade ({info['expires_at']})")
+                         + " e ha i permessi per pubblicare e leggere i numeri")
+        used, total = instagram.publishing_limit(cfg, tok, instagram.account_id(cfg))
+        lines.append(f"Instagram: pubblicazioni via API nelle ultime 24 ore: {used} su {total}")
+        reels = [m for m in instagram.recent(cfg, tok) if m.get("media_product_type") == "REELS"]
+        if reels:
+            views = instagram.insights(cfg, reels[0]["id"], tok).get("views")
+            lines.append(f"Instagram: letti {len(reels)} reel del profilo; visualizzazioni dell'ultimo: "
+                         f"{views if views is not None else 'non ancora disponibili'}")
+        trial = os.environ.get("PROVA", "").strip()
+        if trial:
+            item = next(it for _, it in load_items() if it["id"] == trial)
+            instagram.prepare(cfg, media_url(cfg, item["video"]), item["instagram"]["caption"],
+                              cover_url=media_url(cfg, item["cover"]), synthetic=item.get("synthetic", False), tok=tok)
+            lines.append(f"Instagram: prova con «{trial}» riuscita, video pronto e NON pubblicato")
+    except Exception as e:  # noqa: BLE001
+        return False, lines + [f"Instagram NON OK: {type(e).__name__ if not str(e) else e}"]
+    return True, lines
 
 
 def pages(cfg):
@@ -75,14 +93,6 @@ def pages(cfg):
     if code == 200:
         return True, "Pages OK: la cartella dei video è online"
     return False, f"Pages NON attivo ({code}): Settings › Pages › Deploy from a branch › media › / (root) › Save"
-
-
-def scrub(line, seen=()):
-    """The file is public: blank out any secret that a platform might echo back in an error."""
-    for value in [os.environ.get(n, "").strip() for n in SECRET_NAMES] + list(seen):
-        if value and len(value) >= 6:
-            line = line.replace(value, "***")
-    return line
 
 
 def main():

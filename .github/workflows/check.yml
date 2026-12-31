@@ -2,6 +2,10 @@ name: Controllo collegamenti
 
 on:
   workflow_dispatch:
+    inputs:
+      prova:
+        description: "Nome di un reel in coda da preparare su Instagram senza pubblicarlo (facoltativo)"
+        default: ""
   push:
     branches: [main]
     paths: ["richieste/controllo.txt"]   # Claude asks for a check by updating this file
@@ -12,16 +16,16 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - name: Prepara Python
         run: python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
-      - name: Controlla YouTube, Instagram e la chiave di sicurezza (non pubblica niente)
+      - name: Controlla YouTube e Instagram (non pubblica niente)
         run: .venv/bin/python -m autopilot.check
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          STATE_KEY: ${{ secrets.STATE_KEY }}
+          PROVA: ${{ inputs.prova }}
