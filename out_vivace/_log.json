@@ -1,0 +1,386 @@
+[
+ {
+  "name": "lab08__hook_p",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 3.92,
+  "secs": 40
+ },
+ {
+  "name": "lab08__hook_p_take1",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 3.68,
+  "secs": 37
+ },
+ {
+  "name": "lab08__hook_p_take2",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 3.68,
+  "secs": 38
+ },
+ {
+  "name": "lab08__hook_p_take3",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 4.0,
+  "secs": 41
+ },
+ {
+  "name": "lab08__hook_v",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 3.84,
+  "secs": 40
+ },
+ {
+  "name": "lab08__hook_v_take1",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 4.08,
+  "secs": 41
+ },
+ {
+  "name": "lab08__hook_v_take2",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 3.6,
+  "secs": 37
+ },
+ {
+  "name": "lab08__hook_v_take3",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 4.08,
+  "secs": 41
+ },
+ {
+  "name": "lab08__t4_p",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 6.08,
+  "secs": 58
+ },
+ {
+  "name": "lab08__t4_p_take1",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 6.0,
+  "secs": 57
+ },
+ {
+  "name": "lab08__t4_p_take2",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 5.92,
+  "secs": 56
+ },
+ {
+  "name": "lab08__t4_p_take3",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 6.24,
+  "secs": 59
+ },
+ {
+  "name": "lab08__t4_v",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 6.16,
+  "secs": 58
+ },
+ {
+  "name": "lab08__t4_v_take1",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 5.92,
+  "secs": 56
+ },
+ {
+  "name": "lab08__t4_v_take2",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 6.16,
+  "secs": 58
+ },
+ {
+  "name": "lab08__t4_v_take3",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 6.08,
+  "secs": 58
+ },
+ {
+  "name": "lab08__cta_p",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 7.68,
+  "secs": 71
+ },
+ {
+  "name": "lab08__cta_p_take1",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 7.52,
+  "secs": 70
+ },
+ {
+  "name": "lab08__cta_p_take2",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 7.36,
+  "secs": 68
+ },
+ {
+  "name": "lab08__cta_p_take3",
+  "voice": "a3",
+  "gen": "precisa",
+  "kwargs": {
+   "temperature": 0.75,
+   "top_p": 0.9,
+   "top_k": 40,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.75,
+   "subtalker_top_p": 0.9,
+   "subtalker_top_k": 40
+  },
+  "dur": 7.6,
+  "secs": 70
+ },
+ {
+  "name": "lab08__cta_v",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 7.6,
+  "secs": 69
+ },
+ {
+  "name": "lab08__cta_v_take1",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 7.04,
+  "secs": 65
+ },
+ {
+  "name": "lab08__cta_v_take2",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 6.96,
+  "secs": 65
+ },
+ {
+  "name": "lab08__cta_v_take3",
+  "voice": "a3",
+  "gen": "custom",
+  "kwargs": {
+   "temperature": 0.85,
+   "top_p": 0.95,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "subtalker_temperature": 0.85,
+   "subtalker_top_p": 0.95,
+   "subtalker_top_k": 50
+  },
+  "dur": 8.08,
+  "secs": 74
+ }
+]
