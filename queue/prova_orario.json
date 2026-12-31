@@ -23,6 +23,11 @@
       "platform": "instagram",
       "at": "2026-12-31T21:23:05+00:00",
       "error": "manca il segreto IG_TOKEN (GitHub > Settings > Secrets and variables > Actions)"
+    },
+    {
+      "platform": "instagram",
+      "at": "2026-12-31T21:26:08+00:00",
+      "error": "manca il segreto IG_TOKEN (GitHub > Settings > Secrets and variables > Actions)"
     }
   ]
 }
