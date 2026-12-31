@@ -1,6 +1,6 @@
 # Controllo collegamenti
 
-Ultimo controllo: 2026-12-31 12:33 (UTC) — **manca ancora qualcosa**
+Ultimo controllo: 2026-12-31 17:24 (UTC) — **manca ancora qualcosa**
 
 - YouTube OK: canale «Vito Spiega», 0 iscritti
 - Instagram: non ancora collegato (manca IG_TOKEN)
