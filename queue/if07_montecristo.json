@@ -1,0 +1,36 @@
+{
+  "id": "if07_montecristo",
+  "video": "if07_montecristo.mp4",
+  "cover": "if07_montecristo.jpg",
+  "duration_s": 61.08,
+  "publish_at": "2027-01-03T13:00:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "La mappa era vera: il tesoro di Montecristo · Puntata 7",
+    "description": "Dal mare mi tira su una barca di contrabbandieri. Non dico chi sono. Quando passiamo davanti a un'isola deserta fingo di essermi fatto male, e resto da solo con la mappa del vecchio.\n\nIl prigioniero del Castello d'If · puntata 7 di 9.\n\nLiberamente ispirata a «Il conte di Montecristo» di Alexandre Dumas. Voce narrante e immagini generate con l'IA.\n\n#ilcontedimontecristo #booktokitalia #classici #storie #mistero",
+    "tags": [
+      "ilcontedimontecristo",
+      "booktokitalia",
+      "classici",
+      "storie",
+      "mistero"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "castello_if",
+    "episode": 7,
+    "method": "classici-prima-persona"
+  }
+}
