@@ -1,0 +1,36 @@
+{
+  "id": "lab01_vela",
+  "video": "lab01_vela.mp4",
+  "cover": "lab01_vela.jpg",
+  "duration_s": 63.75,
+  "publish_at": "2027-01-04T13:00:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Il mostro doveva mangiare lui. Ho detto: prendete me · Puntata 1",
+    "description": "Un ragazzo pesca il sasso nero e gli cade di mano. Lo raccolgo io, davanti a mio padre, che è il re. Poi una nave con la vela nera ci porta a Creta, dove qualcuno ci aspetta dietro una porta di bronzo.\n\nIl Labirinto di Cnosso · puntata 1 di 9.\n\nLiberamente ispirata al mito di Teseo e del Minotauro. Voce narrante e immagini generate con l'IA.\n\n#mitologiagreca #minotauro #booktokitalia #miti #storie",
+    "tags": [
+      "mitologiagreca",
+      "minotauro",
+      "booktokitalia",
+      "miti",
+      "storie"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "labirinto",
+    "episode": 1,
+    "method": "classici-prima-persona"
+  }
+}
