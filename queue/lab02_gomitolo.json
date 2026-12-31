@@ -1,0 +1,36 @@
+{
+  "id": "lab02_gomitolo",
+  "video": "lab02_gomitolo.mp4",
+  "cover": "lab02_gomitolo.jpg",
+  "duration_s": 62.36,
+  "publish_at": "2027-01-04T18:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "La figlia del mio nemico è entrata nella mia cella · Puntata 2",
+    "description": "A mezzanotte Arianna chiude la porta della mia cella e mi mette in mano una spada. Poi mi spiega come si esce da un posto da cui nessuno è mai uscito: con un filo rosso. Ma qualcuno, nel corridoio, ha sentito tutto.\n\nIl Labirinto di Cnosso · puntata 2 di 9.\n\nLiberamente ispirata al mito di Teseo e del Minotauro. Voce narrante e immagini generate con l'IA.\n\n#mitologiagreca #minotauro #booktokitalia #miti #storie",
+    "tags": [
+      "mitologiagreca",
+      "minotauro",
+      "booktokitalia",
+      "miti",
+      "storie"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "labirinto",
+    "episode": 2,
+    "method": "classici-prima-persona"
+  }
+}
