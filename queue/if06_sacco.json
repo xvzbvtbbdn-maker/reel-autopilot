@@ -1,0 +1,36 @@
+{
+  "id": "if06_sacco",
+  "video": "if06_sacco.mp4",
+  "cover": "if06_sacco.jpg",
+  "duration_s": 61.31,
+  "publish_at": "2027-01-02T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Esco dal Castello d'If cucito in un sacco · Puntata 6",
+    "description": "Mi sono messo al posto del mio amico, con il suo coltello in mano. Le guardie mi prendono per le spalle e per i piedi. Ma non mi portano dove pensavo io.\n\nIl prigioniero del Castello d'If · puntata 6 di 9.\n\nLiberamente ispirata a «Il conte di Montecristo» di Alexandre Dumas. Voce narrante e immagini generate con l'IA.\n\n#ilcontedimontecristo #booktokitalia #classici #storie #mistero",
+    "tags": [
+      "ilcontedimontecristo",
+      "booktokitalia",
+      "classici",
+      "storie",
+      "mistero"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "castello_if",
+    "episode": 6,
+    "method": "classici-prima-persona"
+  }
+}
