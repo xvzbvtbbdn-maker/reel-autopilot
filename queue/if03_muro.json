@@ -32,5 +32,14 @@
     "series": "castello_if",
     "episode": 3,
     "method": "classici-prima-persona"
+  },
+  "status": {
+    "youtube": {
+      "id": "yy79ABDyKfE",
+      "url": "https://www.youtube.com/shorts/yy79ABDyKfE",
+      "scheduled_for": "2027-01-01T22:30:00Z",
+      "uploaded_at": "2026-12-31T00:37:44+00:00",
+      "published_at": "2027-01-01T23:30:00+01:00"
+    }
   }
 }
