@@ -1,0 +1,36 @@
+{
+  "id": "lab03_porta",
+  "video": "lab03_porta.mp4",
+  "cover": "lab03_porta.jpg",
+  "duration_s": 66.58,
+  "publish_at": "2027-01-04T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Il re ha trovato il filo che mi doveva salvare. E me l'ha ridato · Puntata 3",
+    "description": "Il re sa del gomitolo rosso, e invece di togliermelo ride. Poi la porta di bronzo si chiude dietro di noi, la luce diventa un filo, e nel buio comincio a contare chi c'è.\n\nIl Labirinto di Cnosso · puntata 3 di 9.\n\nLiberamente ispirata al mito di Teseo e del Minotauro. Voce narrante e immagini generate con l'IA.\n\n#mitologiagreca #minotauro #booktokitalia #miti #storie",
+    "tags": [
+      "mitologiagreca",
+      "minotauro",
+      "booktokitalia",
+      "miti",
+      "storie"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "labirinto",
+    "episode": 3,
+    "method": "classici-prima-persona"
+  }
+}
