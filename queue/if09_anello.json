@@ -1,0 +1,36 @@
+{
+  "id": "if09_anello",
+  "video": "if09_anello.mp4",
+  "cover": "if09_anello.jpg",
+  "duration_s": 61.61,
+  "publish_at": "2027-01-03T23:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "youtube"
+  ],
+  "youtube": {
+    "title": "Tre uomini mi hanno tradito: ecco la mia vendetta · Ultima puntata",
+    "description": "Il banchiere, il procuratore e il generale avevano un segreto ciascuno. Io ho solo aspettato. Poi sono tornato al porto di Marsiglia, ventitré anni dopo la mia festa di nozze. Ultima puntata.\n\nIl prigioniero del Castello d'If · puntata 9 di 9.\n\nLiberamente ispirata a «Il conte di Montecristo» di Alexandre Dumas. Voce narrante e immagini generate con l'IA.\n\n#ilcontedimontecristo #booktokitalia #classici #storie #mistero",
+    "tags": [
+      "ilcontedimontecristo",
+      "booktokitalia",
+      "classici",
+      "storie",
+      "mistero"
+    ],
+    "category_id": "24"
+  },
+  "tiktok": "via Buffer (programmato da Claude)",
+  "instagram_note": "via Buffer (programmato da Claude)",
+  "synthetic": true,
+  "variant": {
+    "cover": "A",
+    "format": "short",
+    "structure": "serie",
+    "voce": "a3",
+    "look": "v5hf-moderno",
+    "series": "castello_if",
+    "episode": 9,
+    "method": "classici-prima-persona"
+  }
+}
