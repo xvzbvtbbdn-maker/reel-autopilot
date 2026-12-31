@@ -1,9 +1,8 @@
 # Controllo collegamenti
 
-Ultimo controllo: 2026-12-08 14:19 (UTC) — **manca ancora qualcosa**
+Ultimo controllo: 2026-12-31 12:33 (UTC) — **manca ancora qualcosa**
 
-- YouTube OK: canale «testdistinto», 0 iscritti
+- YouTube OK: canale «Vito Spiega», 0 iscritti
 - Instagram: non ancora collegato (manca IG_TOKEN)
 - Pages OK: la cartella dei video è online
-- STATE_KEY OK
-- Modalità: auto · piattaforme automatiche: youtube, instagram
+- Modalità: auto · piattaforme automatiche: youtube
