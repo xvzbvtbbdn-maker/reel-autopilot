@@ -17,6 +17,7 @@ MAX_TRIES = 3
 AUTOMATIC = {"youtube", "instagram"}
 # YouTube can publish a video by itself at a set time: with "youtube_schedule_ahead_hours" in autopilot.json a reel is
 # uploaded up to that many hours early, private with publishAt = its time (GitHub's cron runs only 1-2 times a day).
+# "youtube_ahead_hours" in a queue file replaces that number for one reel (a video that may still change: upload it later).
 MIN_AHEAD = dt.timedelta(minutes=15)
 
 
@@ -28,7 +29,7 @@ def due_items(cfg, now):
         if cfg.get("mode", "approval") != "auto" and not item.get("approved"):
             continue
         when = parse_time(item["publish_at"])
-        ahead = dt.timedelta(hours=float(cfg.get("youtube_schedule_ahead_hours", 0) or 0))
+        ahead = dt.timedelta(hours=float(item.get("youtube_ahead_hours", cfg.get("youtube_schedule_ahead_hours", 0)) or 0))
         early = when > now
         if early and not (ahead and MIN_AHEAD <= when - now <= ahead):
             continue

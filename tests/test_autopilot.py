@@ -146,6 +146,16 @@ class QueueTests(unittest.TestCase):
         due = {it["id"]: todo for _, it, todo in self.m.publish.due_items(self.m.common.config(), now)}
         self.assertEqual(due, {"d1_soon": ["youtube"]})
 
+    def test_a_reel_can_have_its_own_window(self):
+        self.repo = make_repo({"mode": "auto", "youtube_schedule_ahead_hours": 48})
+        self.m = fresh_env(self.repo)
+        now = dt.datetime(2026, 12, 15, 13, 0, tzinfo=dt.timezone.utc)
+        self.write(item("d1_short", when="2026-12-16T18:30:00+01:00", youtube_ahead_hours=26))   # 28.5 h ahead: not yet
+        self.write(item("d2_in", when="2026-12-16T15:30:00+01:00", youtube_ahead_hours=26))      # 25.5 h ahead: upload
+        self.write(item("d3_default", when="2026-12-16T18:30:00+01:00"))                         # 28.5 h, usual window: upload
+        due = {it["id"]: todo for _, it, todo in self.m.publish.due_items(self.m.common.config(), now)}
+        self.assertEqual(due, {"d2_in": ["youtube"], "d3_default": ["youtube"]})
+
     def test_no_window_keeps_the_old_behaviour(self):
         self.repo = make_repo({"mode": "auto"})
         self.m = fresh_env(self.repo)
