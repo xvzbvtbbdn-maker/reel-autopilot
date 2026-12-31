@@ -12,5 +12,12 @@
   "synthetic": true,
   "instagram": {
     "caption": "Prova dell'orario: questo video non viene pubblicato"
-  }
+  },
+  "errors": [
+    {
+      "platform": "instagram",
+      "at": "2026-12-31T21:20:02+00:00",
+      "error": "manca il segreto IG_TOKEN (GitHub > Settings > Secrets and variables > Actions)"
+    }
+  ]
 }
