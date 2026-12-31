@@ -1,0 +1,16 @@
+{
+  "id": "prova_orario",
+  "video": "if02_buio.mp4",
+  "cover": "if02_buio.jpg",
+  "duration_s": 63.23,
+  "publish_at": "2026-12-31T22:30:00+01:00",
+  "approved": true,
+  "platforms": [
+    "instagram"
+  ],
+  "dry_run": true,
+  "synthetic": true,
+  "instagram": {
+    "caption": "Prova dell'orario: questo video non viene pubblicato"
+  }
+}
