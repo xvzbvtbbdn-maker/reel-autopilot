@@ -90,6 +90,9 @@ def publish_one(cfg, path, item, todo, now=None):
 
 def main():
     cfg = config()
+    if cfg.get("youtube_paused"):
+        log("YouTube in pausa: nessun caricamento.")
+        return 0
     due = due_items(cfg, now_utc(), {"youtube"})
     if not due:
         log("Niente da pubblicare adesso.")

@@ -5,6 +5,8 @@
   "platforms": [
     "youtube"
   ],
+  "youtube_paused": true,
+  "note_youtube_paused": "true = nessun nuovo caricamento su YouTube; TikTok e Instagram non cambiano",
   "media_base_url": "auto",
   "instagram_api_version": "v26.0",
   "instagram_account_id": "17841433695858019",
