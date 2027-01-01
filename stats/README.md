@@ -1,11 +1,12 @@
 # Numeri dei reel
 
-Aggiornato: 2026-12-31 22:40 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2027-01-01 13:43 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «% via in 3 s» = chi ha saltato il reel nei primi 3 secondi (lo dice solo Instagram). «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
 | Reel | Dove | Pubblicato | Visualizz. | Coinvolte | % coinvolte | Visione media | % visto | % via in 3 s | Like | Commenti | Condiv. | Salvati | Prova |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [if04_busta](https://www.youtube.com/shorts/ZFv_-oe-NKc) | YouTube | 2027-01-02 13:00 | 0 | – | – | – | – | – | 0 | 0 | – | – | A short |
 | [if03_muro](https://www.youtube.com/shorts/yy79ABDyKfE) | YouTube | 2027-01-01 23:30 | 0 | – | – | – | – | – | 0 | 0 | – | – | A short |
 | [if02_buio](https://www.youtube.com/shorts/cVkr0QRjTMg) | YouTube | 2027-01-01 18:30 | 0 | – | – | – | – | – | 0 | 0 | – | – | A short |
 | [if01_nozze](https://www.youtube.com/shorts/jlUb1UUoZ6Y) | YouTube | 2027-01-01 13:00 | 0 | – | – | – | – | – | 0 | 0 | – | – | A short |
@@ -15,11 +16,11 @@ Aggiornato: 2026-12-31 22:40 (UTC). Si aggiorna da solo due volte al giorno.
 | [s1e09_bruciata](https://www.youtube.com/shorts/8VUMkwsrZho) | YouTube | 2026-12-30 18:30 | 0 | – | – | – | – | – | 0 | 0 | – | – | A short |
 | [s1e08_nipote](https://www.youtube.com/shorts/8mqdT0JETwE) | YouTube | 2026-12-29 23:30 | 1 | 1 | 100.0% | 28.0 s | 83.6% | – | 0 | 0 | 0 | – | A short |
 | [s1e07_scappa](https://www.youtube.com/shorts/irjWvwW3ubc) | YouTube | 2026-12-29 18:30 | 0 | 0 | – | 0.0 s | 0.0% | – | 0 | 0 | 0 | – | A short |
-| [s1e06_riflesso](https://www.youtube.com/shorts/oikQ0K9v0BA) | YouTube | 2026-12-29 13:00 | 2 | 0 | – | 0.0 s | 0.0% | – | 0 | 0 | 0 | – | A short |
+| [s1e06_riflesso](https://www.youtube.com/shorts/oikQ0K9v0BA) | YouTube | 2026-12-29 13:00 | 3 | 0 | – | 0.0 s | 0.0% | – | 0 | 0 | 0 | – | A short |
 | [s1e05_ragazzo](https://www.youtube.com/shorts/xlS2l1h1c4A) | YouTube | 2026-12-28 23:30 | 4 | 0 | 0.0% | 0.0 s | 0.0% | – | 0 | 0 | 0 | – | A short |
 | [s1e04_foto_strappata](https://www.youtube.com/shorts/P-vxqviGhio) | YouTube | 2026-12-28 18:30 | 2 | 0 | – | 0.0 s | 0.0% | – | 0 | 0 | 0 | – | A short |
 | [s1e03_per_r](https://www.youtube.com/shorts/Jha5Y1h2ets) | YouTube | 2026-12-28 13:00 | 0 | 1 | 100.0% | 8.0 s | 23.6% | – | 1 | 0 | 0 | – | A short |
-| [s1e02_guarda](https://www.youtube.com/shorts/T2E0HfHrN6A) | YouTube | 2026-12-27 23:30 | 7 | 3 | 50.0% | 43.0 s | 127.8% | – | 0 | 0 | 0 | – | A short |
+| [s1e02_guarda](https://www.youtube.com/shorts/T2E0HfHrN6A) | YouTube | 2026-12-27 23:30 | 7 | 2 | 40.0% | 63.0 s | 185.3% | – | 0 | 0 | 0 | – | A short |
 | [s1e01_sconosciuto](https://www.youtube.com/shorts/kfFYhnqITQE) | YouTube | 2026-12-27 18:30 | 3 | 0 | – | 0.0 s | 0.0% | – | 0 | 0 | 0 | – | A short |
 | [d41_cinque_dollari](https://www.youtube.com/shorts/fFdiGg_C1wE) | YouTube | 2026-12-26 23:30 | 2 | 0 | 0.0% | 0.0 s | 0.0% | – | 0 | 0 | 0 | – | A short S6 |
 | [d40_regalo_riciclato](https://www.youtube.com/shorts/jc7jbjVANMs) | YouTube | 2026-12-26 18:30 | 3 | 2 | 66.7% | 22.0 s | 84.8% | – | 0 | 0 | 0 | – | A short S6 |
@@ -50,4 +51,4 @@ Aggiornato: 2026-12-31 22:40 (UTC). Si aggiorna da solo due volte al giorno.
 | [d13_second_chocolate](https://www.youtube.com/shorts/DR6PRhhidjY) | YouTube | 2026-12-10 17:31 | 13 | 1 | 7.7% | 49.0 s | 101.0% | – | 1 | 0 | 0 | – | B standard S1 |
 | [d12_blockbuster_netflix](https://www.youtube.com/shorts/LsBqB9FUlD4) | YouTube | 2026-12-09 17:32 | 0 | 0 | – | 0.0 s | 0.0% | – | 0 | 0 | 0 | – | A standard S6 |
 
-**Attenzione, video non pubblici:** if03_muro (private), if02_buio (private), if01_nozze (private)
+**Attenzione, video non pubblici:** if04_busta (private), if03_muro (private), if02_buio (private)
