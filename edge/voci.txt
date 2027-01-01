@@ -1,2 +1,0 @@
-it-IT-DiegoNeural                Male      General                Friendly, Positive
-it-IT-IsabellaNeural             Female    General                Friendly, Positive
