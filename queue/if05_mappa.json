@@ -33,5 +33,14 @@
     "episode": 5,
     "method": "classici-prima-persona"
   },
-  "youtube_ahead_hours": 26
+  "youtube_ahead_hours": 26,
+  "status": {
+    "youtube": {
+      "id": "EfmQwAVZGjo",
+      "url": "https://www.youtube.com/shorts/EfmQwAVZGjo",
+      "scheduled_for": "2027-01-02T17:30:00Z",
+      "uploaded_at": "2027-01-01T18:49:10+00:00",
+      "published_at": "2027-01-02T18:30:00+01:00"
+    }
+  }
 }
