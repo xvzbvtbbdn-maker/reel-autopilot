@@ -1,10 +1,13 @@
 """Numbers of the long videos (over 3 minutes) on the YouTube channel, also when uploaded by hand.
 
 Read only. Writes stats/lunghi.json. Usage: python -m autopilot.lunghi [--prova]
+The long videos may live on a second channel: if the secret YT_LUNGHI_REFRESH_TOKEN exists, that channel is read.
+Thumbnail clicks are not available from this API (HTTP 400 in every shape, 2/1/2027): they are only in YouTube Studio.
 --prova also reads the 3 newest uploads of any length, to check that every number can be read.
 """
 import datetime as dt
 import json
+import os
 import re
 import sys
 
@@ -14,7 +17,6 @@ from .youtube import ANALYTICS, API, _headers, access_token
 GROUPS = {
     "base": {"metrics": "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,"
                         "likes,comments,shares,subscribersGained"},
-    "copertina": {"metrics": "videoThumbnailImpressions,videoThumbnailImpressionsClickRate"},
     "provenienza": {"metrics": "views", "dimensions": "insightTrafficSourceType", "sort": "-views"},
     "paesi": {"metrics": "views", "dimensions": "country", "sort": "-views", "maxResults": "8"},
     "per_giorno": {"metrics": "views", "dimensions": "day", "sort": "day"},
@@ -39,33 +41,9 @@ def thin(curve, length):
     return [[round(p["elapsedVideoTimeRatio"] * length), round(p["audienceWatchRatio"], 3)] for p in curve[::step]]
 
 
-COVER = [  # the thumbnail numbers are accepted only in some report shapes: the first one that answers is used
-    {"dimensions": "video", "sort": "-videoThumbnailImpressions", "maxResults": "10"},
-    {"dimensions": "video", "sort": "-views", "maxResults": "10", "metrics": "views,videoThumbnailImpressions,videoThumbnailImpressionsClickRate"},
-    {"dimensions": "day", "sort": "day"},
-    {"metrics": "views,videoThumbnailImpressions,videoThumbnailImpressionsClickRate"},
-    {"dimensions": "creatorContentType"},
-]
-
-
-def cover(token, vid, start):
-    for n, extra in enumerate(COVER):
-        params = {"ids": "channel==MINE", "startDate": start, "endDate": dt.date.today().isoformat(), "filters": f"video=={vid}",
-                  **GROUPS["copertina"], **extra}
-        r = request("GET", ANALYTICS, headers=_headers(token), params=params)
-        if r.status_code == 200:
-            log(f"  {vid} copertina: letta con il modo {n + 1}")
-            return table(r.json())
-        log(f"  {vid} copertina, modo {n + 1}: HTTP {r.status_code}")
-    return None
-
-
 def report(token, vid, start, length):
     out = {}
     for name, extra in GROUPS.items():
-        if name == "copertina":
-            out[name] = cover(token, vid, start)
-            continue
         params = {"ids": "channel==MINE", "startDate": start, "endDate": dt.date.today().isoformat(),
                   "filters": f"video=={vid}", **extra}
         try:
@@ -78,6 +56,9 @@ def report(token, vid, start, length):
 
 
 def main(prova=False):
+    second = os.environ.get("YT_LUNGHI_REFRESH_TOKEN", "").strip()
+    if second:
+        os.environ["YT_REFRESH_TOKEN"] = second
     token = access_token()
     h = _headers(token)
     ch = api_json(request("GET", f"{API}/channels", headers=h, params={"part": "contentDetails,statistics,snippet", "mine": "true"}),
