@@ -1,6 +1,6 @@
 # Numeri dei reel
 
-Aggiornato: 2027-01-02 01:25 (UTC). Si aggiorna da solo due volte al giorno.
+Aggiornato: 2027-01-02 01:26 (UTC). Si aggiorna da solo due volte al giorno.
 
 «Coinvolte» = chi ha guardato oltre i primi secondi, senza ripetizioni: sono quelle che YouTube conta per il Programma partner. «% via in 3 s» = chi ha saltato il reel nei primi 3 secondi (lo dice solo Instagram). «Prova» = prima immagine (A titolo, B prima frase), formato e schema del titolo.
 
