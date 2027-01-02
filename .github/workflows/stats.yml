@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "20 5,17 * * *"   # 06:20 and 18:20 in Rome (winter time)
   workflow_dispatch:
+    inputs:
+      prova:
+        description: "Prova di lettura dei video lunghi"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,3 +32,10 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: Numeri dei video lunghi
+        if: always()
+        run: .venv/bin/python -m autopilot.lunghi ${{ inputs.prova && '--prova' || '' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
