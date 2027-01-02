@@ -39,9 +39,33 @@ def thin(curve, length):
     return [[round(p["elapsedVideoTimeRatio"] * length), round(p["audienceWatchRatio"], 3)] for p in curve[::step]]
 
 
+COVER = [  # the thumbnail numbers are accepted only in some report shapes: the first one that answers is used
+    {"dimensions": "video", "sort": "-videoThumbnailImpressions", "maxResults": "10"},
+    {"dimensions": "video", "sort": "-views", "maxResults": "10", "metrics": "views,videoThumbnailImpressions,videoThumbnailImpressionsClickRate"},
+    {"dimensions": "day", "sort": "day"},
+    {"metrics": "views,videoThumbnailImpressions,videoThumbnailImpressionsClickRate"},
+    {"dimensions": "creatorContentType"},
+]
+
+
+def cover(token, vid, start):
+    for n, extra in enumerate(COVER):
+        params = {"ids": "channel==MINE", "startDate": start, "endDate": dt.date.today().isoformat(), "filters": f"video=={vid}",
+                  **GROUPS["copertina"], **extra}
+        r = request("GET", ANALYTICS, headers=_headers(token), params=params)
+        if r.status_code == 200:
+            log(f"  {vid} copertina: letta con il modo {n + 1}")
+            return table(r.json())
+        log(f"  {vid} copertina, modo {n + 1}: HTTP {r.status_code}")
+    return None
+
+
 def report(token, vid, start, length):
     out = {}
     for name, extra in GROUPS.items():
+        if name == "copertina":
+            out[name] = cover(token, vid, start)
+            continue
         params = {"ids": "channel==MINE", "startDate": start, "endDate": dt.date.today().isoformat(),
                   "filters": f"video=={vid}", **extra}
         try:
@@ -49,7 +73,7 @@ def report(token, vid, start, length):
         except ApiError as e:
             log(f"  {vid} {name}: non letto ({scrub(e)})")
             continue
-        out[name] = (rows[0] if rows else {}) if name in ("base", "copertina") else thin(rows, length) if name == "tenuta" else rows
+        out[name] = (rows[0] if rows else {}) if name == "base" else thin(rows, length) if name == "tenuta" else rows
     return out
 
 
